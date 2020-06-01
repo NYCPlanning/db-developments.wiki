@@ -92,7 +92,13 @@ For each, describe where it first comes from (data source and script that does t
 
 ### `status`
 + Mapped from dob_jobapplications in jobnumber.sql
-+ Gets remapped to different language using the table housing_input_lookup_status (**This is redundant and should happen in the initial creation of the developments table**)
++ In status.sql values are assigned using the [housing_input_lookup_status](https://github.com/NYCPlanning/db-developments/blob/master/developments_build/data/housing_input_lookup_status.csv)
++ Status is set to 'Complete (demolition)' where for Demolition job types and if the status is 'Complete' or 'Permit issued.'
++ If `x_withdrawal` is True then the status is set to 'Withdrawn'
++ If there is a value in the `status_p` field the status is set to 'In Progress' as long as the status is not already assigned as being 'Complete' or 'Withdrawn'
++ If there is a value in the `status_p` field the status is set to 'Permit Issued' as long as the status is not already assigned as being 'Complete' or 'Withdrawn'
++ The status is set to 'Complete' if a Certificate of Occupancy has been issued.
++ The status is set to to 'Partial complete' for new buildings where 1) units_net >= 20 and 2) units_net >=5 and < 20
 
 ### `status_date`
 + Mapped from dob_jobapplications in jobnumber.sql
