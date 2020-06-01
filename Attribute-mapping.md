@@ -64,6 +64,8 @@ For each, describe where it first comes from (data source and script that does t
 + Gets overwritten by input research table in dcpattributes.sql. Note that the current workflow uses `field=units_prop_res` to match the research table with the developments table, then also uses `field=units_prop`. In cases where both are included in the research table for a single record, the  `field=units_prop` change will get applied.
 
 ### `units_net` 
++ Gets calculated in units_net.sql
++ **This field is directly dependent on `units_init`, `units_prop`, and `job_type`**
 
 ### `units_complete`
 + Gets overwritten by input research table in dcpattributes.sql 
