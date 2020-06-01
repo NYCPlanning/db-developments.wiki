@@ -18,7 +18,8 @@ For each, describe where it first comes from (data source and script that does t
 + Mapped from dob_jobapplications in jobnumber.sql
 + Formatted in clean.sql
 + In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
-+ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot". Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." 
++ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot". Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous."
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `occ_prop`
 + Mapped from dob_jobapplications in jobnumber.sql
@@ -29,15 +30,18 @@ For each, describe where it first comes from (data source and script that does t
     + Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." 
     + This happens for New Buildings, only if there aren't other key words indicating a new residence. 
     + If multiple new building jobs share the same address and `units_prop`, see if one of these records does not contain the phrase "GARAGE." If so, the others are assumed to be the garages. For these records, `occ_prop` to "Garage/Miscellaneous."
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `occ_category`
 + This gets set in occ_.sql. Cases where occ_init or occ_proposed is similar to the word "RESIDENTIAL" or "ASSISTED LIVING" get the value "Residential." All others get the value "Other."
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `stories_init`
 + Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
 
 ### `stories_prop`
-Mapped from dob_jobapplications in jobnumber.sql
++ Mapped from dob_jobapplications in jobnumber.sql
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `zoningsft_init`
 + Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
@@ -50,17 +54,23 @@ Mapped from dob_jobapplications in jobnumber.sql
 + In units_.sql, this gets set to 0 where the `job_type` indicates a new building and `units_init` is NULL
 + In units_.sql, this gets set to 0 when a hotel is converted into multiple dwelling units (identified by `occ_init` that are like "Hotel" and `occ_prop` that are like "Residential" or "Assisted," excluding records with a `x_mixeduse` flag).
 + As a final step in units_.sql, this field is formatted as numeric
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `units_prop`
 + Mapped from dob_jobapplications in jobnumber.sql
 + In units_.sql, this gets set to 0 where the `job_type` indicates a demolition and `units_prop` is NULL
 + In units_.sql, this gets set to 0 when multiple dwelling units are converted to hotels (identified by `occ_init` that are like "Residential" or "assisted" and `occ_prop` that are like "Hotel," excluding records with a `x_mixeduse` flag).
 + As a final step in units_.sql, this field is formatted as numeric
++ Gets overwritten by input research table in dcpattributes.sql. Note that the current workflow uses `field=units_prop_res` to match the research table with the developments table, then also uses `field=units_prop`. In cases where both are included in the research table for a single record, the  `field=units_prop` change will get applied.
 
 ### `units_net` 
 
 ### `units_complete`
++ Gets overwritten by input research table in dcpattributes.sql 
+
 ### `units_incomplete`
++ Gets overwritten by input research table in dcpattributes.sql 
+
 ### `co_earliest_effectivedate`
 ### `co_latest_effectivedate`
 ### `co_latest_certtype`
@@ -75,14 +85,22 @@ Mapped from dob_jobapplications in jobnumber.sql
 + Mapped from dob_jobapplications in jobnumber.sql
 ### `status_p`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `status_q`
 + Mapped from dob_jobapplications in jobnumber.sql
++ Gets overwritten in statusq.sql. In this script, the minimum of all `minissuancedate` values for a single `jobnum` gets applied to the records in the developments table by joining on `job_number = jobnum`
+
 ### `status_r`
 + Mapped from dob_jobapplications in jobnumber.sql
 ### `status_x`
 + Mapped from dob_jobapplications in jobnumber.sql
 ### `year_permit`
++ Gets populated in statusq.sql for records. It is the left 4 digits of `status_q`
++ **This field is directly dependent on `status_q`**
 ### `year_complete`
++ Gets partially populated in statusq.sql. It is the left 4 digits of `status_q` for records where `job_type = 'Demolition'`
++ **This field is directly dependent on `status_q` and `job_type`**
+
 ### `ZoningDist1`
 + Mapped from dob_jobapplications in jobnumber.sql
 ### `ZoningDist2`
@@ -148,9 +166,11 @@ Mapped from dob_jobapplications in jobnumber.sql
 
 ### `bin`
 + Mapped from dob_jobapplications in jobnumber.sql
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `bbl`
 + Mapped from dob_jobapplications in jobnumber.sql
++ Gets overwritten by input research table in dcpattributes.sql 
 
 ### `boro`
 + Mapped from dob_jobapplications in jobnumber.sql
@@ -171,11 +191,19 @@ Mapped from dob_jobapplications in jobnumber.sql
 ### `geo_policeprct`
 ### `x_dcpedited`
 ### `x_mixeduse`
++ Gets overwritten by input research table in dcpattributes.sql 
+
 ### `x_inactive`
++ Gets overwritten by input research table in dcpattributes.sql 
++ In dcpattributes, every record that has a non-NULL `x_mixeduse` flag has `x_inactive` set to "Inactive"
+
 ### `x_outlier`
+
 ### `x_withdrawal`
 + Mapped from dob_jobapplications in jobnumber.sql
 ### `x_geomsource`
+### `x_dcpedited`
++ Gets set to "Edited" by input research table in dcpattributes.sql 
 ### `x_reason`
 ### `latitude`
 + Mapped from dob_jobapplications in jobnumber.sql
