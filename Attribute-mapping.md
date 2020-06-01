@@ -86,14 +86,23 @@ For each, describe where it first comes from (data source and script that does t
 + **Depends on `co_latest_effectivedate` and several fields in developments_co**
 
 ### `co_latest_units`
++ Gets populated in co_.sql with data from developments_co. This table is created in cotable.sql. These two tables are joined on `job_number` and `co_latest_effectivedate`
++ If a single job is associated with multiple COs on the same date, the COs with C-CO as `certype='C-CO'` gets merged with developments, as long as another record has`certtype = 'T-CO'` for the same job number.
++ **Depends on `co_latest_effectivedate` and several fields in developments_co**
+
 ### `status`
 + Mapped from dob_jobapplications in jobnumber.sql
++ Gets remapped to different language using the table housing_input_lookup_status (**This is redundant and should happen in the initial creation of the developments table**)
+
 ### `status_date`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `status_a`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `status_d`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `status_p`
 + Mapped from dob_jobapplications in jobnumber.sql
 
