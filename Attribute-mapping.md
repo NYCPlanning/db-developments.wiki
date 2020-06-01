@@ -4,27 +4,33 @@ For each, describe where it first comes from (data source and script that does t
 ### job_number
 Mapped from dob_jobapplications in jobnumber.sql
 
-### job_type
-Mapped from dob_jobapplications in jobnumber.sql
+### `job_type`
++ Mapped from dob_jobapplications in jobnumber.sql
++ In adminjobs.sql, records are removed based on this field in combination with `job_description`.
 
-### job_description
-Mapped from dob_jobapplications in jobnumber.sql
+### `job_description`
++ Mapped from dob_jobapplications in jobnumber.sql
++ In adminjobs.sql, records are removed based on this field in combination with `job_type`.
 
-### occ_init
-Mapped from dob_jobapplications in jobnumber.sql
+### `occ_init`
++ Mapped from dob_jobapplications in jobnumber.sql, formatted in clean.sql
 
-### occ_prop
-Mapped from dob_jobapplications in jobnumber.sql
+### `occ_prop`
++ Mapped from dob_jobapplications in jobnumber.sql, formatted in clean.sql
 
 ### occ_category
-### stories_init
+### `stories_init`
++ Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
+
+### `stories_prop`
 Mapped from dob_jobapplications in jobnumber.sql
-### stories_prop
-Mapped from dob_jobapplications in jobnumber.sql
-### zoningsft_init
-Mapped from dob_jobapplications in jobnumber.sql
-### zoningsft_prop
-Mapped from dob_jobapplications in jobnumber.sql
+
+### `zoningsft_init`
++ Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
+
+### `zoningsft_prop`
++ Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
+
 ### units_init
 Mapped from dob_jobapplications in jobnumber.sql
 ### units_prop
