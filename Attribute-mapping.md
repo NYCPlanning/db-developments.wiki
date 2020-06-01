@@ -1,22 +1,30 @@
 Working notes on each attribute in the developments database. 
 For each, describe where it first comes from (data source and script that does the mapping), which scripts alter the values, and a high-level description of the logic used to alter it. Also describe the dependencies between attributes.
 
-### job_number
-Mapped from dob_jobapplications in jobnumber.sql
+### `job_number`
+Mapped from dob_jobapplications in jobnumber.sql.
 
 ### `job_type`
 + Mapped from dob_jobapplications in jobnumber.sql
 + In adminjobs.sql, records are removed based on this field in combination with `job_description`.
++ In housing_input_research.sql, records with descriptions that indicate a test get removed
++ In jobtype.sql, "A1" gets mapped to "Alteration", "DM" to "Demolition", "NB" to "New Building"
 
 ### `job_description`
 + Mapped from dob_jobapplications in jobnumber.sql
 + In adminjobs.sql, records are removed based on this field in combination with `job_type`.
 
 ### `occ_init`
-+ Mapped from dob_jobapplications in jobnumber.sql, formatted in clean.sql
++ Mapped from dob_jobapplications in jobnumber.sql
++ Formatted in clean.sql
++ In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
++ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot". Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." 
 
 ### `occ_prop`
-+ Mapped from dob_jobapplications in jobnumber.sql, formatted in clean.sql
++ Mapped from dob_jobapplications in jobnumber.sql
++ Formatted in clean.sql
++ In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
++ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot." Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." This happens for New Buildings, only if there aren't other key words indicating a new residence.
 
 ### occ_category
 ### `stories_init`
@@ -112,10 +120,14 @@ Mapped from dob_jobapplications in jobnumber.sql
 Mapped from dob_jobapplications in jobnumber.sql
 ### TractHomes
 Mapped from dob_jobapplications in jobnumber.sql
-### address_house
-Mapped from dob_jobapplications in jobnumber.sql
+### `address_house`
++ Mapped from dob_jobapplications in jobnumber.sql
++ Formatted in address.sql
+
 ### address_street
-Mapped from dob_jobapplications in jobnumber.sql
++ Mapped from dob_jobapplications in jobnumber.sql
++ Formatted in address.sql
+
 ### address
 Mapped from dob_jobapplications in jobnumber.sql
 ### bin
