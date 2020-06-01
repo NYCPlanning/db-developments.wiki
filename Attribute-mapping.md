@@ -17,14 +17,14 @@ For each, describe where it first comes from (data source and script that does t
 ### `occ_init`
 + Mapped from dob_jobapplications in jobnumber.sql
 + Formatted in clean.sql
-+ In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
++ In occ_.sql, this field gets overwritten by the table [housing_input_lookup_occupancy](https://github.com/NYCPlanning/db-developments/blob/master/developments_build/data/housing_input_lookup_occupancy.csv), in different steps depending on whether the date is before or after 2008
 + In occ_.sql, new buildings and demolitions have this field set to "Empty Lot". Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous."
 + Gets overwritten by input research table in dcpattributes.sql 
 
 ### `occ_prop`
 + Mapped from dob_jobapplications in jobnumber.sql
 + Formatted in clean.sql
-+ In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
++ In occ_.sql, this field gets overwritten by the table [housing_input_lookup_occupancy](https://github.com/NYCPlanning/db-developments/blob/master/developments_build/data/housing_input_lookup_occupancy.csv), in different steps depending on whether the date is before or after 2008
 + In occ_.sql, new buildings and demolitions have this field set to "Empty Lot." 
 + occ_.sql contains logic for garages:
     + Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." 
