@@ -65,6 +65,7 @@ For each, describe where it first comes from (data source and script that does t
 
 ### `units_net` 
 + Gets calculated in units_net.sql, using formulas that depend on job type
++ This calculation will not get applied if `units_init` and `units_prop` do not contain numbers
 + **This field is directly dependent on `units_init`, `units_prop`, and `job_type`**
 
 ### `units_complete`
