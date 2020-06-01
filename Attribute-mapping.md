@@ -2,7 +2,7 @@ Working notes on each attribute in the developments database.
 For each, describe where it first comes from (data source and script that does the mapping), which scripts alter the values, and a high-level description of the logic used to alter it. Also describe the dependencies between attributes.
 
 ### `job_number`
-Mapped from dob_jobapplications in jobnumber.sql.
++ Mapped from dob_jobapplications in jobnumber.sql.
 
 ### `job_type`
 + Mapped from dob_jobapplications in jobnumber.sql
@@ -46,12 +46,21 @@ Mapped from dob_jobapplications in jobnumber.sql
 + Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
 
 ### `units_init`
-Mapped from dob_jobapplications in jobnumber.sql
-### units_prop
-Mapped from dob_jobapplications in jobnumber.sql
-### units_net 
-### units_complete
-### units_incomplete
++ Mapped from dob_jobapplications in jobnumber.sql
++ In units_.sql, this gets set to 0 where the `job_type` indicates a new building and `units_init` is NULL
++ In units_.sql, this gets set to 0 when a hotel is converted into multiple dwelling units (identified by `occ_init` that are like "Hotel" and `occ_prop` that are like "Residential" or "Assisted," excluding records with a `x_mixeduse` flag).
++ As a final step in units_.sql, this field is formatted as numeric
+
+### `units_prop`
++ Mapped from dob_jobapplications in jobnumber.sql
++ In units_.sql, this gets set to 0 where the `job_type` indicates a demolition and `units_prop` is NULL
++ In units_.sql, this gets set to 0 when multiple dwelling units are converted to hotels (identified by `occ_init` that are like "Residential" or "assisted" and `occ_prop` that are like "Hotel," excluding records with a `x_mixeduse` flag).
++ As a final step in units_.sql, this field is formatted as numeric
+
+### `units_net` 
+
+### `units_complete`
+### `units_incomplete`
 ### co_earliest_effectivedate
 ### co_latest_effectivedate
 ### co_latest_certtype
