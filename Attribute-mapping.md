@@ -61,7 +61,7 @@ For each, describe where it first comes from (data source and script that does t
 + In units_.sql, this gets set to 0 where the `job_type` indicates a demolition and `units_prop` is NULL
 + In units_.sql, this gets set to 0 when multiple dwelling units are converted to hotels (identified by `occ_init` that are like "Residential" or "assisted" and `occ_prop` that are like "Hotel," excluding records with a `x_mixeduse` flag).
 + As a final step in units_.sql, this field is formatted as numeric
-+ Gets overwritten by input research table in dcpattributes.sql. Note that the current workflow uses `field=units_prop_res` to match the research table with the developments table, then also uses `field=units_prop`. In cases where both are included in the research table for a single record, the  `field=units_prop` change will get applied.
++ Gets overwritten by input research table in dcpattributes.sql. Note that the current workflow uses `field=units_prop_res` to match the research table with the developments table, then also uses `field=units_prop`. In cases where both are included in the research table for a single record, the  `field= units_prop_res` change will get applied.
 
 ### `units_net` 
 + Gets calculated in units_net.sql, using formulas that depend on job type
