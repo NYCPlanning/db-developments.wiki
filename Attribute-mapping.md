@@ -24,9 +24,15 @@ Mapped from dob_jobapplications in jobnumber.sql.
 + Mapped from dob_jobapplications in jobnumber.sql
 + Formatted in clean.sql
 + In occ_.sql, this field gets overwritten by the table housing_input_lookup_occupancy, in different steps depending on whether the date is before or after 2008
-+ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot." Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." This happens for New Buildings, only if there aren't other key words indicating a new residence.
++ In occ_.sql, new buildings and demolitions have this field set to "Empty Lot." 
++ occ_.sql contains logic for garages:
+    + Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous." 
+    + This happens for New Buildings, only if there aren't other key words indicating a new residence. 
+    + If multiple new building jobs share the same address and `units_prop`, see if one of these records does not contain the phrase "GARAGE." If so, the others are assumed to be the garages. For these records, `occ_prop` to "Garage/Miscellaneous."
 
-### occ_category
+### `occ_category`
++ This gets set in occ_.sql. Cases where occ_init or occ_proposed is similar to the word "RESIDENTIAL" or "ASSISTED LIVING" get the value "Residential." All others get the value "Other."
+
 ### `stories_init`
 + Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
 
@@ -39,7 +45,7 @@ Mapped from dob_jobapplications in jobnumber.sql
 ### `zoningsft_prop`
 + Mapped from dob_jobapplications in jobnumber.sql, NULLs are formatted in clean.sql
 
-### units_init
+### `units_init`
 Mapped from dob_jobapplications in jobnumber.sql
 ### units_prop
 Mapped from dob_jobapplications in jobnumber.sql
