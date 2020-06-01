@@ -194,7 +194,9 @@ Mapped from dob_jobapplications in jobnumber.sql
 ### `geo_policeprct`
 ### `x_dcpedited`
 ### `x_mixeduse`
++ In x_mixeduse.sql mixeduse flag to TRUE if the `job_description` contains "MIX," or "RESID" and "COMM," "HOTEL," or "RETAIL."
 + Gets overwritten by input research table in dcpattributes.sql 
++ **This field is directly dependent on `job_description`**
 
 ### `x_inactive`
 + Gets overwritten by input research table in dcpattributes.sql 
