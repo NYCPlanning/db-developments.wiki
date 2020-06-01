@@ -75,7 +75,11 @@ For each, describe where it first comes from (data source and script that does t
 + Gets overwritten by input research table in dcpattributes.sql 
 
 ### `co_earliest_effectivedate`
++ Gets populated in co_.sql. It is the minimum `effectivedate` in the table developments_co for each job_number. The table developments_co is created in cotable.sql. These two tables are joined on `job_number`.
+
 ### `co_latest_effectivedate`
++ Gets populated in co_.sql. It is the maximum `effectivedate` in the table developments_co for each job_number. The table developments_co is created in cotable.sql. These two tables are joined on `job_number`.
+
 ### `co_latest_certtype`
 + Gets populated in co_.sql with data from developments_co. This table is created in cotable.sql. These two tables are joined on `job_number` and `co_latest_effectivedate`
 + If a single job is associated with multiple COs on the same date, the COs with C-CO as `certype='C-CO'` gets merged with developments, as long as another record has`certtype = 'T-CO'` for the same job number.
@@ -99,13 +103,18 @@ For each, describe where it first comes from (data source and script that does t
 
 ### `status_r`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `status_x`
 + Mapped from dob_jobapplications in jobnumber.sql
+
 ### `year_permit`
 + Gets populated in statusq.sql for records. It is the left 4 digits of `status_q`
 + **This field is directly dependent on `status_q`**
+
 ### `year_complete`
 + Gets partially populated in statusq.sql. It is the left 4 digits of `status_q` for records where `job_type = 'Demolition'`
++ Gets populated in co_.sql. It is left four digits of the minimum `effectivedate` in the table developments_co for each job_number. The table developments_co is created in cotable.sql. These two tables are joined on `job_number`.
++ There is currently no check to only populate using the method in co_.sql if the field is still NULL from statusq.sql, so these values might get overwritten.
 + **This field is directly dependent on `status_q` and `job_type`**
 
 ### `ZoningDist1`
