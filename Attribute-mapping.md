@@ -1,2 +1,147 @@
 Working notes on each attribute in the developments database. 
 For each, describe where it first comes from (data source and script that does the mapping), which scripts alter the values, and a high-level description of the logic used to alter it. Also describe the dependencies between attributes.
+
+### job_number
+Mapped from dob_jobapplications in jobnumber.sql
+
+### job_type
+Mapped from dob_jobapplications in jobnumber.sql
+
+### job_description
+Mapped from dob_jobapplications in jobnumber.sql
+
+### occ_init
+Mapped from dob_jobapplications in jobnumber.sql
+
+### occ_prop
+Mapped from dob_jobapplications in jobnumber.sql
+
+### occ_category
+### stories_init
+Mapped from dob_jobapplications in jobnumber.sql
+### stories_prop
+Mapped from dob_jobapplications in jobnumber.sql
+### zoningsft_init
+Mapped from dob_jobapplications in jobnumber.sql
+### zoningsft_prop
+Mapped from dob_jobapplications in jobnumber.sql
+### units_init
+Mapped from dob_jobapplications in jobnumber.sql
+### units_prop
+Mapped from dob_jobapplications in jobnumber.sql
+### units_net 
+### units_complete
+### units_incomplete
+### co_earliest_effectivedate
+### co_latest_effectivedate
+### co_latest_certtype
+### co_latest_units
+### status
+Mapped from dob_jobapplications in jobnumber.sql
+### status_date
+Mapped from dob_jobapplications in jobnumber.sql
+### status_a
+Mapped from dob_jobapplications in jobnumber.sql
+### status_d
+Mapped from dob_jobapplications in jobnumber.sql
+### status_p
+Mapped from dob_jobapplications in jobnumber.sql
+### status_q
+Mapped from dob_jobapplications in jobnumber.sql
+### status_r
+Mapped from dob_jobapplications in jobnumber.sql
+### status_x
+Mapped from dob_jobapplications in jobnumber.sql
+### year_permit
+### year_complete
+### ZoningDist1
+Mapped from dob_jobapplications in jobnumber.sql
+### ZoningDist2
+Mapped from dob_jobapplications in jobnumber.sql
+### ZoningDist3
+Mapped from dob_jobapplications in jobnumber.sql
+### SpecialDist1
+Mapped from dob_jobapplications in jobnumber.sql
+### SpecialDist2
+Mapped from dob_jobapplications in jobnumber.sql
+### Landmark
+Mapped from dob_jobapplications in jobnumber.sql
+### CityOwned
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_Type
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_NonProf
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_FirstNm
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_LastNm
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_BizNm
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_Address
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_ZipCode
+Mapped from dob_jobapplications in jobnumber.sql
+### Owner_Phone
+Mapped from dob_jobapplications in jobnumber.sql
+### Height_Init
+Mapped from dob_jobapplications in jobnumber.sql
+### Height_Prop
+Mapped from dob_jobapplications in jobnumber.sql
+### ConstructnSF
+Mapped from dob_jobapplications in jobnumber.sql
+### Enlrg_Horiz
+Mapped from dob_jobapplications in jobnumber.sql
+### Enlrg_Vert
+Mapped from dob_jobapplications in jobnumber.sql
+### EnlargementSF
+Mapped from dob_jobapplications in jobnumber.sql
+### CostEstimate
+Mapped from dob_jobapplications in jobnumber.sql
+### LoftBoardCert
+Mapped from dob_jobapplications in jobnumber.sql
+### eDesignation
+Mapped from dob_jobapplications in jobnumber.sql
+### CurbCut
+Mapped from dob_jobapplications in jobnumber.sql
+### TractHomes
+Mapped from dob_jobapplications in jobnumber.sql
+### address_house
+Mapped from dob_jobapplications in jobnumber.sql
+### address_street
+Mapped from dob_jobapplications in jobnumber.sql
+### address
+Mapped from dob_jobapplications in jobnumber.sql
+### bin
+Mapped from dob_jobapplications in jobnumber.sql
+### bbl
+Mapped from dob_jobapplications in jobnumber.sql
+### boro
+Mapped from dob_jobapplications in jobnumber.sql
+### geo_address_house
+### geo_address_street
+### geo_address
+### geo_zipcode
+### geo_bin
+### geo_bbl
+### geo_boro
+### geo_cd
+### geo_ntacode2010
+### geo_censustract2010
+### geo_censusblock2010
+### geo_csd
+### geo_council
+### geo_policeprct
+### x_dcpedited
+### x_mixeduse
+### x_inactive
+### x_outlier
+### x_withdrawal
+Mapped from dob_jobapplications in jobnumber.sql
+### x_geomsource
+### x_reason
+### latitude
+Mapped from dob_jobapplications in jobnumber.sql
+### longitude
+Mapped from dob_jobapplications in jobnumber.sql
+### geom
