@@ -20,6 +20,7 @@ For each, describe where it first comes from (data source and script that does t
 + In occ_.sql, this field gets overwritten by the table [housing_input_lookup_occupancy](https://github.com/NYCPlanning/db-developments/blob/master/developments_build/data/housing_input_lookup_occupancy.csv), in different steps depending on whether the date is before or after 2008
 + In occ_.sql, new buildings and demolitions have this field set to "Empty Lot". Alterations or demolitions containing the phrase "GARAGE" in their `job_description` have this field set to "Garage/Miscellaneous."
 + Gets overwritten by input research table in dcpattributes.sql 
++ ** For some records, this field depends on `job_description` and `job_type`**
 
 ### `occ_prop`
 + Mapped from dob_jobapplications `proposedoccupancy` in jobnumber.sql
@@ -31,10 +32,12 @@ For each, describe where it first comes from (data source and script that does t
     + This happens for New Buildings, only if there aren't other key words indicating a new residence. 
     + If multiple new building jobs share the same address and `units_prop`, see if one of these records does not contain the phrase "GARAGE." If so, the others are assumed to be the garages. For these records, `occ_prop` to "Garage/Miscellaneous."
 + Gets overwritten by input research table in dcpattributes.sql 
++ ** For some records, this field depends on `job_description` and `job_type`**
 
 ### `occ_category`
 + This gets set in occ_.sql. Cases where occ_init or occ_proposed is similar to the word "RESIDENTIAL" or "ASSISTED LIVING" get the value "Residential." All others get the value "Other."
 + Gets overwritten by input research table in dcpattributes.sql 
++ ** This field depends on `occ_init` and `occ_proposed`**
 
 ### `stories_init`
 + Mapped from dob_jobapplications `existingnumstories` in jobnumber.sql, NULLs are formatted in clean.sql
@@ -55,6 +58,7 @@ For each, describe where it first comes from (data source and script that does t
 + In units_.sql, this gets set to 0 when a hotel is converted into multiple dwelling units (identified by `occ_init` that are like "Hotel" and `occ_prop` that are like "Residential" or "Assisted," excluding records with a `x_mixeduse` flag).
 + As a final step in units_.sql, this field is formatted as numeric
 + Gets overwritten by input research table in dcpattributes.sql 
++ ** This field depends on `job_type`, `occ_init`, `occ_prop`**
 
 ### `units_prop`
 + Mapped from dob_jobapplications  `proposeddwellingunits` in jobnumber.sql
@@ -62,6 +66,7 @@ For each, describe where it first comes from (data source and script that does t
 + In units_.sql, this gets set to 0 when multiple dwelling units are converted to hotels (identified by `occ_init` that are like "Residential" or "assisted" and `occ_prop` that are like "Hotel," excluding records with a `x_mixeduse` flag).
 + As a final step in units_.sql, this field is formatted as numeric
 + Gets overwritten by input research table in dcpattributes.sql. Note that the current workflow uses `field=units_prop_res` to match the research table with the developments table, then also uses `field=units_prop`. In cases where both are included in the research table for a single record, the  `field= units_prop` change will get applied.
++ ** This field depends on `job_type`, `occ_init`, `occ_prop`**
 
 ### `units_net` 
 + Gets calculated in units_net.sql, using formulas that depend on job type
@@ -69,10 +74,14 @@ For each, describe where it first comes from (data source and script that does t
 + **This field is directly dependent on `units_init`, `units_prop`, and `job_type`**
 
 ### `units_complete`
-+ Gets overwritten by input research table in dcpattributes.sql 
++ Gets overwritten by input research table in dcpattributes.sql (this happens prior to it getting populated -- why?) 
++ In unitscomplete.sql, this field is calculated as `units_net` in cases where the `status` is "Complete", `co_latest_units` in cases where `status` is "Partial complete"
++ This field again gets overwritten by input research table in unitscomplete.sql, after being initially populated by the above logic
 
 ### `units_incomplete`
-+ Gets overwritten by input research table in dcpattributes.sql 
++ Gets overwritten by input research table in dcpattributes.sql (this happens prior to it getting populated -- why?) 
++ In unitscomplete.sql, this field is set to NULL in cases where the `status` is "Complete", and `units_net - co_latest_units` in cases where `status` is "Partial complete"
++ This field again gets overwritten by input research table in unitscomplete.sql, after being initially populated by the above logic
 
 ### `co_earliest_effectivedate`
 + Gets populated in co_.sql. It is the minimum `effectivedate` in the table developments_co for each job_number. The table developments_co is created in cotable.sql. These two tables are joined on `job_number`.
@@ -96,9 +105,10 @@ For each, describe where it first comes from (data source and script that does t
 + Status is set to 'Complete (demolition)' where for Demolition job types and if the status is 'Complete' or 'Permit issued.'
 + If `x_withdrawal` is True then the status is set to 'Withdrawn'
 + If there is a value in the `status_p` field the status is set to 'In Progress' as long as the status is not already assigned as being 'Complete' or 'Withdrawn'
-+ If there is a value in the `status_p` field the status is set to 'Permit Issued' as long as the status is not already assigned as being 'Complete' or 'Withdrawn'
++ If there is a value in the `status_q` field the status is set to 'Permit Issued' as long as the status is not already assigned as being 'Complete' or 'Withdrawn'
 + The status is set to 'Complete' if a Certificate of Occupancy has been issued.
 + The status is set to to 'Partial complete' for new buildings where 1) units_net >= 20 and 2) units_net >=5 and < 20
++ ** This field depends on `job_type`, `x_withdrawal`, `status_p`, `status_q`, `units_net`, as well as the values in [housing_input_lookup_status](https://github.com/NYCPlanning/db-developments/blob/master/developments_build/data/housing_input_lookup_status.csv)**
 
 ### `status_date`
 + Mapped from dob_jobapplications `latestactiondate` in jobnumber.sql
@@ -114,6 +124,7 @@ For each, describe where it first comes from (data source and script that does t
 
 ### `status_q`
 + Gets populated in statusq.sql. In this script, the minimum of all `minissuancedate` values for a single `jobnum` gets applied to the records in the developments table by joining on `job_number = jobnum`
++ **This field depends on `minissuancedate`**
 
 ### `status_r`
 + Mapped from dob_jobapplications `fullypermitted` in jobnumber.sql
@@ -129,7 +140,8 @@ For each, describe where it first comes from (data source and script that does t
 + Gets partially populated in statusq.sql. It is the left 4 digits of `status_q` for records where `job_type = 'Demolition'`
 + Gets populated in co_.sql. It is left four digits of the minimum `effectivedate` in the table developments_co for each job_number. The table developments_co is created in cotable.sql. These two tables are joined on `job_number`.
 + There is currently no check to only populate using the method in co_.sql if the field is still NULL from statusq.sql, so these values might get overwritten.
-+ **This field is directly dependent on `status_q` and `job_type`**
++ Later, this field gets overwritten to NULL for `job_type = 'Demolition'` or `status = 'Withdrawn'` in year_complete.sql
++ **This field is directly dependent on `status_q`, `status` and `job_type`**
 
 ### `ZoningDist1`
 + Mapped from dob_jobapplications `zoningdist1` in jobnumber.sql
@@ -231,19 +243,61 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 + Mapped from dob_jobapplications `borough` in jobnumber.sql
 
 ### `geo_address_house`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_address_street`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_address`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ The results coming from GeoSupport get reformatted in geo_address.sql to remove extra white space
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_zipcode`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_bin`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_bbl`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_boro`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_cd`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_ntacode2010`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_censustract2010`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_censusblock2010`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_csd`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_council`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
+
 ### `geo_policeprct`
++ This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
 
 ### `x_dcpedited`
 
@@ -253,8 +307,15 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 + **This field is directly dependent on `job_description`**
 
 ### `x_inactive`
-+ Gets overwritten by input research table in dcpattributes.sql 
-+ In dcpattributes, every record that has a non-NULL `x_mixeduse` flag has `x_inactive` set to "Inactive"
++ Gets overwritten by input research table in dcpattributes.sql (prior to being initially populated -- why?)
++ In dcpattributes.sql, every record that has a non-NULL `x_mixeduse` flag has `x_inactive` set to "Inactive" (**IS THIS A TYPO?**)
++ In x_inactive.sql:
+    + Set to TRUE in cases where the `status` is 'In progress (last plan disapproved)' and the `status_date` is more than two years ago.
+    + Set to TRUE in cases where the `status` is 'Filed' and the `status_date` is more than three years ago.
+    + Set to TRUE in cases where the `status` is 'In progress' and the `status_date` is more than three years ago.
+    + Set to TRUE in cases where the `status` is 'Withdrawn.'
+    + Set to TRUE in cases where there is another records that shares the same `address` and `job_type` that has a later `status_date` with a "Complete" `status`. This only applies to records where `status` is not "Withdrawn" and the `occ_prop` is not "Garage/Miscellaneous"
++ **This field depends on `x_mixeduse`(probably in error), `status`, `status_date`, `address`, `job_type`, `occ_prop`, and the current date.**
 
 ### `x_outlier`
 
@@ -270,8 +331,26 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 
 ### `latitude`
 + Mapped from dob_jobapplications `latitude` in jobnumber.sql
++ This field gets overwritten in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
 
 ### `longitude`
 + Mapped from dob_jobapplications `longitude` in jobnumber.sql
++ This field gets overwritten in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
 
 ### `geom`
++ This field is populated in geombbl.sql
+    + In cases where `latitude` and `longitude` aren't NULL, this field is a point using those coordinates
+    + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `geo_bbl`
+    + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `bbl`
+    + In cases where the `geom` is still NULL, this is populated by the centroid of a dof DTM lot geometry if it can successfully merge based on `bbl`
++ **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
+
+### `x_geomsource`
++ This field is populated in geombbl.sql
+    + In cases where `latitude` and `longitude` aren't NULL, this is set to "Lat/Long geosupport"
+    + In cases where the `geom` is still NULL and a merge with mappluto on `geo_bbl` is successful, this is populated by "BBL geosupport MapPLUTO"
+    + In cases where the `geom` is still NULL and a merge with mappluto on `bbl` is successful, this is populated by "BBL DOB MapPLUTO"
+    + In cases where the `geom` is still NULL and a merge with dof_dtm on `bbl` is successful, this is populated by "BBL DOB DTM"
++ **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
