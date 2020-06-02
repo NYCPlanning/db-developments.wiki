@@ -263,12 +263,13 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 ### `geo_bin`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
 + Gets backfilled by spatial join with doitt_buildingfootprints where the field is NULL or a million BIN
-+ If still missing, gets filled with `bbl`
++ If still a million BIN, these records get dropped in dropmillionbin.sql
 + **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `bbl`**
 
 ### `geo_bbl`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
 + Gets backfilled by spatial join with dcp_mappluto where the field is NULL or '^0' in spatialjoins.sql
++ If still missing, gets filled with `bbl`
 + **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_boro`
@@ -381,5 +382,61 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 + This field is modified in latlon.sql. 
     + If `geom` is empty at this point, then it is set to "Lat/Long DOB"
     + If `latitude` and `longitude` get overwritten by housing_input_research, this field gets set to "Lat/Long DCP"
-
 + **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
+
+### `pluto_version`
++ Gets mapped from dcp_mappluto `v` in pluto_merge.sql
+
+### `mpluto_bbl`
++ Gets mapped from dcp_mappluto `bbl` in pluto_merge.sql
+
+### `unitsres`
++ Gets mapped from dcp_mappluto `unitsres` in pluto_merge.sql
+
+### `bldgarea`
++ Gets mapped from dcp_mappluto `bldgarea` in pluto_merge.sql
+
+### `comarea`
++ Gets mapped from dcp_mappluto `comarea` in pluto_merge.sql
+
+### `officearea`
++ Gets mapped from dcp_mappluto `officearea` in pluto_merge.sql
+
+### `resarea`
++ Gets mapped from dcp_mappluto `resarea` in pluto_merge.sql
+
+### `yearbuilt`
++ Gets mapped from dcp_mappluto `yearbuilt` in pluto_merge.sql
+
+### `yearalter1`
++ Gets mapped from dcp_mappluto `yearalter1` in pluto_merge.sql
+
+### `yearalter2`
++ Gets mapped from dcp_mappluto `yearalter2` in pluto_merge.sql
+
+### `bldgclass`
++ Gets mapped from dcp_mappluto `blgdclass` in pluto_merge.sql
+
+### `landuse`
++ Gets mapped from dcp_mappluto `landuse` in pluto_merge.sql
+
+### `ownertype`
++ Gets mapped from dcp_mappluto `ownertype` in pluto_merge.sql
+
+### `ownername`
++ Gets mapped from dcp_mappluto `ownername` in pluto_merge.sql
+
+### `condono`
++ Gets mapped from dcp_mappluto `condono` in pluto_merge.sql
+
+### `numbldgs`
++ Gets mapped from dcp_mappluto `numbldgs` in pluto_merge.sql
+
+### `numfloors`
++ Gets mapped from dcp_mappluto `numfloors` in pluto_merge.sql
+
+### `firm07_flag`
++ Gets mapped from dcp_mappluto `firm07_fla` in pluto_merge.sql
+
+### `pfirm15_flag`
++ Gets mapped from dcp_mappluto `pfirm15_fl` in pluto_merge.sql
