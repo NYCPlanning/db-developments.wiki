@@ -8,6 +8,9 @@ Information about the tables used and/or created in the devdb build process. For
 ### developments
 + Created in create.sql, but not populated until jobnumber.sql (**these two scripts should be combined**)
 
+### developments_hny
++ Created in dob_hny_create.sql. Initially contains a copy of developments.
+
 ## QAQC tables
 ### dev_qc_water 
 + Created in latlong.sql (** BUT SHOULDN'T BE!**)
