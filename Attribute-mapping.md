@@ -257,43 +257,56 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 
 ### `geo_zipcode`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with doitt_zipcodeboundaries where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_bin`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with doitt_buildingfootprints where the field is NULL or a million BIN
++ If still missing, gets filled with `bbl`
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `bbl`**
 
 ### `geo_bbl`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_mappluto where the field is NULL or '^0' in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_boro`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_boroboundaries_wi where the field is NULL or 0 or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_cd`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_cdboundaries where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_ntacode2010`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_ntaboundaries where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_censustract2010`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_censustracts where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ In spatialjoins.sql, this field gets overwritten by the right six digits of the full boro-censustract-censusblock code in dcp_censustracts where: `geo_censustract2010` matches `ct2010` in dcp_censustracts, and the borough fields match.
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_censusblock2010`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_censusblocks where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ In spatialjoins.sql, this field gets overwritten by the right four digits of the full boro-censustract-censusblock code in dcp_censusblocks where: a four-digit left-padded version matches the `cb2010` in dcp_censusblocks, `geo_censustract2010` matches `ct2010` in dcp_censusblocks, and the borough fields match.
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_csd`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_school_districts where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_council`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ Gets backfilled by spatial join with dcp_councildistricts where the field is NULL or `x_geomsource` is "Lat/Long DCP" in spatialjoins.sql
++ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used. In some cases depends on `x_geomsource`**
 
 ### `geo_policeprct`
 + This field is populated in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
@@ -325,21 +338,27 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 ### `x_geomsource`
 
 ### `x_dcpedited`
-+ Gets set to "Edited" by input research table in dcpattributes.sql 
++ Gets set first to TRUE to "Edited" by applying input research table in dcpattributes.sql 
++ Gets set first to TRUE then to "Edited" by applying input research table in latlong.sql 
 
 ### `x_reason`
++ Gets set to value in input research table in dcpattributes.sql 
++ Gets set to value in input research table in latlong.sql 
 
 ### `latitude`
 + Mapped from dob_jobapplications `latitude` in jobnumber.sql
 + This field gets overwritten in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
 + This field is again modified in latlon.sql:
     + It is set as the x-coordinate of the spatial object in `geom`, as long as `geom_source` is not "Lat/Long geosupport"
-    + If `geom` is empty, then 
+    + It is overwritten by housing_input_research corrections, if exists
 + **This field depends on `address_house`, `address_street`, `boro`, `geom`, `geom_source`, and the version of GeoSupport used.**
 
 ### `longitude`
 + Mapped from dob_jobapplications `longitude` in jobnumber.sql
 + This field gets overwritten in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
++ This field is again modified in latlon.sql:
+    + It is set as the y-coordinate of the spatial object in `geom`, as long as `geom_source` is not "Lat/Long geosupport"
+    + It is overwritten by housing_input_research corrections, if exists
 + **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
 
 ### `geom`
@@ -348,7 +367,9 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
     + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `geo_bbl`
     + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `bbl`
     + In cases where the `geom` is still NULL, this is populated by the centroid of a dof DTM lot geometry if it can successfully merge based on `bbl`
-+ It is again modified in latlon.sql. If `geom` is empty, then it is set to a point created by the values in `latitude` and `longitude`
++ It is again modified in latlon.sql. 
+    + If `geom` is empty, then it is set to a point created by the values in `latitude` and `longitude`
+    + If `latitude` and `longitude` get overwritten by housing_input_research, this field gets set to a point created from the edited coordinates
 + **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
 
 ### `x_geomsource`
@@ -357,5 +378,8 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
     + In cases where the `geom` is still NULL and a merge with mappluto on `geo_bbl` is successful, this is populated by "BBL geosupport MapPLUTO"
     + In cases where the `geom` is still NULL and a merge with mappluto on `bbl` is successful, this is populated by "BBL DOB MapPLUTO"
     + In cases where the `geom` is still NULL and a merge with dof_dtm on `bbl` is successful, this is populated by "BBL DOB DTM"
-+ This field is modified in latlon.sql. If `geom` is empty at this point, then it is set to "Lat/Long DOB"
++ This field is modified in latlon.sql. 
+    + If `geom` is empty at this point, then it is set to "Lat/Long DOB"
+    + If `latitude` and `longitude` get overwritten by housing_input_research, this field gets set to "Lat/Long DCP"
+
 + **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
