@@ -332,7 +332,10 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 ### `latitude`
 + Mapped from dob_jobapplications `latitude` in jobnumber.sql
 + This field gets overwritten in geo_merge.sql, where it comes from a call to GeoSupport happening in geocode.py
-+ **This field depends on `address_house`, `address_street`, `boro`, and the version of GeoSupport used.**
++ This field is again modified in latlon.sql:
+    + It is set as the x-coordinate of the spatial object in `geom`, as long as `geom_source` is not "Lat/Long geosupport"
+    + If `geom` is empty, then 
++ **This field depends on `address_house`, `address_street`, `boro`, `geom`, `geom_source`, and the version of GeoSupport used.**
 
 ### `longitude`
 + Mapped from dob_jobapplications `longitude` in jobnumber.sql
@@ -345,6 +348,7 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
     + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `geo_bbl`
     + In cases where the `geom` is still NULL, this is populated by the centroid of mappluto lot geometry if it can successfully merge based on `bbl`
     + In cases where the `geom` is still NULL, this is populated by the centroid of a dof DTM lot geometry if it can successfully merge based on `bbl`
++ It is again modified in latlon.sql. If `geom` is empty, then it is set to a point created by the values in `latitude` and `longitude`
 + **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
 
 ### `x_geomsource`
@@ -353,4 +357,5 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
     + In cases where the `geom` is still NULL and a merge with mappluto on `geo_bbl` is successful, this is populated by "BBL geosupport MapPLUTO"
     + In cases where the `geom` is still NULL and a merge with mappluto on `bbl` is successful, this is populated by "BBL DOB MapPLUTO"
     + In cases where the `geom` is still NULL and a merge with dof_dtm on `bbl` is successful, this is populated by "BBL DOB DTM"
++ This field is modified in latlon.sql. If `geom` is empty at this point, then it is set to "Lat/Long DOB"
 + **This field depends on `latitude`, `longitude`, `geo_bbl`, `bbl`**
