@@ -21,6 +21,19 @@ Information about the tables used and/or created in the devdb build process. For
     + `geo_bbl`, `geo_bin`, having `total_units` within 5 of `units_prop`: match_method = 'BINandBBL'
     + `geo_bbl`, having `total_units` within 5 of `units_prop`: match_method = 'BBLONLY'
     + hny `geom` within developments `geom`: match_method = 'Spatial'
++ Also populated in hny_manual_match.sql, w
+
+### hny_geocode_results
++ Created in geocode_hny.py
++ Contains geocoded records from hpd_hny_units_by_building which aren't flagged as confidential, and where `reporting_construction_type` is "New Construction".
+
+### hny_manual_geocode_results
++ Created in geocode_hny.py
++ Contains geocoded records from housing_input_hny_job_manual
+
+### hny_manual
++ Created in hny_manual_geomerge.sql
++ Contains housing_input_hny_job_manual fields merged with hny_manual_geocode_results, along with a hash hny_id
 
 ## QAQC tables
 ### dev_qc_water 
