@@ -11,7 +11,7 @@ Information about the tables used and/or created in the devdb build process. For
 ### developments_hny
 + Created in dob_hny_create.sql. Initially contains a copy of developments.
 
-## hny
+### hny
 + Created in hny_create.sql
 + Initially contains content from hpd_hny_units_by_building merged with geocoded records from hpd_hny_units_by_building which aren't flagged as confidential, and where `reporting_construction_type` is "New Construction". Also merged with geocoded records from housing_input_hny_job_manual.
 
