@@ -15,9 +15,16 @@ Information about the tables used and/or created in the devdb build process. For
 + Created in hny_create.sql
 + Initially contains content from hpd_hny_units_by_building merged with geocoded records from hpd_hny_units_by_building which aren't flagged as confidential, and where `reporting_construction_type` is "New Construction". Also merged with geocoded records from housing_input_hny_job_manual.
 
+### hny_job_lookup
++ Created as an empty table in hny_job_lookup.sql (**CHANGE THIS**)
++ Contains `hny_id` (a hash) from hny, and `job_number`, `job_type` from developments_hny NB records where they are merged on:
+    + `geo_bbl`, `geo_bin`, having `total_units` within 5 of `units_prop`: match_method = 'BINandBBL'
+    + `geo_bbl`, having `total_units` within 5 of `units_prop`: match_method = 'BBLONLY'
+    + hny `geom` within developments `geom`: match_method = 'Spatial'
+
 ## QAQC tables
 ### dev_qc_water 
-+ Created in latlong.sql (** BUT SHOULDN'T BE!**)
++ Created in latlong.sql (**BUT SHOULDN'T BE!**)
 ### qc_millionbinresearch
 + Created in dropmillionbin.sql
 + Contains `job_number`,`job_type`, `dob_bin`, `geo_bin` from developments for records with million bins
