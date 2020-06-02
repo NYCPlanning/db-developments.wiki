@@ -8,6 +8,10 @@ Information about the tables used and/or created in the devdb build process. For
 ### developments
 + Created in create.sql, but not populated until jobnumber.sql (**these two scripts should be combined**)
 
+## QAQC tables
+### dev_qc_water 
++ Created in latlong.sql (** BUT SHOULDN'T BE!**)
+
 ### developments_co
 + Created in cotable.sql
 + Contains a subset of fields from dob_cofos where the job numbers exist in developments
