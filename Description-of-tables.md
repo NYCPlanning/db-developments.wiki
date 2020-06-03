@@ -3,6 +3,7 @@ Information about the tables used and/or created in the devdb build process. For
 ## Input tables 
 ### dob_cofos
 ### dob_jobapplications
+### hpd_hny_units_by_building
 
 ## Intermediate tables
 ### developments
