@@ -440,3 +440,11 @@ Mapped from dob_jobapplications in `ownerbusinessname` jobnumber.sql
 
 ### `pfirm15_flag`
 + Gets mapped from dcp_mappluto `pfirm15_fl` in pluto_merge.sql
+
+### `hny_id`
+
+### `hny_to_job_relate`
+
+### `all_hny_units`
+
+### `affordable_units`
