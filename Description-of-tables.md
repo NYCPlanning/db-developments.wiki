@@ -38,7 +38,7 @@ Information about the tables used and/or created in the devdb build process. For
 
 ## QAQC tables
 ### dev_qc_water 
-+ Created in latlong.sql (**BUT SHOULDN'T BE!**)
++ Created in latlong.sql
 ### qc_millionbinresearch
 + Created in dropmillionbin.sql
 + Contains `job_number`,`job_type`, `dob_bin`, `geo_bin` from developments for records with million bins
