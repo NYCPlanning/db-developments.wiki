@@ -49,3 +49,17 @@ Information about the tables used and/or created in the devdb build process. For
 + Contains a subset of fields from dob_cofos where the job numbers exist in developments
 
 ## Output tables (exports)
+### developments_export
++ Created in export.sql
++ The only purpose of this table, as distinct from developments_hny, is to rename and reorder columns. This was a last-step way of changing schema and should be built in to the process upstream.
++ Other last-step fixes update developments_export in export.sql, including 
+    + Forcing `occ_category` to be residential for records where corrections resulted in non-null unit fields, or there are keyword matches in `occ_category`, `occ_proposed`, `occ_initial`, excluding HNY hotels or dorms that are not mixed-use. Every other record has the `occ_category` forced to "Other." This should move upstream.
+    + Overwriting `units_initial`, `units_net`, and `units_prop` to zero for non-residential rows (after the forced correction above). This should be moved upstream.
+
+### devdb_export
++ Created in export.sql
++ This is a cut of developments_export where dates are in the desired range and the outlier flag is FALSE (this logic isn't relevant anymore)
+
+### housing_export
++ Created in export.sql
++ Same time cut as devdb_export, but only includes records where `occ_category` is "Other." Currently, the time filter logic gets repeated, rather than extracting housing_export as a subset of devdb_export.
