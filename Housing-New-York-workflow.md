@@ -41,7 +41,7 @@ We output matches we find automatically, prior to the automatic treatment of one
 
 | job_number | hny_id | all_counted_units | total_units | ... |
 | --- | --- | --- | --- | --- |
-| 12345678 | nvu83bf7tt2hbd | 5 | 10 | ... |
+| 1234567 | abcdef | 5 | 10 | ... |
 
 We also automatically populate a corrections table with the many-to-many matches.
 
