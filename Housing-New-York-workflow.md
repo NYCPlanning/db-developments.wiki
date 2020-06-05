@@ -23,7 +23,7 @@ Match records from `hpd_hny_units_by_building` with the DOB records in `developm
            + There is a hierarchy of match type: BIN & BBL, then BBL, then spatial
            + Even after applying this hierarchy, not all matches are one-to-one, and so we need to resolve this.
                + In cases where one development record matches with many hny records, affordable units get aggregated
-               + In cases where one hny record matches with many developments records, the match that gets preferenced is with the DOB job that has the smallest job number
+               + In cases where one hny record matches with many developments records, the match that gets preferenced is with the DOB job that has the lowest job number
 
 
 ## What is the roll of manual research?
