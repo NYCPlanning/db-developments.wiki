@@ -36,4 +36,32 @@ How much manual review is appropriate. It matters where in the process the manua
 
 For corrections to overwrite the logic handling one-to-many or many-to-one scenarios, they would need to happen post-processing.
 
+### Proposed corrections process:
+We output matches we find automatically, prior to the automatic treatment of one-to-many and many-to-one cases.
 
+| job_number | hny_id | all_counted_units | total_units | ... |
+| --- | --- | --- | --- | --- |
+| 12345678 | nvu83bf7tt2hbd | 5 | 10 | ... |
+
+We also automatically populate a corrections table with the many-to-many matches.
+
+| job_number | hny_id | fix_type |
+| --- | --- | --- |
+| 1234567 | abcdef |  |
+| 1234567 | ghijklm |  |
+| 7654321 | abcdef |  |
+| 7654321 | ghijklm |  |
+
+Corrections would involve filling in the `fix_type` column, and adding rows if necessary.
+
+| job_number | hny_id | fix_type |
+| --- | --- | --- |
+| 1234567 | abcdef | remove |
+| 1234567 | ghijklm |  |
+| 7654321 | abcdef |  |
+| 7654321 | ghijklm | remove |
+| 1234567 | nopqrst | add |
+
+We apply these changes to the matches file, then use the logic above to 
+1) Sum up all hny records that match with a single developments record
+2) Find the developments record with the smallest job_number to assign to a hny record
