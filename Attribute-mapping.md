@@ -7,12 +7,12 @@ For each, describe where it first comes from (data source and script that does t
 ### `job_type`
 + Mapped from dob_jobapplications `jobtype` in jobnumber.sql
 + In adminjobs.sql, records are removed based on this field in combination with `job_description`.
-+ In housing_input_research.sql, records with descriptions that indicate a test get removed
-+ In jobtype.sql, "A1" gets mapped to "Alteration", "DM" to "Demolition", "NB" to "New Building"
++ In jobtype.sql, "A1" gets mapped to "Alteration", "DM" to "Demolition", "NB" to "New Building".
 
 ### `job_description`
 + Mapped from dob_jobapplications `jobdescription` in jobnumber.sql
 + In adminjobs.sql, records are removed based on this field in combination with `job_type`.
++ In housing_input_research.sql, records with descriptions that indicate a test get removed.
 
 ### `occ_init`
 + Mapped from dob_jobapplications `existingoccupancy` in jobnumber.sql
