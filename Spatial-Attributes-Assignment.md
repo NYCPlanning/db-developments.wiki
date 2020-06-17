@@ -37,7 +37,9 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
 ```
 
 ## Geom Assignment
-### Relevant Files:
+
+### Relevant Files
+
 - `db-developments/developments_build/python/geocode.py`
 - `db-developments/developments_build/sql/_geo.sql`
 
@@ -117,14 +119,79 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
         geomsource text
     );
 ```
-4. Corrections are applied on `GEO_devdb` with manually researched `longitude`, `latitude` and `geom`. Note that you can find where geoms are coming from by looking at geomsource. e.g. 
+
+4. Corrections are applied on `GEO_devdb` with manually researched `longitude`, `latitude` and `geom`. Note that you can find where geoms are coming from by looking at geomsource. e.g.
 
     BIN DOB buildingfootprints
     BBL DOB MapPLUTO
     Lat/Long geosupport
     Lat/Long DCP
 
-
 ## Spatial Attributes Assignment
-### Relevant Files:
+
+### Relevant Files
+
 - `db-developments/developments_build/sql/_spatial.sql`
+
+1. Building on `GEO_devdb`, we will use the `geom` field to extract the spatial boundary fields using spatial join and create `_SPATIAL_devdb`. This table is created to help filling NULLs in any of the spatial attributes. Note that `geo_schoolelmntry`, `geo_schoolmiddle`, and `geo_schoolsubdist` are only coming from spatial joins.
+
+```sql
+    CREATE TABLE _SPATIAL_devdb (
+        uid integer,
+        geo_cd character varying,
+        geo_ntacode2010 character varying,
+        geo_censusblock2010 character varying,
+        geo_censustract2010 character varying,
+        geo_csd character varying,
+        geo_boro character varying,
+        geo_council character varying,
+        geo_bbl character varying,
+        geo_zipcode character varying,
+        geo_policeprct character varying,
+        geo_firecompany character varying,
+        geo_firebattalion character varying,
+        geo_firedivision character varying,
+        geo_puma character varying,
+        geo_bin character varying,
+        base_bbl character varying,
+        geo_schoolelmntry character varying,
+        geo_schoolmiddle character varying,
+        geo_schoolsubdist character varying
+    );
+```
+
+2. Merging `_SPATIAL_devdb` and `GEO_devdb` we will create a consolidated spatial attributes with both `geom` and other spatial boundaries.
+
+```sql
+    CREATE TABLE SPATIAL_devdb (
+        uid integer,
+        geo_bbl text,
+        geo_bin text,
+        geo_address_numbr text,
+        geo_address_street text,
+        geo_address text,
+        geo_zipcode text,
+        geo_boro text,
+        geo_cd text,
+        geo_council text,
+        geo_ntacode2010 text,
+        geo_ntaname2010 character varying,
+        geo_censusblock2010 text,
+        geo_censustract2010 text,
+        geo_csd text,
+        geo_policeprct text,
+        geo_firedivision text,
+        geo_firebattalion text,
+        geo_firecompany text,
+        geo_puma text,
+        geo_schoolelmntry character varying,
+        geo_schoolmiddle character varying,
+        geo_schoolsubdist character varying,
+        geo_latitude double precision,
+        geo_longitude double precision,
+        latitude double precision,
+        longitude double precision,
+        geom geometry,
+        geomsource text
+    );
+```
