@@ -37,6 +37,9 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
 ```
 
 ## Geom Assignment
+### Relevant Files:
+- `db-developments/developments_build/python/geocode.py`
+- `db-developments/developments_build/sql/_geo.sql`
 
 1. For every job in `_INIT_devdb` we will pass `address_numbr`,`address_street` and `boro`. Geocoded results will be recorded in `_GEO_devdb`. Here are the columns included below:
 
@@ -123,3 +126,5 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
 
 
 ## Spatial Attributes Assignment
+### Relevant Files:
+- `db-developments/developments_build/sql/_spatial.sql`
