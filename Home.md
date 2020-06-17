@@ -70,6 +70,3 @@ graph TD
     MID_devdb -->  HNY_devdb
 ```
 </details>
-
-<details>
-<summary> Before Refactor </summary> 
