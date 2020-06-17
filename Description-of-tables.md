@@ -1,5 +1,8 @@
 Information about the tables used and/or created in the devdb build process. For each, describes generally what it contains and find out where it gets created
 
+<details>
+<summary> Before Refactor </summary> 
+
 ## Input tables 
 ### dob_cofos
 ### dob_jobapplications
@@ -63,3 +66,4 @@ Information about the tables used and/or created in the devdb build process. For
 ### housing_export
 + Created in export.sql
 + Same time cut as devdb_export, but only includes records where `occ_category` is "Other." Currently, the time filter logic gets repeated, rather than extracting housing_export as a subset of devdb_export.
+</details>
