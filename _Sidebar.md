@@ -1,7 +1,5 @@
 # Developments Database (DevDB)
 
-### About
-
 ### Methodology
 - [Description of Tables](https://github.com/NYCPlanning/db-developments/wiki/Description-of-tables)
 ### Workflow
