@@ -1,12 +1,16 @@
 # Developments Database (DevDB)
 
 ### Methodology
-- [Description of Tables](https://github.com/NYCPlanning/db-developments/wiki/Description-of-tables)
+- [Table Descriptions](https://github.com/NYCPlanning/db-developments/wiki/Description-of-tables)
+
 ### Workflow
 - [Spatial](https://github.com/NYCPlanning/db-developments/wiki/Spatial-Attributes-Assignment)
 - [Occupancy](https://github.com/NYCPlanning/db-developments/wiki/Occupancy-Code)
+- [Units](https://github.com/NYCPlanning/db-developments/wiki/Units-Assignment)
+- [Status](https://github.com/NYCPlanning/db-developments/wiki/Status-Assignment)
 - [HNY](https://github.com/NYCPlanning/db-developments/wiki/Housing-New-York-workflow)
 - [Corrections](https://github.com/NYCPlanning/db-developments/wiki/Manual-corrections-workflow)
+- [QAQC](https://github.com/NYCPlanning/db-developments/wiki/QAQC-Process)
 
 ### Data Dictionary
 
