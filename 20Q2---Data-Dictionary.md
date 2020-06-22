@@ -1,0 +1,927 @@
+
+### `Job_Number`
+
+- **Longform Name**: `DOB Job Number`
+- **Old Name**: `job_number`
+- **Description**: The DOB job application number assigned when the applicant begins the application.This is the unique identifier for the application submitted to the Department of Buildings (DOB). It may contain several work types, and more work types may be added as the application review and the work continues. It is a 9-digit number where the first digit indicates the borough where the building is located.
+
+
+
+### `Job_Type`
+
+- **Longform Name**: `DOB Job Type`
+- **Old Name**: `job_type`
+- **Description**: DOB's type category for the job application. The following types are included in this database:New Building (NB): an application to build a new structure. “NB” cannot be selected if any existing building elements are to remain—for example a part of an old foundation, a portion of a façade that will be incorporated into the construction, etc.Alteration Type I (A1): a major alteration that will change the use, egress, or occupancy of the building.Demolition (DM): an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).For more information see https://www1.nyc.gov/site/buildings/homeowner/permits.page.
+
+
+
+### `Resid_Flag`
+
+- **Longform Name**: `Residential Flag`
+- **Old Name**: `occ_category`
+- **Description**: This field should be treated as a residential flag. A value of "residential" indicates that the job affects residential units in some way through new construction, alteration, or demolition. The only occupancy category included in the housing database is "residential."Mixed-use buildings containing residential units may have been filed as residential or under another occupancy type. Those filed under another occupancy type are not necessarily captured in this database. Note that certain records have been reclassified by DCP. For instance, if DCP had knowledge of a residential permit application actually being a hotel permit application, the occupancy category was changed. There may however still be misclassified records.  If initial occupancy or proposed occupancy from DOB is residential, occ_category is coded as "residential." Manual research was conducted at DCP to identify jobs where neither the initial or proposed occupancy was listed by DOB as residential, but the job description indicates the presence of residential uses. 
+
+
+
+### `Nonresid_Flag`
+
+- **Longform Name**: `Non-residential Flag`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `Job_Inactive`
+
+- **Longform Name**: `Job Inactive`
+- **Old Name**: `x_inactive`
+- **Description**: Flag for job applications that are likely inactive. These records should be excluded in most analyses of incomplete jobs. Note that this definition is probability based and therefore can not capture all permits that may eventually become inactive.
+
+
+
+### `Job_Status`
+
+- **Longform Name**: `DOB Job Status`
+- **Old Name**: `status`
+- **Description**: DCP recode of DOB's status label. More details on each DOB status is at https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf. Jobs typically move through status A through X over time as they reach certain approval milestones. Filed: job application is at status A - G at the time of publication. Application submitted by review is not yet in progress. In Progress: application at status H - P, except J. Plan examination is in progress but not yet approved. In Progress (last plan disapproved): application at status JPermit Issued: application at status Q and RComplete: application at status U and X, or CO issued for NB or A1 job typeComplete (demolition): application at status Q for DM job type.  Withdrawn: application at status 3*** DCP has decided to mark demolitions as complete when they receive a permit (status Q) because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
+
+
+
+### `Complete_Year`
+
+- **Longform Name**: `Completed Year`
+- **Old Name**: `*NEW*`
+- **Description**: Year the job was completed. For new buildings and alterations, this is defined as the year of the first certificate of occupancy issuance. For demolitions, this is the year that the demolition was permitted (reached status Q).
+
+
+
+### `Complete_Qrtr`
+
+- **Longform Name**: `Completed Quarter`
+- **Old Name**: `*NEW*`
+- **Description**: The year and quarter a job was completed. Follows the same logic as Complete_Year
+
+
+
+### `Permit_Year`
+
+- **Longform Name**: `Permitted Year`
+- **Old Name**: `*NEW*`
+- **Description**: Year the job was permitted. For all job types, this is defined as the status Q year. 
+
+
+
+### `Permit_Qrtr`
+
+- **Longform Name**: `Permitted Quarter`
+- **Old Name**: `*NEW*`
+- **Description**: The year and quarter the job was permitted. For all job types, this is defined as the status Q quarter. 
+
+
+
+### `ClassA_Init`
+
+- **Longform Name**: `Units Class A Initial`
+- **Old Name**: `units_init`
+- **Description**: Number of units that initially existed in building at time of job application, as reported by the applicant.
+
+
+
+### `ClassA_Prop`
+
+- **Longform Name**: `Units Class A Proposed`
+- **Old Name**: `units_prop`
+- **Description**: Number of final units proposed in job application after the proposed work has been completed, as reported by the applicant.
+
+
+
+### `ClassA_Net`
+
+- **Longform Name**: `Units Class A Net Change`
+- **Old Name**: `units_net`
+- **Description**: Net change in unit count between the number of units existing at the time of application and the number of units proposed
+
+
+
+### `ClassA_Complt`
+
+- **Longform Name**: `Units Class A Completed`
+- **Old Name**: `units_complete`
+- **Description**: Cumulative number of proposed units that have been completed at the time of publication, based on number of units having received temporary or final certificates of occupancy.
+
+
+
+### `ClassA_Incmpl`
+
+- **Longform Name**: `Units Class A Incomplete`
+- **Old Name**: `units_incomplete`
+- **Description**: Number of proposed units that have not yet been completed at the time of publication.
+
+
+
+### `ClassA_HNYAff`
+
+- **Longform Name**: `Units Affordable in Housing NY`
+- **Old Name**: `affordable_units`
+- **Description**: The total number of affordable units, counted towards the Housing New York plan, that are in the building.
+
+
+
+### `Hotel_Init`
+
+- **Longform Name**: `Units Hotel Initial`
+- **Old Name**: `nan`
+- **Description**: nan
+
+
+
+### `Hotel_Prop`
+
+- **Longform Name**: `Units Hotel Proposed`
+- **Old Name**: `nan`
+- **Description**: nan
+
+
+
+### `OtherB_Init`
+
+- **Longform Name**: `Units Other B Initial`
+- **Old Name**: `nan`
+- **Description**: nan
+
+
+
+### `OtherB_Prop`
+
+- **Longform Name**: `Units Other B Proposed`
+- **Old Name**: `nan`
+- **Description**: nan
+
+
+
+### `Boro`
+
+- **Longform Name**: `Borough`
+- **Old Name**: `boro`
+- **Description**: The NYC borough where the proposed work will take place.
+
+
+
+### `BIN`
+
+- **Longform Name**: `BIN`
+- **Old Name**: `bin`
+- **Description**: Geosupport BIN
+
+
+
+### `BBL`
+
+- **Longform Name**: `BBL`
+- **Old Name**: `bbl`
+- **Description**: Borough-Block-Lot tax ID number.
+
+
+
+### `Address_Numbr`
+
+- **Longform Name**: `Street Number`
+- **Old Name**: `address_house`
+- **Description**: The house number for the building where the proposed work will take place.
+
+
+
+### `Address_St`
+
+- **Longform Name**: `Street Name`
+- **Old Name**: `address_street`
+- **Description**: The street name for the building where the proposed work will take place.
+
+
+
+### `Address`
+
+- **Longform Name**: `Address`
+- **Old Name**: `address`
+- **Description**: Concatenated street number and street name for the building where the proposed work will take place.
+
+
+
+### `Occ_Initial`
+
+- **Longform Name**: `Occupancy Initial`
+- **Old Name**: `occ_init`
+- **Description**: DCP categorization of existing occupancy type at time of job application. This indicates what a site was used for before the proposed job. It is a simplified recode of DOB's initial occupancy type of the building.
+
+
+
+### `Occ_Proposed`
+
+- **Longform Name**: `Occupancy Proposed`
+- **Old Name**: `occ_prop`
+- **Description**: DCP categorization of proposed occupancy type at time of job application. This indicates what the site will be used for after the proposed job is complete.
+
+
+
+### `Job_Desc`
+
+- **Longform Name**: `DOB Job Description`
+- **Old Name**: `job_description`
+- **Description**: The general description of the work being applied for. This field is free text, and is filled out by the applicant.
+
+
+
+### `Date_Filed`
+
+- **Longform Name**: `Date Filed (Status A)`
+- **Old Name**: `status_a`
+- **Description**: Date of job status A (pre-filing application). This is the first step in the process for all job applications. The job application # is assigned at this status. This occurs when the applicant submits any part of the application (even a single form), in person or electronically.
+
+
+
+### `Date_StatusD`
+
+- **Longform Name**: `Status D`
+- **Old Name**: `status_d`
+- **Description**: Date of job status D (completed application on file). This is when all data entry is complete and payments have been made.
+
+
+
+### `Date_StatusP`
+
+- **Longform Name**: `Status P`
+- **Old Name**: `status_p`
+- **Description**: Date of job status P (plan examination approval). This is when the entire job has been approved by the plan examiner. The applicant can now apply for a permit.
+
+
+
+### `Date_Permittd`
+
+- **Longform Name**: `Date Permitted (Status Q)`
+- **Old Name**: `status_q`
+- **Description**: Date of job status Q (first partial permit issuance). This is when construction work may begin. This field should be used for identifying the number of permits approved in a given year.
+
+
+
+### `Date_StatusR`
+
+- **Longform Name**: `Status R`
+- **Old Name**: `status_r`
+- **Description**: Date of job status R (full permit issuance). This is when all necessary permits have been approved for a job.
+
+
+
+### `Date_StatusX`
+
+- **Longform Name**: `Status X`
+- **Old Name**: `status_x`
+- **Description**: Date of job status X (job completion). For new buildings and alterations, date of earliest certificate of occupancy issuance (date_complete) is more reliable in determining completion date.
+
+
+
+### `Date_LastUpdt`
+
+- **Longform Name**: `Date Last Status`
+- **Old Name**: `status_date`
+- **Description**: The date of the last update to the DOB record for the job filing.
+
+
+
+### `Date_Complete`
+
+- **Longform Name**: `Date Completed (First CO)`
+- **Old Name**: `co_earliest_effectivedate`
+- **Description**: DCP's best estimate of completion date, for all jobs. For new buildings and alterations, date complete is equal to the date of the earliest certificate of occupancy. For demolitions, date complete is equal to status Q (permit issued), since demolitions do not receive certificates of occupancy. Blank indicates no certificate of occupancy has been issued.Typically, a building can be considered complete at this stage. Large buildings with many units may have units receiving certificates of occupancy over a longer period of time. 
+
+
+
+### `ZoningDist1`
+
+- **Longform Name**: `Zoning District 1`
+- **Old Name**: `*NEW*`
+- **Description**: The primary zoning district of the tax lot per the applicant at time of application.For more information see http://www1.nyc.gov/site/planning/zoning/about-zoning.page.
+
+
+
+### `ZoningDist2`
+
+- **Longform Name**: `Zoning District 2`
+- **Old Name**: `*NEW*`
+- **Description**: The secondary zoning district of the tax lot per the applicant at time of application.
+
+
+
+### `ZoningDist3`
+
+- **Longform Name**: `Zoning District 3`
+- **Old Name**: `*NEW*`
+- **Description**: The teritary zoning district of the tax lot per the applicant at time of application.
+
+
+
+### `SpecialDist1`
+
+- **Longform Name**: `Special District 1`
+- **Old Name**: `*NEW*`
+- **Description**: The primary special zoning district of the tax lot per the applicant at time of application. Other zoning designations may appear in this field, such as industrial buziness zones (IBZ), mandatory inclusionary housing (MIH) areas, or other zoning designations. This is field is provided by the applicant, it is likely inconsistent. 
+
+
+
+### `SpecialDist2`
+
+- **Longform Name**: `Special District 2`
+- **Old Name**: `*NEW*`
+- **Description**: The secondary special zoning district of the tax lot per the applicant at time of application. Other zoning designations may appear in this field, such as industrial buziness zones (IBZ), mandatory inclusionary housing (MIH) areas, or other zoning designations. This is field is provided by the applicant, it is likely inconsistent.  
+
+
+
+### `Landmark`
+
+- **Longform Name**: `Landmark`
+- **Old Name**: `*NEW*`
+- **Description**: Indicates that the building has been designated as a landmark building by the Landmarks Preservation Commission.
+
+
+
+### `Stories_Init`
+
+- **Longform Name**: `Floors Initial`
+- **Old Name**: `stories_init`
+- **Description**: The existing number of floors in the building, as reported by the applicant.
+
+
+
+### `Stories_Prop`
+
+- **Longform Name**: `Floors Proposed`
+- **Old Name**: `stories_prop`
+- **Description**: The number of stories/floors in the building after the work is done, as reported by the applicant.
+
+
+
+### `Height_Init`
+
+- **Longform Name**: `Height Initial`
+- **Old Name**: `*NEW*`
+- **Description**: The height of the existing building in feet, as reported by the applicant.
+
+
+
+### `Height_Prop`
+
+- **Longform Name**: `Height Proposed`
+- **Old Name**: `*NEW*`
+- **Description**: The proposed height of the building in feet after the proposed work has been completed, as reported by the applicant.
+
+
+
+### `ZoningSF_Init`
+
+- **Longform Name**: `Zoning SqFt Initial`
+- **Old Name**: `zoningsft_init`
+- **Description**: The total zoning floor area for the existing building, if any. This is only required for new buildings and alterations.
+
+
+
+### `ZoningSF_Prop`
+
+- **Longform Name**: `Zoning SqFt Proposed`
+- **Old Name**: `zoningsft_prop`
+- **Description**: The total zoning floor area for the building after the proposed work is completed. This is only required for new buildings and alterations.
+
+
+
+### `ConstructnSF`
+
+- **Longform Name**: `Total Construction SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: The square footage of the floor area of the construction.
+
+
+
+### `Enlargement`
+
+- **Longform Name**: `Enlargement Type`
+- **Old Name**: `*NEW*`
+- **Description**: This indicates if the work to be done under the application will result in a horizontal and/or vertical enlargement. Values include: Horizontal, Vertical, Horizontal and Vertical, [blank].
+
+
+
+### `EnlargementSF`
+
+- **Longform Name**: `Enlargement SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: The additional square footage added by the construction enlargement, if any.
+
+
+
+### `CostEstimate`
+
+- **Longform Name**: `Cost Estimate`
+- **Old Name**: `*NEW*`
+- **Description**: Dollar amount that indicates the applicant's estimate for how much the job will cost.
+
+
+
+### `LoftBoardCert`
+
+- **Longform Name**: `Loft Board Certification`
+- **Old Name**: `*NEW*`
+- **Description**: Indicates that the job application involves a interim multiple dwelling (IMD) building. A loft board certificate is required for alteration of a registered IMD building. Check the Loft Board website for a list of IMD buildings or the BIS property Profile for LOFT designation.Y = yesBlank = no
+
+
+
+### `eDesignation`
+
+- **Longform Name**: `e-Designation`
+- **Old Name**: `*NEW*`
+- **Description**: Indicates whether or not the lot is designated with an “E” on the Zoning Maps of the City of New York for potential hazardous material contamination, air and/or noise quality impacts. Little “E” or RD Site: Anytime there is an environmental cleanup in the City of New York, the location is identified as “E” on DCP zoning maps. The Department of Environmental Protection must approve proposed work to ensure that the work satisfies environmental requirements.
+
+
+
+### `CurbCut`
+
+- **Longform Name**: `Curb Cut`
+- **Old Name**: `*NEW*`
+- **Description**: Indicates that the job application includes curb cut work. An angled drop cut to the curb in the roadway, street, public right of way, or similar, which provides access to the zoning or tax lot.X = YesBlank = no
+
+
+
+### `TractHomes`
+
+- **Longform Name**: `Tract Homes`
+- **Old Name**: `*NEW*`
+- **Description**: This indicates that a job filing is part of a housing development where all of the buildings will be built exactly the same way. There is a main job folder with all of the paperwork and plans. This was a common practice when there was a development boom, but is not common anymore.Expected values are D, N, P, Y
+
+
+
+### `Ownership`
+
+- **Longform Name**: `Ownership Type`
+- **Old Name**: `*NEW*`
+- **Description**: This indicates whether the property is government owned, the ownership structure, and non-profit status.
+
+
+
+### `Owner_FirstNm`
+
+- **Longform Name**: `Owner First Name`
+- **Old Name**: `*NEW*`
+- **Description**: The first name of the building owner.
+
+
+
+### `Owner_LastNm`
+
+- **Longform Name**: `Owner Last Name`
+- **Old Name**: `*NEW*`
+- **Description**: The last name of the building owner.
+
+
+
+### `Owner_BizNm`
+
+- **Longform Name**: `Owner Business Name`
+- **Old Name**: `*NEW*`
+- **Description**: The business name of the building owner.
+
+
+
+### `Owner_Address`
+
+- **Longform Name**: `Owner Address`
+- **Old Name**: `*NEW*`
+- **Description**: The house number and street for the building owner's address.
+
+
+
+### `Owner_ZipCode`
+
+- **Longform Name**: `Owner Zip Code`
+- **Old Name**: `*NEW*`
+- **Description**: The zip code for the building owner's address.
+
+
+
+### `Owner_Phone`
+
+- **Longform Name**: `Owner Phone Number`
+- **Old Name**: `*NEW*`
+- **Description**: The phone number for the building owner.
+
+
+
+### `SubsidyExpire`
+
+- **Longform Name**: `Subsidy Expiration Date`
+- **Old Name**: `*NEW*`
+- **Description**: When the last subsidy is set to expire 
+
+
+
+### `SubsidyName`
+
+- **Longform Name**: `Subsidy Name`
+- **Old Name**: `*NEW*`
+- **Description**: Subsidy program names (value is filled with concatenated list of programs) 
+
+
+
+### `RegultryCond`
+
+- **Longform Name**: `Regulatory Conditions of Subsidy`
+- **Old Name**: `*NEW*`
+- **Description**: Whether the property contains units that are subject to income restrictions or rent regulations as a result of the subsidies associated with the construction
+
+
+
+### `DHCR_Flag`
+
+- **Longform Name**: `NYS DHCR Rent Regulated Building`
+- **Old Name**: `*NEW*`
+- **Description**: Flag = true if rent regulated units exist on the parcel (according to 2017 DHCR list)
+
+
+
+### `DHCR_Class`
+
+- **Longform Name**: `NYS DHCR Class A or B Building`
+- **Old Name**: `*NEW*`
+- **Description**: Indicates if the rent regulated units are Class A or Class B (according to 2017 DHCR list)
+
+
+
+### `DHCR_Desc`
+
+- **Longform Name**: `NYS DHCR Description`
+- **Old Name**: `*NEW*`
+- **Description**: Concatenated list of values in Status 2 and Status 3 fields
+
+
+
+### `PLUTO_UnitRes`
+
+- **Longform Name**: `PLUTO Units Residential`
+- **Old Name**: `*NEW*`
+- **Description**: The sum of residential units in all buildings on the tax lot. If there are no residential units in the tax lot the field is zero.Hotels/motels, nursing homes and SROs do not have residential units, but boarding houses do. Basement units for building superintendents are counted as a residential unit. Update of residential units triggered when a DOB permit is issued.Field Name:TOTALUNITS(UnitsT
+
+
+
+### `PLUTO_BldgSF`
+
+- **Longform Name**: `PLUTO Building SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: The total gross area in square feet, except for condominium measurements, which come from the Condo Declaration and are net square footage not gross.
+
+
+
+### `PLUTO_ComSF`
+
+- **Longform Name**: `PLUTO Commercial SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: An estimate of the exterior dimensions of the portion of the structure(s) allocated for commercial use.
+
+
+
+### `PLUTO_OffcSF`
+
+- **Longform Name**: `PLUTO Office SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: An estimate of the exterior dimensions of the portion of the structure(s) allocated for office use.
+
+
+
+### `PLUTO_RetlSF`
+
+- **Longform Name**: `PLUTO Retail SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: An estimate of the exterior dimensions of the portion of the structure(s) allocated for retail use.
+
+
+
+### `PLUTO_ResSF`
+
+- **Longform Name**: `PLUTO Residential SqFt`
+- **Old Name**: `*NEW*`
+- **Description**: An estimate of the exterior dimensions of the portion of the structure(s) allocated for residential use.
+
+
+
+### `PLUTO_YrBuilt`
+
+- **Longform Name**: `PLUTO Year Built`
+- **Old Name**: `*NEW*`
+- **Description**: The year construction of the building was completed. **Note the DCP HED has found this to be untrue.**
+
+
+
+### `PLUTO_YrAlt1`
+
+- **Longform Name**: `PLUTO Most Recent Alteration Year`
+- **Old Name**: `*NEW*`
+- **Description**: If a building has only been altered once, YEAR ALTERED 1 is the date that alteration began.
+
+
+
+### `PLUTO_YrAlt2`
+
+- **Longform Name**: `PLUTO Second Most Recent Alteration Year`
+- **Old Name**: `*NEW*`
+- **Description**: If a building has only been altered once, this field is blank.
+
+
+
+### `PLUTO_BldgCls`
+
+- **Longform Name**: `PLUTO Building Class`
+- **Old Name**: `*NEW*`
+- **Description**: A code describing the major use of structures on the tax lot.
+
+
+
+### `PLUTO_LandUse`
+
+- **Longform Name**: `PLUTO Land Use`
+- **Old Name**: `*NEW*`
+- **Description**: A code for the tax lot's land use category. The Department of City Planning has created 11 land use categories and assigns each BUILDING CLASS to the most appropriate land use category.
+
+
+
+### `PLUTO_Owner`
+
+- **Longform Name**: `PLUTO Owner Name`
+- **Old Name**: `*NEW*`
+- **Description**: The name of the tax lot owner.
+
+
+
+### `PLUTO_OwnType`
+
+- **Longform Name**: `PLUTO Ownership Type`
+- **Old Name**: `*NEW*`
+- **Description**: A code indicating type of ownership for the tax lot.
+
+
+
+### `PLUTO_Condo`
+
+- **Longform Name**: `PLUTO Condominium Number`
+- **Old Name**: `*NEW*`
+- **Description**: The condominium number assigned to the complex. Condominium numbers are unique within a borough (see BOROUGH).
+
+
+
+### `PLUTO_Bldgs`
+
+- **Longform Name**: `PLUTO Number of Buildings`
+- **Old Name**: `*NEW*`
+- **Description**: The number of buildings on the tax lot. Extensions are not counted as separate buildings.
+
+
+
+### `PLUTO_Floors`
+
+- **Longform Name**: `PLUTO Number of Floors`
+- **Old Name**: `*NEW*`
+- **Description**: The number of full and partial stories starting from the ground floor, for the tallest building on the tax lot.
+
+
+
+### `PLUTO_Version`
+
+- **Longform Name**: `Version of PLUTO`
+- **Old Name**: `*NEW*`
+- **Description**: The version number for this release of PLUTO
+
+
+
+### `CenBlock2010`
+
+- **Longform Name**: `FIPS Census Block 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `BCTCB2010`
+
+- **Longform Name**: `BCTCB 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `BCT2010`
+
+- **Longform Name**: `BCT 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `NTA2010`
+
+- **Longform Name**: `NTA 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `NTAName2010`
+
+- **Longform Name**: `NTA Name 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `PUMA2010`
+
+- **Longform Name**: `PUMA 2010`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `ComunityDist`
+
+- **Longform Name**: `Community District`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `CouncilDist`
+
+- **Longform Name**: `Council District`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `SchoolSubDist`
+
+- **Longform Name**: `School Subdistrict`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `SchoolCommnty`
+
+- **Longform Name**: `Community School District`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `SchoolElmntry`
+
+- **Longform Name**: `Elementary School Zone`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `SchoolMiddle`
+
+- **Longform Name**: `Middle School Zone`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `FireCompany`
+
+- **Longform Name**: `Fire Company`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `FireBattalion`
+
+- **Longform Name**: `Fire Battalion`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `FireDivision`
+
+- **Longform Name**: `Fire Division`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `PolicePrecnct`
+
+- **Longform Name**: `Police Precinct`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `DEPDrainArea`
+
+- **Longform Name**: `DEP Drainage Planning Area`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `DEPPumpStatn`
+
+- **Longform Name**: `DEP Pump Station`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `PLUTO_FIRM07`
+
+- **Longform Name**: `PLUTO FIRM 2007`
+- **Old Name**: `*NEW*`
+- **Description**: A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplainas determined by FEMA’s 2007 Flood Insurance Rate Map.Note that buildings on the tax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain
+
+
+
+### `PLUTO_PFIRM15`
+
+- **Longform Name**: `PLUTO PFIRM 2015`
+- **Old Name**: `*NEW*`
+- **Description**: A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplainas determined by FEMA’s 2015 Preliminary Flood Insurance Rate Map.Note that buildings on thetax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain.
+
+
+
+### `Latitude`
+
+- **Longform Name**: `Latitude`
+- **Old Name**: `latitude`
+- **Description**: Latitude in WGS84 / SRID:4326
+
+
+
+### `Longitude`
+
+- **Longform Name**: `Longitude`
+- **Old Name**: `longitude`
+- **Description**: Longitude in WGS84 / SRID:4326
+
+
+
+### `GeomSource`
+
+- **Longform Name**: `Geography Source`
+- **Old Name**: `x_geomsource`
+- **Description**: Source of the geographic coordinates for the record. Key:
+
+
+
+### `DCPEditFields`
+
+- **Longform Name**: `DCP Edit Fields`
+- **Old Name**: `x_reason`
+- **Description**: List of fields that were edited by DCP. This only lists fields where original DOB source data was overwritten by DCP, and doesn't include fields where DCP recodes data as part of the standard methodology. 
+
+
+
+### `HNY_ID`
+
+- **Longform Name**: `Housing New York ID`
+- **Old Name**: `hny_id`
+- **Description**: nan
+
+
+
+### `HNY_JobRelate`
+
+- **Longform Name**: `Housing NY to Job Join Relationship`
+- **Old Name**: `hny_to_job_relat`
+- **Description**: nan
+
+
+
+### `FurmanCore_ID`
+
+- **Longform Name**: `Furman Center Core Data ID`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `NYSDHCR_ID`
+
+- **Longform Name**: `NYS DHCR Rent Stabilized Buildings`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
+
+
+### `Version`
+
+- **Longform Name**: `Version`
+- **Old Name**: `*NEW*`
+- **Description**: nan
+
