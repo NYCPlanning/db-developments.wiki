@@ -36,6 +36,23 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
     );
 ```
 
+## Geosupport Logic: 
+
+1. Input: 
+
+```sql
+-- for Devdb main table
+SELECT 
+    distinct uid, 
+    address_numbr as house_number,
+    address_street as street_name, 
+    boro as borough
+FROM _INIT_devdb
+```
+2. Pass through 1B `regular` mode
+3. If `2` failed, then pass through 1B `tpad` mode
+4. If `3` failed, then mark status as `failure`
+
 ## Geom Assignment
 
 ### Relevant Files
