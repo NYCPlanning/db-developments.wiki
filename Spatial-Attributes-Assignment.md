@@ -77,10 +77,11 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
     );
 ```
 
-2. To create the field `geom`, we use `longitude` and `latitude` from `_GEO_devdb` as default. For any records that are missing `longitude` and `latitude` or are geocoded using `TPAD`, we will create `geom` using the following hierachy:
+2. To create the field `geom`, we use `longitude` and `latitude` from `_GEO_devdb` as default. For all records, we will create `geom` using the following hierachy:
     1. Take geometry from using **DoITT building footprints** centroid using `bin` as a join_key (note `bin` from `dob_jobapplications` directly)
     2. Take geometry from using **DoITT building footprints** centroid using `geo_bin` as a join_key (note that `geo_bin` are bins from geosupport, taking from `_GEO_devdb`)
-    3. Lastly, take BBL centroid from **shoreline clipped MapPLUTO** using `bbl` as join_key (note `bbl` from `dob_jobapplications` directly)
+    3. Then take lat / long from BBL point via GeoSupport
+    4. Lastly, take BBL centroid from **shoreline clipped MapPLUTO** using `bbl` as join_key (note `bbl` from `dob_jobapplications` directly)
 
 3. Table `GEO_devdb` will be created with consolidated geometries with the following schema.
 
