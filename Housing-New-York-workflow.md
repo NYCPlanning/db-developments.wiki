@@ -1,5 +1,3 @@
-# Housing New York workflow
-
 ## Overview
 ### Goal
 Match records from `hpd_hny_units_by_building` with the DOB records in `developments`, in order to merge on columns related to the number of affordable units.
