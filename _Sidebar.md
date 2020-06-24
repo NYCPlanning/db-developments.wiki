@@ -1,6 +1,7 @@
 - About
     - [Table Descriptions](https://github.com/NYCPlanning/db-developments/wiki/Description-of-tables)
     - [Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/20Q2-Data-Dictionary)
+    - [Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/20Q2-Attribute-mapping)
     - [User Guide](/)
     - [Release Note](/)
 
@@ -13,11 +14,8 @@
     - [Corrections](https://github.com/NYCPlanning/db-developments/wiki/Manual-corrections-workflow)
     - [QAQC](https://github.com/NYCPlanning/db-developments/wiki/QAQC-Process)
 
-- User Guide
-
 - Previous Releases
-
-- 19Q4
-  - [19Q4 User Guide](https://github.com/NYCPlanning/db-developments/wiki/User-Guide-HDB-19Q4)
-  - [19Q4 Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/User-Dictionary-HDB-19Q4)
-  - [19Q4 Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/19Q4-Attribute-mapping)
+    - 19Q4
+        - [19Q4 User Guide](https://github.com/NYCPlanning/db-developments/wiki/User-Guide-HDB-19Q4)
+        - [19Q4 Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/User-Dictionary-HDB-19Q4)
+        - [19Q4 Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/19Q4-Attribute-mapping)
