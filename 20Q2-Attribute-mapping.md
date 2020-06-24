@@ -78,9 +78,8 @@ OR
 + The difference between `classa_init` and `classa_prop`
 
 ### `classa_complt`
-+ Dependent on `classa_net` and `co_latest_units`
-+ The difference between `classa_init` and `classa_prop`
-
++ Mapped from dob_cofos `numofdwellingunits`
++ The `numofdwellingunits` associated with the final CO or the latest temporary CO
 
 ### `job_desc`
 + Mapped from dob_jobapplications `jobdescription`.
