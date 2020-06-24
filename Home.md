@@ -1,4 +1,7 @@
-# Developments Database (DevDB)
+# Developments Database (DevDB) 
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/NYCPlanning/db-developments?label=version)
+![Weekly Run](https://github.com/NYCPlanning/db-developments/workflows/Weekly%20Run/badge.svg)
+![Build](https://github.com/NYCPlanning/db-developments/workflows/Build/badge.svg)
 
 The goal of the developments database is to provide a detailed view of both residential and non-residential development that has occured since the 2010 census. The core of the developments data base is a compilation of NYC DOB job and permit information. This data captures changes in units resulting from new buildings, major alterations, and demolitions. Rough timelines of development are captured in the [DOB job status dates](https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf). To more reliably capture development completion, the database also includes dates associated with certificates of occupancy. Where possible, the database also tracks Housing New York affordable units created as part of each development.
 
