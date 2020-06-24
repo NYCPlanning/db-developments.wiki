@@ -12,17 +12,18 @@
 ### `resid_flag`
 + This field should be treated as a residential flag. A value of "residential" indicates that the job affects residential units in some way through new construction, alteration, or demolition. The only occupancy category included in the housing database is "residential."  Mixed-use buildings containing residential units may have been filed as residential or under another occupancy type. Those filed under another occupancy type are not necessarily captured in this database. Note that certain records have been reclassified by DCP. For instance, if DCP had knowledge of a residential permit application actually being a hotel permit application, the occupancy category was changed. There may however still be misclassified records.  If initial occupancy or proposed occupancy from DOB is residential, occ_category is coded as "residential." Manual research was conducted at DCP to identify jobs where neither the initial or proposed occupancy was listed by DOB as residential, but the job description indicates the presence of residential uses. 
 
-Is it dependent on units, occ_initial and occ_proposed, or both?
 
 ### `nonresid_flag`
 How is this assigned?
 
 ### `job_inactive`
-+ "Flag for job applications that are likely inactive. These records should be excluded in most analyses of incomplete jobs. Note that this definition is probability based and therefore can not capture all permits that may eventually become inactive. 
-Jobs are flagged ""inactive"" by DCP in the following cases:
-1. If status is ""filed"" or ""in progress"" and the application's status hasn’t changed in 3 years
-2. If status is ""In progress (last plan disapproved)"" and the application's status hasn’t changed in 2 years"
-+ Assigned based on `date_lastupdt` and `job_status`
++ Dependent on `date_complete`, `job_status`, `date_lastupdt` 
++ A job can only be inactive if date_complete is NULL
++ A job is set to inactive for:
+1) `2. Plan Examination` jobs if the `date_lastupdt` is 2 or more years in the past
+2) `1. Filed` jobs where `date_lastupdt` is 3 or more years in the past
+3) All jobs where the status is `9. Withdrawn`
+4) If a job with a status that is not `5. Complete` matches with another job that has more that 0 classa_net units and a status of `5. Complete` on address and job_type and the `date_lastupdt` of the non complete job is before the `date_lastupdt` of the complete job.
 
 ### `job_status`
 + Dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and date fields
