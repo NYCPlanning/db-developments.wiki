@@ -49,6 +49,38 @@ OR
 - `paid` IS NOT NULL THEN `1. Filed Application`
 - ` date_filed` IS NOT NULL THEN `1. Filed Application`
 
+### `complete_year`
++ Dependent on `date_complete`.
++ The year of `date_complete`.
+
+### `complete_qrtr`
++ Dependent on `date_complete`.
++ The quarter of the year of `date_complete`.
+
+### `permit_year` 
++ Dependent on `date_permittd`.
++ The year of `date_permittd`.
+
+### `permit_qrtr` 
++ Dependent on `date_permittd`.
++ The quarter of the year of `date_permittd`.
+
+### `classa_init`
++ Mapped from dob_jobapplications `existingdwellingunits`
++ Set to 0 for New Buildings and if the `existingdwellingunits` is NULL
+
+### `classa_prop`
++ Mapped from dob_jobapplications `proposeddwellingunits`
++ Set to 0 for Demolitions and if the `proposeddwellingunits` is NULL
+
+### `classa_net`
++ Dependent on `classa_init` and `classa_prop`
++ The difference between `classa_init` and `classa_prop`
+
+### `classa_complt`
++ Dependent on `classa_net` and `co_latest_units`
++ The difference between `classa_init` and `classa_prop`
+
 
 ### `job_desc`
 + Mapped from dob_jobapplications `jobdescription`.
