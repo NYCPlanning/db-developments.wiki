@@ -1,9 +1,7 @@
-# Developments Database (DevDB)
-
 ### About
 - [Table Descriptions](/Description-of-tables)
 - [Data Dictionary](/20Q2-Data-Dictionary)
-- [User Guide](#)
+- [User Guide](/)
 
 ### Workflow
 - [Spatial](/Spatial-Attributes-Assignment)
