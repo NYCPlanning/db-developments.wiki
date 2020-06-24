@@ -1,4 +1,5 @@
 # Developments Database (DevDB) 
+
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/NYCPlanning/db-developments?label=version)
 ![Weekly Run](https://github.com/NYCPlanning/db-developments/workflows/Weekly%20Run/badge.svg)
 ![Build](https://github.com/NYCPlanning/db-developments/workflows/Build/badge.svg)
