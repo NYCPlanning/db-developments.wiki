@@ -1,5 +1,3 @@
-# Sidebar 
-
 - About
     - [Table Descriptions](/Description-of-tables)
     - [Data Dictionary](/20Q2-Data-Dictionary)
