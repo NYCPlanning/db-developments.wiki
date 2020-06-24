@@ -1,7 +1,8 @@
 - About
     - [Table Descriptions](/Description-of-tables)
-    - [User Guide](/)
     - [Data Dictionary](/20Q2-Data-Dictionary)
+    - [Attribute Mapping](/20Q2-Attribute-mapping)
+    - [User Guide](/)
     - [Release Note](/)
 
 - Workflow
@@ -14,6 +15,11 @@
     - [QAQC](/QAQC-Process)
 
 - Previous Releases
-    - 19Q4
-        - [User Guide](/User-Guide-HDB-19Q4)
-        - [Data Dictionary](/User-Dictionary-HDB-19Q4)
+    <details>
+    <summary>19Q4</summary>
+
+    - [User Guide](/User-Guide-HDB-19Q4)
+    - [Data Dictionary](/User-Dictionary-HDB-19Q4)
+    - [Attribute Mapping](/19Q4-Attribute-mapping)
+
+    </details>
