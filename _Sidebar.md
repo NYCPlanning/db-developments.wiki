@@ -15,7 +15,11 @@
     - [QAQC](https://github.com/NYCPlanning/db-developments/wiki/QAQC-Process)
 
 - Previous Releases
-    - 19Q4
-        - [19Q4 User Guide](https://github.com/NYCPlanning/db-developments/wiki/User-Guide-HDB-19Q4)
-        - [19Q4 Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/User-Dictionary-HDB-19Q4)
-        - [19Q4 Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/19Q4-Attribute-mapping)
+    <details>
+    <summary>19Q4</summary>
+
+    - [User Guide](https://github.com/NYCPlanning/db-developments/wiki/User-Guide-HDB-19Q4)
+    - [Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/User-Dictionary-HDB-19Q4)
+    - [Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/19Q4-Attribute-mapping)
+
+    </details>
