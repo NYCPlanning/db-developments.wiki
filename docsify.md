@@ -1,7 +1,7 @@
 - About
     - [Table Descriptions](/Description-of-tables)
-    - [Data Dictionary](/20Q2-Data-Dictionary)
     - [User Guide](/)
+    - [Data Dictionary](/20Q2-Data-Dictionary)
     - [Release Note](/)
 
 - Workflow
@@ -13,10 +13,7 @@
     - [Corrections](/Manual-corrections-workflow)
     - [QAQC](/QAQC-Process)
 
-- User Guide
-
 - Previous Releases
-
-- 19Q4
-  - [19Q4 User Guide](/User-Guide-HDB-19Q4)
-  - [19Q4 Data Dictionary](/User-Dictionary-HDB-19Q4)
+    - 19Q4
+        - [User Guide](/User-Guide-HDB-19Q4)
+        - [Data Dictionary](/User-Dictionary-HDB-19Q4)
