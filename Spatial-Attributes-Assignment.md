@@ -36,7 +36,7 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
     );
 ```
 
-## Geosupport Logic: 
+## Geosupport Logic
 
 1. Input: 
 
@@ -145,7 +145,7 @@ Spatial Attributes can be put into two categories, geometries (`geom`, `longtitu
     Lat/Long geosupport
     Lat/Long DCP
 
-## Spatial Attributes Assignment
+## Spatial Attributes
 
 ### Relevant Files
 
