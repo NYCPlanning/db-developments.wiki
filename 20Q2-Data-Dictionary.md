@@ -1,5 +1,5 @@
 
-### `Job_Number`
+### Job_Number
 
 - **Longform Name**: `DOB Job Number`
 - **Old Name**: `job_number`
@@ -7,7 +7,7 @@
 
 
 
-### `Job_Type`
+### Job_Type
 
 - **Longform Name**: `DOB Job Type`
 - **Old Name**: `job_type`
@@ -15,7 +15,7 @@
 
 
 
-### `Resid_Flag`
+### Resid_Flag
 
 - **Longform Name**: `Residential Flag`
 - **Old Name**: `occ_category`
@@ -23,7 +23,7 @@
 
 
 
-### `Nonresid_Flag`
+### Nonresid_Flag
 
 - **Longform Name**: `Non-residential Flag`
 - **Old Name**: `*NEW*`
@@ -31,7 +31,7 @@
 
 
 
-### `Job_Inactive`
+### Job_Inactive
 
 - **Longform Name**: `Job Inactive`
 - **Old Name**: `x_inactive`
@@ -39,7 +39,7 @@
 
 
 
-### `Job_Status`
+### Job_Status
 
 - **Longform Name**: `DOB Job Status`
 - **Old Name**: `status`
@@ -47,7 +47,7 @@
 
 
 
-### `Complete_Year`
+### Complete_Year
 
 - **Longform Name**: `Completed Year`
 - **Old Name**: `*NEW*`
@@ -55,7 +55,7 @@
 
 
 
-### `Complete_Qrtr`
+### Complete_Qrtr
 
 - **Longform Name**: `Completed Quarter`
 - **Old Name**: `*NEW*`
@@ -63,7 +63,7 @@
 
 
 
-### `Permit_Year`
+### Permit_Year
 
 - **Longform Name**: `Permitted Year`
 - **Old Name**: `*NEW*`
@@ -71,7 +71,7 @@
 
 
 
-### `Permit_Qrtr`
+### Permit_Qrtr
 
 - **Longform Name**: `Permitted Quarter`
 - **Old Name**: `*NEW*`
@@ -79,7 +79,7 @@
 
 
 
-### `ClassA_Init`
+### ClassA_Init
 
 - **Longform Name**: `Units Class A Initial`
 - **Old Name**: `units_init`
@@ -87,7 +87,7 @@
 
 
 
-### `ClassA_Prop`
+### ClassA_Prop
 
 - **Longform Name**: `Units Class A Proposed`
 - **Old Name**: `units_prop`
@@ -95,7 +95,7 @@
 
 
 
-### `ClassA_Net`
+### ClassA_Net
 
 - **Longform Name**: `Units Class A Net Change`
 - **Old Name**: `units_net`
@@ -103,7 +103,7 @@
 
 
 
-### `ClassA_Complt`
+### ClassA_Complt
 
 - **Longform Name**: `Units Class A Completed`
 - **Old Name**: `units_complete`
@@ -111,7 +111,7 @@
 
 
 
-### `ClassA_Incmpl`
+### ClassA_Incmpl
 
 - **Longform Name**: `Units Class A Incomplete`
 - **Old Name**: `units_incomplete`
@@ -119,7 +119,7 @@
 
 
 
-### `ClassA_HNYAff`
+### ClassA_HNYAff
 
 - **Longform Name**: `Units Affordable in Housing NY`
 - **Old Name**: `affordable_units`
@@ -127,7 +127,7 @@
 
 
 
-### `Hotel_Init`
+### Hotel_Init
 
 - **Longform Name**: `Units Hotel Initial`
 - **Old Name**: `nan`
@@ -135,7 +135,7 @@
 
 
 
-### `Hotel_Prop`
+### Hotel_Prop
 
 - **Longform Name**: `Units Hotel Proposed`
 - **Old Name**: `nan`
@@ -143,7 +143,7 @@
 
 
 
-### `OtherB_Init`
+### OtherB_Init
 
 - **Longform Name**: `Units Other B Initial`
 - **Old Name**: `nan`
@@ -151,7 +151,7 @@
 
 
 
-### `OtherB_Prop`
+### OtherB_Prop
 
 - **Longform Name**: `Units Other B Proposed`
 - **Old Name**: `nan`
@@ -159,7 +159,7 @@
 
 
 
-### `Boro`
+### Boro
 
 - **Longform Name**: `Borough`
 - **Old Name**: `boro`
@@ -167,7 +167,7 @@
 
 
 
-### `BIN`
+### BIN
 
 - **Longform Name**: `BIN`
 - **Old Name**: `bin`
@@ -175,7 +175,7 @@
 
 
 
-### `BBL`
+### BBL
 
 - **Longform Name**: `BBL`
 - **Old Name**: `bbl`
@@ -183,7 +183,7 @@
 
 
 
-### `Address_Numbr`
+### Address_Numbr
 
 - **Longform Name**: `Street Number`
 - **Old Name**: `address_house`
@@ -191,7 +191,7 @@
 
 
 
-### `Address_St`
+### Address_St
 
 - **Longform Name**: `Street Name`
 - **Old Name**: `address_street`
@@ -199,7 +199,7 @@
 
 
 
-### `Address`
+### Address
 
 - **Longform Name**: `Address`
 - **Old Name**: `address`
@@ -207,7 +207,7 @@
 
 
 
-### `Occ_Initial`
+### Occ_Initial
 
 - **Longform Name**: `Occupancy Initial`
 - **Old Name**: `occ_init`
@@ -215,7 +215,7 @@
 
 
 
-### `Occ_Proposed`
+### Occ_Proposed
 
 - **Longform Name**: `Occupancy Proposed`
 - **Old Name**: `occ_prop`
@@ -223,7 +223,7 @@
 
 
 
-### `Job_Desc`
+### Job_Desc
 
 - **Longform Name**: `DOB Job Description`
 - **Old Name**: `job_description`
@@ -231,7 +231,7 @@
 
 
 
-### `Date_Filed`
+### Date_Filed
 
 - **Longform Name**: `Date Filed (Status A)`
 - **Old Name**: `status_a`
@@ -239,7 +239,7 @@
 
 
 
-### `Date_StatusD`
+### Date_StatusD
 
 - **Longform Name**: `Status D`
 - **Old Name**: `status_d`
@@ -247,7 +247,7 @@
 
 
 
-### `Date_StatusP`
+### Date_StatusP
 
 - **Longform Name**: `Status P`
 - **Old Name**: `status_p`
@@ -255,7 +255,7 @@
 
 
 
-### `Date_Permittd`
+### Date_Permittd
 
 - **Longform Name**: `Date Permitted (Status Q)`
 - **Old Name**: `status_q`
@@ -263,7 +263,7 @@
 
 
 
-### `Date_StatusR`
+### Date_StatusR
 
 - **Longform Name**: `Status R`
 - **Old Name**: `status_r`
@@ -271,7 +271,7 @@
 
 
 
-### `Date_StatusX`
+### Date_StatusX
 
 - **Longform Name**: `Status X`
 - **Old Name**: `status_x`
@@ -279,7 +279,7 @@
 
 
 
-### `Date_LastUpdt`
+### Date_LastUpdt
 
 - **Longform Name**: `Date Last Status`
 - **Old Name**: `status_date`
@@ -287,7 +287,7 @@
 
 
 
-### `Date_Complete`
+### Date_Complete
 
 - **Longform Name**: `Date Completed (First CO)`
 - **Old Name**: `co_earliest_effectivedate`
@@ -295,7 +295,7 @@
 
 
 
-### `ZoningDist1`
+### ZoningDist1
 
 - **Longform Name**: `Zoning District 1`
 - **Old Name**: `*NEW*`
@@ -303,7 +303,7 @@
 
 
 
-### `ZoningDist2`
+### ZoningDist2
 
 - **Longform Name**: `Zoning District 2`
 - **Old Name**: `*NEW*`
@@ -311,7 +311,7 @@
 
 
 
-### `ZoningDist3`
+### ZoningDist3
 
 - **Longform Name**: `Zoning District 3`
 - **Old Name**: `*NEW*`
@@ -319,7 +319,7 @@
 
 
 
-### `SpecialDist1`
+### SpecialDist1
 
 - **Longform Name**: `Special District 1`
 - **Old Name**: `*NEW*`
@@ -327,7 +327,7 @@
 
 
 
-### `SpecialDist2`
+### SpecialDist2
 
 - **Longform Name**: `Special District 2`
 - **Old Name**: `*NEW*`
@@ -335,7 +335,7 @@
 
 
 
-### `Landmark`
+### Landmark
 
 - **Longform Name**: `Landmark`
 - **Old Name**: `*NEW*`
@@ -343,7 +343,7 @@
 
 
 
-### `Stories_Init`
+### Stories_Init
 
 - **Longform Name**: `Floors Initial`
 - **Old Name**: `stories_init`
@@ -351,7 +351,7 @@
 
 
 
-### `Stories_Prop`
+### Stories_Prop
 
 - **Longform Name**: `Floors Proposed`
 - **Old Name**: `stories_prop`
@@ -359,7 +359,7 @@
 
 
 
-### `Height_Init`
+### Height_Init
 
 - **Longform Name**: `Height Initial`
 - **Old Name**: `*NEW*`
@@ -367,7 +367,7 @@
 
 
 
-### `Height_Prop`
+### Height_Prop
 
 - **Longform Name**: `Height Proposed`
 - **Old Name**: `*NEW*`
@@ -375,7 +375,7 @@
 
 
 
-### `ZoningSF_Init`
+### ZoningSF_Init
 
 - **Longform Name**: `Zoning SqFt Initial`
 - **Old Name**: `zoningsft_init`
@@ -383,7 +383,7 @@
 
 
 
-### `ZoningSF_Prop`
+### ZoningSF_Prop
 
 - **Longform Name**: `Zoning SqFt Proposed`
 - **Old Name**: `zoningsft_prop`
@@ -391,7 +391,7 @@
 
 
 
-### `ConstructnSF`
+### ConstructnSF
 
 - **Longform Name**: `Total Construction SqFt`
 - **Old Name**: `*NEW*`
@@ -399,7 +399,7 @@
 
 
 
-### `Enlargement`
+### Enlargement
 
 - **Longform Name**: `Enlargement Type`
 - **Old Name**: `*NEW*`
@@ -407,7 +407,7 @@
 
 
 
-### `EnlargementSF`
+### EnlargementSF
 
 - **Longform Name**: `Enlargement SqFt`
 - **Old Name**: `*NEW*`
@@ -415,7 +415,7 @@
 
 
 
-### `CostEstimate`
+### CostEstimate
 
 - **Longform Name**: `Cost Estimate`
 - **Old Name**: `*NEW*`
@@ -423,7 +423,7 @@
 
 
 
-### `LoftBoardCert`
+### LoftBoardCert
 
 - **Longform Name**: `Loft Board Certification`
 - **Old Name**: `*NEW*`
@@ -431,7 +431,7 @@
 
 
 
-### `eDesignation`
+### eDesignation
 
 - **Longform Name**: `e-Designation`
 - **Old Name**: `*NEW*`
@@ -439,7 +439,7 @@
 
 
 
-### `CurbCut`
+### CurbCut
 
 - **Longform Name**: `Curb Cut`
 - **Old Name**: `*NEW*`
@@ -447,7 +447,7 @@
 
 
 
-### `TractHomes`
+### TractHomes
 
 - **Longform Name**: `Tract Homes`
 - **Old Name**: `*NEW*`
@@ -455,7 +455,7 @@
 
 
 
-### `Ownership`
+### Ownership
 
 - **Longform Name**: `Ownership Type`
 - **Old Name**: `*NEW*`
@@ -463,7 +463,7 @@
 
 
 
-### `Owner_FirstNm`
+### Owner_FirstNm
 
 - **Longform Name**: `Owner First Name`
 - **Old Name**: `*NEW*`
@@ -471,7 +471,7 @@
 
 
 
-### `Owner_LastNm`
+### Owner_LastNm
 
 - **Longform Name**: `Owner Last Name`
 - **Old Name**: `*NEW*`
@@ -479,7 +479,7 @@
 
 
 
-### `Owner_BizNm`
+### Owner_BizNm
 
 - **Longform Name**: `Owner Business Name`
 - **Old Name**: `*NEW*`
@@ -487,7 +487,7 @@
 
 
 
-### `Owner_Address`
+### Owner_Address
 
 - **Longform Name**: `Owner Address`
 - **Old Name**: `*NEW*`
@@ -495,7 +495,7 @@
 
 
 
-### `Owner_ZipCode`
+### Owner_ZipCode
 
 - **Longform Name**: `Owner Zip Code`
 - **Old Name**: `*NEW*`
@@ -503,7 +503,7 @@
 
 
 
-### `Owner_Phone`
+### Owner_Phone
 
 - **Longform Name**: `Owner Phone Number`
 - **Old Name**: `*NEW*`
@@ -511,7 +511,7 @@
 
 
 
-### `SubsidyExpire`
+### SubsidyExpire
 
 - **Longform Name**: `Subsidy Expiration Date`
 - **Old Name**: `*NEW*`
@@ -519,7 +519,7 @@
 
 
 
-### `SubsidyName`
+### SubsidyName
 
 - **Longform Name**: `Subsidy Name`
 - **Old Name**: `*NEW*`
@@ -527,7 +527,7 @@
 
 
 
-### `RegultryCond`
+### RegultryCond
 
 - **Longform Name**: `Regulatory Conditions of Subsidy`
 - **Old Name**: `*NEW*`
@@ -535,7 +535,7 @@
 
 
 
-### `DHCR_Flag`
+### DHCR_Flag
 
 - **Longform Name**: `NYS DHCR Rent Regulated Building`
 - **Old Name**: `*NEW*`
@@ -543,7 +543,7 @@
 
 
 
-### `DHCR_Class`
+### DHCR_Class
 
 - **Longform Name**: `NYS DHCR Class A or B Building`
 - **Old Name**: `*NEW*`
@@ -551,7 +551,7 @@
 
 
 
-### `DHCR_Desc`
+### DHCR_Desc
 
 - **Longform Name**: `NYS DHCR Description`
 - **Old Name**: `*NEW*`
@@ -559,7 +559,7 @@
 
 
 
-### `PLUTO_UnitRes`
+### PLUTO_UnitRes
 
 - **Longform Name**: `PLUTO Units Residential`
 - **Old Name**: `*NEW*`
@@ -567,7 +567,7 @@
 
 
 
-### `PLUTO_BldgSF`
+### PLUTO_BldgSF
 
 - **Longform Name**: `PLUTO Building SqFt`
 - **Old Name**: `*NEW*`
@@ -575,7 +575,7 @@
 
 
 
-### `PLUTO_ComSF`
+### PLUTO_ComSF
 
 - **Longform Name**: `PLUTO Commercial SqFt`
 - **Old Name**: `*NEW*`
@@ -583,7 +583,7 @@
 
 
 
-### `PLUTO_OffcSF`
+### PLUTO_OffcSF
 
 - **Longform Name**: `PLUTO Office SqFt`
 - **Old Name**: `*NEW*`
@@ -591,7 +591,7 @@
 
 
 
-### `PLUTO_RetlSF`
+### PLUTO_RetlSF
 
 - **Longform Name**: `PLUTO Retail SqFt`
 - **Old Name**: `*NEW*`
@@ -599,7 +599,7 @@
 
 
 
-### `PLUTO_ResSF`
+### PLUTO_ResSF
 
 - **Longform Name**: `PLUTO Residential SqFt`
 - **Old Name**: `*NEW*`
@@ -607,7 +607,7 @@
 
 
 
-### `PLUTO_YrBuilt`
+### PLUTO_YrBuilt
 
 - **Longform Name**: `PLUTO Year Built`
 - **Old Name**: `*NEW*`
@@ -615,7 +615,7 @@
 
 
 
-### `PLUTO_YrAlt1`
+### PLUTO_YrAlt1
 
 - **Longform Name**: `PLUTO Most Recent Alteration Year`
 - **Old Name**: `*NEW*`
@@ -623,7 +623,7 @@
 
 
 
-### `PLUTO_YrAlt2`
+### PLUTO_YrAlt2
 
 - **Longform Name**: `PLUTO Second Most Recent Alteration Year`
 - **Old Name**: `*NEW*`
@@ -631,7 +631,7 @@
 
 
 
-### `PLUTO_BldgCls`
+### PLUTO_BldgCls
 
 - **Longform Name**: `PLUTO Building Class`
 - **Old Name**: `*NEW*`
@@ -639,7 +639,7 @@
 
 
 
-### `PLUTO_LandUse`
+### PLUTO_LandUse
 
 - **Longform Name**: `PLUTO Land Use`
 - **Old Name**: `*NEW*`
@@ -647,7 +647,7 @@
 
 
 
-### `PLUTO_Owner`
+### PLUTO_Owner
 
 - **Longform Name**: `PLUTO Owner Name`
 - **Old Name**: `*NEW*`
@@ -655,7 +655,7 @@
 
 
 
-### `PLUTO_OwnType`
+### PLUTO_OwnType
 
 - **Longform Name**: `PLUTO Ownership Type`
 - **Old Name**: `*NEW*`
@@ -663,7 +663,7 @@
 
 
 
-### `PLUTO_Condo`
+### PLUTO_Condo
 
 - **Longform Name**: `PLUTO Condominium Number`
 - **Old Name**: `*NEW*`
@@ -671,7 +671,7 @@
 
 
 
-### `PLUTO_Bldgs`
+### PLUTO_Bldgs
 
 - **Longform Name**: `PLUTO Number of Buildings`
 - **Old Name**: `*NEW*`
@@ -679,7 +679,7 @@
 
 
 
-### `PLUTO_Floors`
+### PLUTO_Floors
 
 - **Longform Name**: `PLUTO Number of Floors`
 - **Old Name**: `*NEW*`
@@ -687,7 +687,7 @@
 
 
 
-### `PLUTO_Version`
+### PLUTO_Version
 
 - **Longform Name**: `Version of PLUTO`
 - **Old Name**: `*NEW*`
@@ -695,7 +695,7 @@
 
 
 
-### `CenBlock2010`
+### CenBlock2010
 
 - **Longform Name**: `FIPS Census Block 2010`
 - **Old Name**: `*NEW*`
@@ -703,7 +703,7 @@
 
 
 
-### `BCTCB2010`
+### BCTCB2010
 
 - **Longform Name**: `BCTCB 2010`
 - **Old Name**: `*NEW*`
@@ -711,7 +711,7 @@
 
 
 
-### `BCT2010`
+### BCT2010
 
 - **Longform Name**: `BCT 2010`
 - **Old Name**: `*NEW*`
@@ -719,7 +719,7 @@
 
 
 
-### `NTA2010`
+### NTA2010
 
 - **Longform Name**: `NTA 2010`
 - **Old Name**: `*NEW*`
@@ -727,7 +727,7 @@
 
 
 
-### `NTAName2010`
+### NTAName2010
 
 - **Longform Name**: `NTA Name 2010`
 - **Old Name**: `*NEW*`
@@ -735,7 +735,7 @@
 
 
 
-### `PUMA2010`
+### PUMA2010
 
 - **Longform Name**: `PUMA 2010`
 - **Old Name**: `*NEW*`
@@ -743,7 +743,7 @@
 
 
 
-### `ComunityDist`
+### ComunityDist
 
 - **Longform Name**: `Community District`
 - **Old Name**: `*NEW*`
@@ -751,7 +751,7 @@
 
 
 
-### `CouncilDist`
+### CouncilDist
 
 - **Longform Name**: `Council District`
 - **Old Name**: `*NEW*`
@@ -759,7 +759,7 @@
 
 
 
-### `SchoolSubDist`
+### SchoolSubDist
 
 - **Longform Name**: `School Subdistrict`
 - **Old Name**: `*NEW*`
@@ -767,7 +767,7 @@
 
 
 
-### `SchoolCommnty`
+### SchoolCommnty
 
 - **Longform Name**: `Community School District`
 - **Old Name**: `*NEW*`
@@ -775,7 +775,7 @@
 
 
 
-### `SchoolElmntry`
+### SchoolElmntry
 
 - **Longform Name**: `Elementary School Zone`
 - **Old Name**: `*NEW*`
@@ -783,7 +783,7 @@
 
 
 
-### `SchoolMiddle`
+### SchoolMiddle
 
 - **Longform Name**: `Middle School Zone`
 - **Old Name**: `*NEW*`
@@ -791,7 +791,7 @@
 
 
 
-### `FireCompany`
+### FireCompany
 
 - **Longform Name**: `Fire Company`
 - **Old Name**: `*NEW*`
@@ -799,7 +799,7 @@
 
 
 
-### `FireBattalion`
+### FireBattalion
 
 - **Longform Name**: `Fire Battalion`
 - **Old Name**: `*NEW*`
@@ -807,7 +807,7 @@
 
 
 
-### `FireDivision`
+### FireDivision
 
 - **Longform Name**: `Fire Division`
 - **Old Name**: `*NEW*`
@@ -815,7 +815,7 @@
 
 
 
-### `PolicePrecnct`
+### PolicePrecnct
 
 - **Longform Name**: `Police Precinct`
 - **Old Name**: `*NEW*`
@@ -823,7 +823,7 @@
 
 
 
-### `DEPDrainArea`
+### DEPDrainArea
 
 - **Longform Name**: `DEP Drainage Planning Area`
 - **Old Name**: `*NEW*`
@@ -831,7 +831,7 @@
 
 
 
-### `DEPPumpStatn`
+### DEPPumpStatn
 
 - **Longform Name**: `DEP Pump Station`
 - **Old Name**: `*NEW*`
@@ -839,7 +839,7 @@
 
 
 
-### `PLUTO_FIRM07`
+### PLUTO_FIRM07
 
 - **Longform Name**: `PLUTO FIRM 2007`
 - **Old Name**: `*NEW*`
@@ -847,7 +847,7 @@
 
 
 
-### `PLUTO_PFIRM15`
+### PLUTO_PFIRM15
 
 - **Longform Name**: `PLUTO PFIRM 2015`
 - **Old Name**: `*NEW*`
@@ -855,7 +855,7 @@
 
 
 
-### `Latitude`
+### Latitude
 
 - **Longform Name**: `Latitude`
 - **Old Name**: `latitude`
@@ -863,7 +863,7 @@
 
 
 
-### `Longitude`
+### Longitude
 
 - **Longform Name**: `Longitude`
 - **Old Name**: `longitude`
@@ -871,7 +871,7 @@
 
 
 
-### `GeomSource`
+### GeomSource
 
 - **Longform Name**: `Geography Source`
 - **Old Name**: `x_geomsource`
@@ -879,7 +879,7 @@
 
 
 
-### `DCPEditFields`
+### DCPEditFields
 
 - **Longform Name**: `DCP Edit Fields`
 - **Old Name**: `x_reason`
@@ -887,7 +887,7 @@
 
 
 
-### `HNY_ID`
+### HNY_ID
 
 - **Longform Name**: `Housing New York ID`
 - **Old Name**: `hny_id`
@@ -895,7 +895,7 @@
 
 
 
-### `HNY_JobRelate`
+### HNY_JobRelate
 
 - **Longform Name**: `Housing NY to Job Join Relationship`
 - **Old Name**: `hny_to_job_relat`
@@ -903,7 +903,7 @@
 
 
 
-### `FurmanCore_ID`
+### FurmanCore_ID
 
 - **Longform Name**: `Furman Center Core Data ID`
 - **Old Name**: `*NEW*`
@@ -911,7 +911,7 @@
 
 
 
-### `NYSDHCR_ID`
+### NYSDHCR_ID
 
 - **Longform Name**: `NYS DHCR Rent Stabilized Buildings`
 - **Old Name**: `*NEW*`
@@ -919,7 +919,7 @@
 
 
 
-### `Version`
+### Version
 
 - **Longform Name**: `Version`
 - **Old Name**: `*NEW*`
