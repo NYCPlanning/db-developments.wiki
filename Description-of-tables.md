@@ -1,6 +1,3 @@
-# Description of tables
-A running description of tables, what they contain, and when they are created
-
 ## Initial attribute mapping
 ### `_INIT_devdb`
 + created in `_init.sql`
