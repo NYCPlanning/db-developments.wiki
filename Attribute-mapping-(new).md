@@ -25,7 +25,23 @@ Jobs are flagged ""inactive"" by DCP in the following cases:
 + Assigned based on `date_lastupdt` and `job_status`
 
 ### `job_status`
-+ Assigned based on `job_type`, `co_latest_certtype`, `classa_net`, and percent of units complete and net number of complete units
++ Dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and date fields
+#### Logic for populating the status field:
+1) populate `date_complete`
+- first CO date for NBs and Alts
+- Status Q (`date_permitted`) for DM IF status X date IS NOT NULL
+
+2) compute status value
+- if the withdrawn flag as a value of `W`, `C` THEN `9. Withdrawn`
+- when it's a NB and the CO is a Temporary CO AND (less than 80% of the units are completed for a building with 20 or more - units OR 5 or more units have been completed for a building with between 5 and 19 proposed units) THEN `4. Partially - Completed Construction`
+- `date_complete` IS NOT NULL THEN `5. Completed Construction`
+- `date_statusr` IS NOT NULL THEN `3. Permitted for Construction`
+- `date_permittd` IS NOT NULL THEN `3. Permitted for Construction`
+- `date_statusp` IS NOT NULL THEN `2. Approved Application`
+- `assigned` IS NOT NULL THEN `1. Filed Application`
+- `date_statusd` IS NOT NULL THEN `1. Filed Application`
+- `paid` IS NOT NULL THEN `1. Filed Application`
+- ` date_filed` IS NOT NULL THEN `1. Filed Application`
 
 
 ### `job_desc`
