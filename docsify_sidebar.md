@@ -1,13 +1,13 @@
 ### About
 
 - [Table Descriptions](/Description-of-tables)
-- [Data Dictionary](//20Q2-Data-Dictionary)
+- [Data Dictionary](/20Q2-Data-Dictionary)
 - [User Guide](/)
 
 ### Workflow
 
-- [Spatial](//Spatial-Attributes-Assignment)
-- [Occupancy](//Occupancy-Code)
+- [Spatial](/Spatial-Attributes-Assignment)
+- [Occupancy](/Occupancy-Code)
 - [Units](/Units-Assignment)
 - [Status](/Status-Assignment)
 - [HNY](/Housing-New-York-workflow)
