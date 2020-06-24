@@ -51,7 +51,7 @@ OR
 
 
 ### `job_desc`
-+ Mapped from dob_jobapplications `jobdescription
++ Mapped from dob_jobapplications `jobdescription`.
 + Administrative records are removed based on this field in combination with `job_type`.
 + Test records are removed based on this field.
 
