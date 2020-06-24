@@ -81,6 +81,17 @@ OR
 + Mapped from dob_cofos `numofdwellingunits`
 + The `numofdwellingunits` associated with the final CO or the latest temporary CO
 
+### `classa_incmpl`
++ Dependent on `classa_net` and `co_latest_units`
++ Equals `classa_net` - `co_latest_units`
+
+### `classa_hnyaff`
++ Mapped from hpd_hny_units_by_building `all_counted_units`
++ The sum of `all_counted_units` for HNY records associated with the job
+
+### `hotel_init`, `hotel_prop`, `otherb_init`, and `otherb_prop`
++ All are directly from the manual research table.
+
 ### `job_desc`
 + Mapped from dob_jobapplications `jobdescription`.
 + Administrative records are removed based on this field in combination with `job_type`.
