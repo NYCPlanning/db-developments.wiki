@@ -18,11 +18,9 @@
 
 ### Previous Releases
 
-<details>
-<summary>19Q4</summary>
-
-- [19Q4 User Guide](/User-Guide-HDB-19Q4)
-- [19Q4 Data Dictionary](/User-Dictionary-HDB-19Q4)
+- 19Q4
+  - [19Q4 User Guide](/User-Guide-HDB-19Q4)
+  - [19Q4 Data Dictionary](/User-Dictionary-HDB-19Q4)
 
 </details>
 
