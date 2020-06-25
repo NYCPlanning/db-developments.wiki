@@ -13,7 +13,9 @@
 + DOB's type category for the job application. The following types are included in this database:New Building (NB): an application to build a new structure. 
     + `NB` cannot be selected if any existing building elements are to remain—for example a part of an old foundation, a portion of a façade that will be incorporated into the construction, etc.
     + `Alteration Type I (A1)`: a major alteration that will change the use, egress, or occupancy of the building.
-    + `Demolition (DM)`: an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).For more information see <https://www1.nyc.gov/site/buildings/homeowner/permits.page.>
+    + `Demolition (DM)`: an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).
+
+> For more information see <https://www1.nyc.gov/site/buildings/homeowner/permits.page.>
 
 
 ### `resid_flag`
