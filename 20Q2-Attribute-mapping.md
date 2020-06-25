@@ -15,11 +15,11 @@
 + If any of the dependent fields are not NULL then the job is flagged as being residential.
 
 ### `nonresid_flag`
-+ Dependent on `job_description`, `occ_init`, and `occ_prop`
++ Dependent on `job_description`, `occ_initial`, and `occ_proposed`
 + `nonresid_flag` is true if 
 1) `job_description` has one of these [keywords](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L284)
 OR
-2) `occ_init` or `occ_prop` are one of [these](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L299) categories.
+2) `occ_initial` or `occ_proposed` are one of [these](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L299) categories.
 
 ### `job_inactive`
 + Dependent on `date_complete`, `job_status`, `date_lastupdt` 
