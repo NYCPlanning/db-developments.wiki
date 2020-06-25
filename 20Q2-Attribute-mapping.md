@@ -33,10 +33,15 @@ OR
 + Dependent on `date_complete`, `job_status`, `date_lastupdt` 
 + A job can only be inactive if date_complete is NULL
 + A job is set to inactive for:
-1) `2. Plan Examination` jobs if the `date_lastupdt` is 2 or more years in the past
-2) `1. Filed` jobs where `date_lastupdt` is 3 or more years in the past
-3) All jobs where the status is `9. Withdrawn`
-4) If a job with a status that is not `5. Complete` matches with another job that has more that 0 classa_net units and a status of `5. Complete` on address and job_type and the `date_lastupdt` of the non complete job is before the `date_lastupdt` of the complete job.
+1) All jobs with a status of `9. Withdrawn`
+2) Jobs with a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date
+3) If a job with a status that is `Filed Application`, `Approved Application`, OR `Permitted for Construction`
+MATCHES with a job that has a status of either `4. Partially Completed Construction` OR `5. Completed Construction` ON the following fields:
+- classa_init (where units are > 0) AND
+- classa_prop (where units are > 0) AND
+- address AND
+- job_type
+AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of the complete job.
 
 ### `job_status`
 + Dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and date fields
