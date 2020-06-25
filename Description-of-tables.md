@@ -1,3 +1,39 @@
+## Source data
+### `dob_job_applications`
+### `dob_permitissuance`
+### `dob_cofos`
+### `dob_cofos_append`
+### `dcp_mappluto`
+### `doitt_building_footprints`
+### `doitt_building_footprints_historical`
+### `hpd_hny_units_by_building`
+### `census_units10`
+### `census_units10_adj`
+
+
+## Lookups
+### `LOOKUP_occ`
+### `LOOKUP_ownership`
+### `LOOKUP_geo`
+### `council_members`
+
+## Spatial boundary data
+### `dco_boroboundaries_wi`
+### `dcp_cd_boundaries`
+### `dcp_census_blocks`
+### `dcp_census_tracts`
+### `dcp_councildistricts`
+### `dcp_firecompanies`
+### `dcp_policeprecincts`
+### `dcp_school_districts`
+### `doe_eszones`
+### `doe_mszones`
+### `doe_school_subdistricts`
+### `dof_shoreline`
+### `dof_shoreline_subdivide`
++ created in _function.sql
+### `doitt_zipcodeboundaries`
+
 ## Initial attribute mapping
 ### `_INIT_devdb`
 + created in `_init.sql`
@@ -105,6 +141,10 @@
 + created in `final.sql`
 + takes columns for final output from `MID_devdb`, `PLUTO_devdb`, `HNY_devdb` and puts them in desired order.
 + for `boro`, `bin`, `bbl`, `address_numbr`, `address_st`, and `address`, data comes from the geosupport fields (`geo_` prefixed) where possible, otherwise from source data.
+
+### `EXPORT_devdb`
+
+### `EXPORT_housing`
 
 ## QAQC tables
 ### `_INIT_qaqc`
