@@ -32,12 +32,7 @@ OR
 
 ### `job_status`
 + Dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and date fields
-#### Logic for populating the status field:
-1) populate `date_complete`
-- first CO date for NBs and Alts
-- Status Q (`date_permitted`) for DM IF status X date IS NOT NULL
 
-2) compute status value
 - if the withdrawn flag as a value of `W`, `C` THEN `9. Withdrawn`
 - when it's a NB and the CO is a Temporary CO AND (less than 80% of the units are completed for a building with 20 or more - units OR 5 or more units have been completed for a building with between 5 and 19 proposed units) THEN `4. Partially - Completed Construction`
 - `date_complete` IS NOT NULL THEN `5. Completed Construction`
@@ -92,9 +87,116 @@ OR
 ### `hotel_init`, `hotel_prop`, `otherb_init`, and `otherb_prop`
 + All are directly from the manual research table.
 
+### boro, bin, bbl
+
+### `address_numbr`, `address_st`, `address`
++ The address information for the record from Geosupport; however, if Geosupport did not return any information then this is the address information from the `housenumber` and `streetname` in dob_jobapplications.
+
+### `occ_initial`
++ Mapped from dob_jobapplications `existingoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
+
+### `occ_proposed`
++ Mapped from dob_jobapplications `proposedoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
+
 ### `job_desc`
 + Mapped from dob_jobapplications `jobdescription`.
 + Administrative records are removed based on this field in combination with `job_type`.
 + Test records are removed based on this field.
+
+### `date_filed`
++ Mapped from dob_jobapplications `prefilingdate`
+
+### `date_statusd`
++ Mapped from dob_jobapplications `fullypaid`
+
+### `date_statusp`
++ Mapped from dob_jobapplications `approved`
+
+### `date_permittd`
++ The earliest `issuancedate` from dob_permitissuance
+
+### `date_statusx`
++ Mapped from dob_jobapplications `signoffdate`
+
+### `date_lastupdt`
++ Mapped from dob_jobapplications `latestactiondate`
+
+### `date_complete`
+- Mapped from the earliest `effectivedate` from dob_cofos for NBs and Alts
+- Mapped from `date_permitted` for DM IF `date_statusx` IS NOT NULL
+
+### `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdist1`, `specialdist2`, `landmark`
+- Mapped from dob_jobapplications `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdistrict1`, `specialdistrict2`, and `landmarked`
+
+### `stories_init` 
+- Mapped from dob_jobapplications `existingnumstories` for only A1 and DM job types
+
+### `stories_prop`
+- Mapped from dob_jobapplications `proposednumstories`
+
+### `height_init`, `height_prop`
+- Mapped from dob_jobapplications `existingheight` and `proposedheight`
+
+### `constructnsf`
+- Mapped from dob_jobapplications `totalconstructionfloorarea`
+
+### `enlargement`
+- Mapped from dob_jobapplications `horizontalenlrgmt` and `verticalenlrgmt`
+- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` <> 'Y' then 'Enlrg_Horiz'
+- When `horizontalenlrgmt` <> 'Y' AND `verticalenlrgmt` = 'Y' then 'Enlrg_Vert'
+- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` = 'Y' then 'Enlrg_Horiz and Enlrg_Vert'
+
+### `enlargementsf`
+- Mapped from dob_jobapplications `enlargementsqfootage`
+
+### `costestimate`
+- Mapped from dob_jobapplications `initialcost`
+
+### `loftboardcert`
+- Mapped from dob_jobapplications `loftboard`
+
+### `edesignation`
+- Mapped from dob_jobapplications `littlee`
+- WHEN `littlee` = 'Y' or 'H' then `edesignation` = 'Yes'
+
+### `curbcut` and `tracthomes`
+- Mapped from dob_jobapplications `curbcut` and `cluster`
+
+### `ownership`
+- Mapped from dob_jobapplications `cityowned`, `ownertype`,  and `nonprofit`
+- The three input values are translated into a single value using this [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_ownership.csv)
+
+### `owner_name`
+- Mapped from dob_jobapplications `ownerfirstname` and `ownerlastname`
+
+### `owner_biznm`, `owner_address`, `owner_zipcode`, and `owner_phone` 
+- Mapped from dob_jobapplications `ownerbusinessname`, `ownerhousestreetname`, `zip`, and `ownerphone`
+
+### `pluto_*`, `pluto_firm07`, and `pluto_pfirm15`
+- All of these fields are mapped from `dcp_mappluto`, which is the clipped version of MapPLUTO, by joining on the DOB `geo_bbl` to the PLUTO `bbl`
+
+### `cenblock2010`, `bctcb2010`, `bct2010`, `nta2010`, `ntaname2010`, `puma2010`, `comunitydist`, `councildist`, `schoolsubdist`, `schoolcommnty`, `schoolelmntry`, `schoolmiddle`, `firecompany`, `firebatttalion`, `firedivision`, `policeprecnct`
+- All of these fields come from Geosupport if the address returns a value and the record is not in TPAD; otherwise, the value is generated from a spatial join.
+
+### `latitude` and `longitude`
+- The latitude and longitude value are assigned in the following order:
+1) DoITT building footprints point using `dob_bin` as a join_key
+2) DoITT building footprints point using `geo_bin` as a join_key
+3) GeoSupport 1B function
+4) BBL centroid from shoreline clipped MapPLUTO using `dob_bbl` as a join_key
+5) `latitude` and `longitude` from dob_jobapplications
+
+### `geomsource`
+- Dependent on `latitude` and `longitude`
+- Describes how point geometry was created
+
+### `hny_id`
+- Mapped from hpd_hny_units_by_building `project_id` and `building_id`
+
+
+
+
+
+
 
 
