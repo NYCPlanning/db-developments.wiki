@@ -193,10 +193,8 @@ OR
 ### `hny_id`
 - Mapped from hpd_hny_units_by_building `project_id` and `building_id`
 
+### `hny_jobrelate`
+- Dependent on how many HNY jobs match to one DOB job, and vice versa
 
-
-
-
-
-
-
+### `version`
+- The version of the database
