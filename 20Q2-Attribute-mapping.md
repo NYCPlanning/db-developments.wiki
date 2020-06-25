@@ -28,6 +28,8 @@
 1) `job_description` has one of these [keywords](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L284)
 OR
 2) `occ_initial` or `occ_proposed` are one of [these](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L299) categories.
+OR 
+3) `resid_flag` IS NULL
 
 ### `job_inactive`
 + Dependent on `date_complete`, `job_status`, `date_lastupdt` 
