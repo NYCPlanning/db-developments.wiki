@@ -13,8 +13,15 @@
 
 ## Lookups
 ### `LOOKUP_occ`
++ maps occupancy from DOB codes to descriptive names
++ maintained in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 ### `LOOKUP_ownership`
++ maps ownership from three DOB fields (cityowned, ownertype, nonprofit) to a single descriptive ownership field
++ maintained in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_ownership.csv)
 ### `LOOKUP_geo`
++ maps census tracts to the larger administrative units they nest into -- puma, nta, borough
++ mainteined in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_geo.csv)
+
 ### `council_members`
 
 ## Spatial boundary data
@@ -154,7 +161,7 @@
 ### `UNITS_qaqc`
 ### `MID_qaqc`
 ### `FINAL_qaqc`
-### `match_dem_nb`
+### `MATCH_dem_nb`
 
 ## Aggregation tables
 ### `YEARLY_devdb`
