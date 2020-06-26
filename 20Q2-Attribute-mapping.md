@@ -23,7 +23,7 @@
 + If any of the dependent fields are not NULL then the job is flagged as being residential.
 
 ### `nonresid_flag`
-+ Dependent on `job_description`, `occ_initial`, and `occ_proposed`
++ Dependent on `job_description`, `occ_initial`, `occ_proposed`, and `resid_flag`
 + `nonresid_flag` is true if 
 1) `job_description` has one of these [keywords](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L284)
 OR
