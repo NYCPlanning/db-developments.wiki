@@ -211,18 +211,45 @@ The Department of Housing Preservation and Development (HPD) reports on building
 
 ## QAQC tables
 ### `_INIT_qaqc`
-### `_INIT_qaqc`
++ created in qaqc_init.sql
++ contains flags for invalid dates
 ### `GEO_qaqc`
++ created in qaqc_geo.sql
++ contains flags for jobs that are in water, that don't fall inside a tax lot, or that are missing coordinates
 ### `STATUS_qaqc`
++ created in qaqc_status.sql
++ contains a flag for jobs that have manual corrections setting them to inactive, but have had an update since the previous release
 ### `UNITS_qaqc`
++ created in qaqc_units.sql
++ contains flags for alterations with large reductions in units, new buildings with 500+ units, demolitions of 20+ unit buildings, and the 20 alterations resulting in the largest net changes in units
 ### `MID_qaqc`
++ created in qaqc_mid.sql
++ contains flags for:
+     + demolitions/alterations with null initial units, 
+     + new buildings/alterations with null proposed units, 
+     + potential duplicates, 
+     + jobs that are non-residential but have residential units, 
+     + jobs that are likely garages or gazebos, 
+     + jobs that are likely class B, 
+     + jobs with a mismatch between CO unit count and the proposed number of units, 
+     + jobs that are tract homes but are labeled as incomplete
 ### `FINAL_qaqc`
++ created in qaqc_final.sql
++ contains all QAQC flags with columns in alphabetical order
+
 ### `MATCH_dem_nb`
++ created in qaqc_mid.sql
++ contains pairwise matches between demolitions and new buildings on bbl
 
 ## Aggregation tables
 ### `YEARLY_devdb`
++ created in yearly.sql
++ contains classa_net sorted into columns -- year-by-year breakdowns for complete jobs, and status breakdowns for incomplete jobs
+
 ### `_AGGREGATE_block`
++ created in aggregate.sql
 ### `_AGGREGATE_tract`
++ created in aggregate.sql
 ### `AGGREGATE_block`
 ### `AGGREGATE_tract`
 ### `AGGREGATE_nta`
