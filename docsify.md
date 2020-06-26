@@ -20,7 +20,7 @@
     <summary>19Q4</summary>
 
     - [User Guide](/User-Guide-HDB-19Q4)
-    - [Data Dictionary](/User-Dictionary-HDB-19Q4)
+    - [Data Dictionary](/19Q4-Data-Dictionary)
     - [Attribute Mapping](/19Q4-Attribute-mapping)
 
     </details>
