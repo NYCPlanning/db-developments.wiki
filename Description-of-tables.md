@@ -206,8 +206,10 @@ The Department of Housing Preservation and Development (HPD) reports on building
 + for `boro`, `bin`, `bbl`, `address_numbr`, `address_st`, and `address`, data comes from the geosupport fields (`geo_` prefixed) where possible, otherwise from source data.
 
 ### `EXPORT_devdb`
++ contains a subset of `FINAL_devdb` based on the desired capture date
 
 ### `EXPORT_housing`
++ contains a subset of `FINAL_devdb` based on the desired capture date, where resid_flag indicates residential
 
 ## QAQC tables
 ### `_INIT_qaqc`
