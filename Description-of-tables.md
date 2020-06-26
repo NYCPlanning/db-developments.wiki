@@ -248,17 +248,40 @@ The Department of Housing Preservation and Development (HPD) reports on building
 
 ### `_AGGREGATE_block`
 + created in aggregate.sql
++ contains fields from `YEARLY_devdb` aggregated by census block, along with census unit counts from `census_units10`
+
 ### `_AGGREGATE_tract`
 + created in aggregate.sql
++ contains fields from `YEARLY_devdb` aggregated by census tract, along with census unit counts from `census_units10` and adjusted census unit counts from `census_units10adj`
+
 ### `AGGREGATE_block`
++ created in aggregate.sql
++ a subset of relevant columns from `_AGGREGATE_block`
+
 ### `AGGREGATE_tract`
++ created in aggregate.sql
++ a subset of relevant columns from `_AGGREGATE_tract`
+
 ### `AGGREGATE_nta`
++ created in aggregate.sql
++ contains of relevant columns from `_AGGREGATE_tract`, further aggregated to the level of nta
+
 ### `AGGREGATE_puma`
++ created in aggregate.sql
++ contains of relevant columns from `_AGGREGATE_tract`, further aggregated to the level of puma
+
 ### `AGGREGATE_comunitydist`
++ created in aggregate.sql
++ contains of relevant columns from `_AGGREGATE_tract`, further aggregated to the level of community district
+
 ### `AGGREGATE_councildist`
++ created in aggregate.sql
++ contains of relevant columns from `_AGGREGATE_tract`, further aggregated to the level of council district
++ also contains a field for council member name
 
 ## Logs
 ### `CORR_devdb`
++ contains a running log of changes to the attributes of each job, which come from the application of the manual corrections file
 
 <details>
 <summary> Before Refactor </summary> 
