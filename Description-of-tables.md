@@ -21,25 +21,41 @@
 ### `LOOKUP_geo`
 + maps census tracts to the larger administrative units they nest into -- puma, nta, borough
 + mainteined in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_geo.csv)
-
 ### `council_members`
++ maps council district to the name of the current council member
++ from [NYC Open Data](https://data.cityofnewyork.us/City-Government/Council-Members/uvw5-9znb)
 
 ## Spatial boundary data
 ### `dco_boroboundaries_wi`
++ borough boundaries including water
 ### `dcp_cd_boundaries`
++ community district boundaries
 ### `dcp_census_blocks`
++ census block boundaries (2010)
 ### `dcp_census_tracts`
++ census tract boundaries (2010)
 ### `dcp_councildistricts`
++ council district boundaries
 ### `dcp_firecompanies`
++ fire company boundaries
 ### `dcp_policeprecincts`
++ police precinct boundaries
 ### `dcp_school_districts`
++ school district boundaries
 ### `doe_eszones`
++ elementary school zone boundaries
 ### `doe_mszones`
++ middle school zone boundaries
 ### `doe_school_subdistricts`
++ school sub-districts
+### `doitt_zipcodeboundaries`
++ zip code boundaries
 ### `dof_shoreline`
++ DOF's shoreline file
 ### `dof_shoreline_subdivide`
 + created in _function.sql
-### `doitt_zipcodeboundaries`
++ a simplified version of `dof_shoreline`
+
 
 ## Initial attribute mapping
 ### `_INIT_devdb`
@@ -117,8 +133,11 @@
 
 ## Merging with Non-DOB attributes
 ### `HNY_geocode_results`
++ contains results of running `hpd_hny_units_by_building` through Geosupport 1B
++ created in geocode_hny.py
 
 ### `HNY_geo`
++ contains relevant columns from `hpd_hny_units_by_building`, joined with spatial information from `HNY_geocode_results`
 
 ### `HNY_matches`
 + created in `_hny.sql`
@@ -131,8 +150,12 @@
      + 6: Alteration or non-residential non-demolition matched spatially
 
 ### `HNY_no_match`
++ created `_hny.sql`
++ contains the subset of `HNY_geo` that did not match with a DOB job using any of the above methods. This is the opposite subset to `HNY_matches`
 
 ### `CORR_hny_matches`
++ contains corrections to `HNY_matches`. This file is populated by manual review. Matches are either added or removed.
++ applied in `_hny.sql`
 
 ### `HNY_devdb`
 + created in `_hny.sql`
