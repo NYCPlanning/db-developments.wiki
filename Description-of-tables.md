@@ -1,14 +1,39 @@
 ## Source data
-### `dob_job_applications`
+### `dob_jobapplications`
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/DOB-Job-Application-Filings/ic3t-wcy2)
+> This dataset contains all job applications submitted through the Borough Offices, through eFiling, or through the HUB, which have a "Latest Action Date" since January 1, 2000. This dataset does not include jobs submitted through DOB NOW. See the DOB NOW: Build – Job Application Filings dataset for DOB NOW jobs.
+
 ### `dob_permitissuance`
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a)
+> The Department of Buildings (DOB) issues permits for construction and demolition activities in the City of New York. The construction industry must submit an application to DOB with details of the construction job they would like to complete. The primary types of application, aka job type, are: New Building, Demolition, and Alterations Type 1, 2, and 3. Each job type can have multiple work types, such as general construction, boiler, elevator, and plumbing. Each work type will receive a separate permit. (See the DOB Job Application Filings dataset for information about each job application.) Each row/record in this dataset represents the life cycle of one permit for one work type. The dataset is updated daily with new records, and each existing record will be updated as the permit application moves through the approval process to reflect the latest status of the application.
+
 ### `dob_cofos`
-### `dob_cofos_append`
++ received by email from DOB
++ containing historical (from 2000) records as well (dob_cofos_append)
+> A Certificate of Occupancy (CO) states a building’s legal use and/or type of permitted occupancy. New buildings must have a CO, and existing buildings must have a current or amended CO when there is a change in use, egress or type of occupancy. No one may legally occupy a building until the Department has issued a Certificate of Occupancy or Temporary Certificate of Occupancy. The Department issues a final Certificate of Occupancy when the completed work matches the submitted plans for new buildings or major alterations. It issues a Letter of Completion for minor alterations to properties. These documents confirm the work complies with all applicable laws, all paperwork has been completed, all fees owed to the Department have been paid, all relevant violations have been resolved and all necessary approvals have been received from other City Agencies.
+
 ### `dcp_mappluto`
++ shoreline clipped version here
+
 ### `doitt_building_footprints`
+> Shapefile of footprint outlines of buildings in New York City. Please see the following [link](https://github.com/CityOfNewYork/nyc-planimetrics/blob/master/Capture_Rules.md). Previously posted versions of the data are retained to comply with Local Law 106 of 2015 and can be provided upon request made to Open Data.
+
 ### `doitt_building_footprints_historical`
+> Building Footprints Historical Shape
+Shapefile of historical footprint outlines of buildings in New York City. 
+Please see the following [link](https://github.com/CityOfNewYork/nyc-planimetrics/blob/master/Capture_Rules.md) for additional documentation. Previously posted versions of the data are retained to comply with Local Law 106 of 2015 and can be provided upon request made to Open Data.
+
 ### `hpd_hny_units_by_building`
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/Housing-New-York-Units-by-Building/hg8x-zxpr/data)
+> **Housing New York Units by Building**
+The Department of Housing Preservation and Development (HPD) reports on buildings, units, and projects that began after January 1, 2014 and are counted towards the Housing New York plan. The Housing New York Units by Building file presents this data by building, and includes building-level data, such as house number, street name, BBL, and BIN for each building in a project. The unit counts are provided by building. For additional documentation, including a data dictionary, review the attachments in the “About this Dataset” section of the Primer landing page.
 ### `census_units10`
++ provided by PopDiv
++ block level
+
 ### `census_units10_adj`
++ provided by PopDiv
++ tract level
 
 
 ## Lookups
