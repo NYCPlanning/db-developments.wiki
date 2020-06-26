@@ -10,23 +10,31 @@
 ### `dob_cofos`
 + received by email from DOB
 + containing historical (from 2000) records as well (dob_cofos_append)
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/DOB-Certificate-Of-Occupancy/bs8b-p36w)
+
 > A Certificate of Occupancy (CO) states a building’s legal use and/or type of permitted occupancy. New buildings must have a CO, and existing buildings must have a current or amended CO when there is a change in use, egress or type of occupancy. No one may legally occupy a building until the Department has issued a Certificate of Occupancy or Temporary Certificate of Occupancy. The Department issues a final Certificate of Occupancy when the completed work matches the submitted plans for new buildings or major alterations. It issues a Letter of Completion for minor alterations to properties. These documents confirm the work complies with all applicable laws, all paperwork has been completed, all fees owed to the Department have been paid, all relevant violations have been resolved and all necessary approvals have been received from other City Agencies.
 
 ### `dcp_mappluto`
 + shoreline clipped version here
 
 ### `doitt_building_footprints`
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/Building-Footprints/nqwf-w8eh)
+
 > Shapefile of footprint outlines of buildings in New York City. Please see the following [link](https://github.com/CityOfNewYork/nyc-planimetrics/blob/master/Capture_Rules.md). Previously posted versions of the data are retained to comply with Local Law 106 of 2015 and can be provided upon request made to Open Data.
 
 ### `doitt_building_footprints_historical`
++ [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/Building-Footprints-Historical-Shape/s5zg-yzea)
+
 > Building Footprints Historical Shape
 Shapefile of historical footprint outlines of buildings in New York City. 
 Please see the following [link](https://github.com/CityOfNewYork/nyc-planimetrics/blob/master/Capture_Rules.md) for additional documentation. Previously posted versions of the data are retained to comply with Local Law 106 of 2015 and can be provided upon request made to Open Data.
 
 ### `hpd_hny_units_by_building`
 + [NYC Opendata](https://data.cityofnewyork.us/Housing-Development/Housing-New-York-Units-by-Building/hg8x-zxpr/data)
+
 > **Housing New York Units by Building**
 The Department of Housing Preservation and Development (HPD) reports on buildings, units, and projects that began after January 1, 2014 and are counted towards the Housing New York plan. The Housing New York Units by Building file presents this data by building, and includes building-level data, such as house number, street name, BBL, and BIN for each building in a project. The unit counts are provided by building. For additional documentation, including a data dictionary, review the attachments in the “About this Dataset” section of the Primer landing page.
+
 ### `census_units10`
 + provided by PopDiv
 + block level
