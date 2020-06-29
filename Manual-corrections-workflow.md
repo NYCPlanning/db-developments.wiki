@@ -1,6 +1,7 @@
 Sometimes source data will be incorrect or incomplete.  Before publishing DevDB, research teams conduct an extensive manual research effort to review, verify, and correct data.
 
 # Table of Content
+
 + [Corrections Table](#correction-table)
   + [Corrections Table Schema](#table-schema)
   + [Type of Corrections](#types-of-corrections)
@@ -26,14 +27,14 @@ Below describes what types of corrections can be made via the Correction table, 
 
 ### Update the value of an existing record
 
-A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.
+A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.  
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- 
+-- | -- | -- | -- | -- | -- | --
 520360101| classa_init | 200 | 180 | baiyue| 6/20/2020| some comments
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- 
+-- | -- | -- | -- | -- | -- | --
 520360207| classa_init | | 180 | baiyue| 6/20/2020| filling in missing unit count
 
 ### Remove a record
@@ -41,7 +42,7 @@ job_number | field | old_value | new_value | editor | date | Notes
 You do not want the record to be included in DevDB
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- 
+-- | -- | -- | -- | -- | -- | --
 520360207| remove | | | baiyue| 6/20/2020| some comments
 
 ### Correcting geometries
@@ -49,11 +50,11 @@ job_number | field | old_value | new_value | editor | date | Notes
 If the spatial data for a record is incorrect or missing, you can correct or create the geometry by updating the latitude and longitude information for a record. Latitude and longitude values will only be applied from the Correction table is the initial point falls outside of a tax lot or within water.
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- 
+-- | -- | -- | -- | -- | -- | --
 520360207| latitude | | 40.6257 | baiyue| 6/20/2020| filling in missing latitude
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- 
+-- | -- | -- | -- | -- | -- | --
 520360207| longitude | -75.0149 | -74.0114 | baiyue| 6/20/2020| correcting latitude
 
 !> Note: Please make sure for each geometry correction, you record both longitude and latitude in the corrections table. If only latitude or longitude is recorded, the correction will be discarded
@@ -65,6 +66,7 @@ Sometimes the value in one field is dependent on another value.  It's important 
 Manual corrections are applied to the following fields in the following order:
 
 ### _init.sql
+
 * stories_prop
 * bin
 * bbl
@@ -76,19 +78,23 @@ Manual corrections are applied to the following fields in the following order:
 * date_statusx
 
 ### _geo.sql
+
 * longitude
 * latitude
 * geom
 
 ### init.sql
+
 * Remove records based on job_number
 * Remove bbl values
 
 ### _occ.sql
+
 * occ_initial
 * occ_proposed
 
 ### _units.sql
+
 * classa_init
 * classa_prop
 * hotel_init
@@ -97,9 +103,11 @@ Manual corrections are applied to the following fields in the following order:
 * otherb_prop
 
 ### _mid.sql
+
 * resid_flag
 
 ### _status.sql
+
 * classa_complt
 * classa_incmpl
 * job_inactive
