@@ -33,11 +33,6 @@ A value is incorrect or missing and you know the correct information, so you'd l
 | job_number | field       | old_value | new_value | editor | date      | Notes         |
 |------------|-------------|-----------|-----------|--------|-----------|---------------|
 | 520360101  | classa_init | 200       | 180       | baiyue | 6/20/2020 | some comments |
-
----
-
-| job_number | field       | old_value | new_value | editor | date      | Notes                         |
-|------------|-------------|-----------|-----------|--------|-----------|-------------------------------|
 | 520360207  | classa_init |           | 180       | baiyue | 6/20/2020 | filling in missing unit count |
 
 ### Remove a record
