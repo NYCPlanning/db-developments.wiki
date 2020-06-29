@@ -6,7 +6,7 @@ Sometimes source data will be incorrect or incomplete.  Before publishing DevDB,
   + [Type of Corrections](#types-of-corrections)
     + [Updating Existing Record](#update-the-value-of-an-existing-record)
     + [Removing a Record](#remove-a-record)
-    + [Adding a Record](#correcting-geometries)
+    + [Correcting Geometries](#correcting-geometries)
 
 # Correction table
 
