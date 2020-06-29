@@ -15,7 +15,7 @@ Records are added to the Correction table to edit an attribute of an existing re
 ## Table schema
 
 job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | -- | --
+-- | -- | -- | -- | -- | -- | --
 Unique ID of the project | Field where the value needs to be updated | Value that needs to be changed | New value | Name of person who made the edit | Date the edit was made | Notes from the editor
 
 It is important that the editor input the `job_number`, `field`, and `old value` values **exactly** as they appear in DevDB, including any capitalization and special characters.  Additionally, `job_number` + `field` must be unique within the Correction table.  If there are instances where `job_number` + `field` are not unique, we will not ingest the data.
