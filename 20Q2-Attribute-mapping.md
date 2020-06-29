@@ -102,7 +102,7 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 ### `hotel_init`, `hotel_prop`, `otherb_init`, and `otherb_prop`
 + All are directly from the manual research table.
 
-### boro, bin, bbl
+### `boro`, `bin`, `bbl`
 
 ### `address_numbr`, `address_st`, `address`
 + The address information for the record from Geosupport; however, if Geosupport did not return any information then this is the address information from the `housenumber` and `streetname` in dob_jobapplications.
