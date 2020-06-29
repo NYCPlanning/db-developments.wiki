@@ -50,9 +50,6 @@ If the spatial data for a record is incorrect or missing, you can correct or cre
 job_number | field | old_value | new_value | editor | date | Notes
 -- | -- | -- | -- | -- | -- | --
 520360207| latitude | | 40.6257 | baiyue| 6/20/2020| filling in missing latitude
-
-job_number | field | old_value | new_value | editor | date | Notes
--- | -- | -- | -- | -- | -- | --
 520360207| longitude | -75.0149 | -74.0114 | baiyue| 6/20/2020| correcting latitude
 
 !> Note: Please make sure for each geometry correction, you record both longitude and latitude in the corrections table. If only latitude or longitude is recorded, the correction will be discarded
