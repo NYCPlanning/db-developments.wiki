@@ -8,6 +8,8 @@ Sometimes source data will be incorrect or incomplete.  Before publishing DevDB,
     + [Updating Existing Record](#update-the-value-of-an-existing-record)
     + [Removing a Record](#remove-a-record)
     + [Correcting Geometries](#correcting-geometries)
+  + [Dependent Variables](#dependent-variables)
++ [HNY Corrections](#HNY-corrections)
 
 # Correction table
 
@@ -108,3 +110,6 @@ Manual corrections are applied to the following fields in the following order:
 * job_inactive
 
 Manual corrections are used to match and unmatch Housing NY records to DOB jobs.
+
+# HNY Corrections
+Making manual corrections to the HNY and DOB records matchings is a seperate manual corrections process, that is described [here](https://github.com/NYCPlanning/db-developments/wiki/Housing-New-York-workflow#what-is-the-roll-of-manual-research)
