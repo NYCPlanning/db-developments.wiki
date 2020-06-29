@@ -55,6 +55,8 @@ job_number | field | old_value | new_value | editor | date | Notes
 -- | -- | -- | -- | -- | -- | -- 
 520360207| longitude | -75.0149 | -74.0114 | baiyue| 6/20/2020| correcting latitude
 
+!> Note: Please make sure for each geometry correction, you record both longitude and latitude in the corrections table. If only latitude or longitude is recorded, the correction will be discarded
+
 ## Dependent variables
 
 Sometimes the value in one field is dependent on another value.  It's important to keep these dependencies in mind as you're updating values.  If you update a value that has a dependency, be mindful of it's downstream implications because researched values from the manual corrections table are applied to original data values before dependent fields are calculated.  See how variables relate to each other in the Attribute Mapping [documentation](https://github.com/NYCPlanning/db-developments/wiki/20Q2-Attribute-mapping).
