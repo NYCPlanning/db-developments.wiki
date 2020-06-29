@@ -6,7 +6,7 @@ Sometimes source data will be incorrect or incomplete.  Before publishing DevDB,
   + [Type of Corrections](#types-of-corrections)
     + [Updating Existing Record](#update-the-value-of-an-existing-record)
     + [Removing a Record](#remove-a-record)
-    + [Adding a Record](#add-a-record)
+    + [Adding a Record](#correcting-geometries)
 
 # Correction table
 
@@ -43,7 +43,7 @@ job_number | field | old_value | new_value | editor | date | Notes
 -- | -- | -- | -- | -- | -- | -- 
 520360207| remove | | | baiyue| 6/20/2020| some comments
 
-# Correcting geometries
+### Correcting geometries
 
 If the spatial data for a record is incorrect or missing, you can correct or create the geometry by updating the latitude and longitude information for a record. Latitude and longitude values will only be applied from the Correction table is the initial point falls outside of a tax lot or within water.
 
