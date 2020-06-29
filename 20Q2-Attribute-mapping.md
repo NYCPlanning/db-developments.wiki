@@ -36,20 +36,19 @@ OR
 + A job can only be inactive if date_complete is NULL
 + A job is set to inactive for:
 1) All jobs with a status of `9. Withdrawn`
-2) Jobs with a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date
+2) Jobs with a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date.
 3) If a job with a status that is `Filed Application`, `Approved Application`, OR `Permitted for Construction`
 MATCHES with a job that has a status of either `4. Partially Completed Construction` OR `5. Completed Construction` ON the following fields:
-- classa_init (where units are > 0) AND
-- classa_prop (where units are > 0) AND
+- classa_init (where units are NOT NULL) AND
+- classa_prop (where units are NOT NULL) AND
 - address AND
 - job_type
 AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of the complete job.
 
 ### `job_status`
 + Dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and date fields
-
 - if the withdrawn flag as a value of `W`, `C` THEN `9. Withdrawn`
-- when it's a NB and the CO is a Temporary CO AND (less than 80% of the units are completed for a building with 20 or more - units OR 5 or more units have been completed for a building with between 5 and 19 proposed units) THEN `4. Partially - Completed Construction`
+- when it's a NB or A1 and the CO is a Temporary CO AND less than 80% of the units are completed for a building with 20 or more - units THEN `4. Partially - Completed Construction`
 - `date_complete` IS NOT NULL THEN `5. Completed Construction`
 - `date_statusr` IS NOT NULL THEN `3. Permitted for Construction`
 - `date_permittd` IS NOT NULL THEN `3. Permitted for Construction`
@@ -77,11 +76,11 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 
 ### `classa_init`
 + Mapped from dob_jobapplications `existingdwellingunits`
-+ Set to 0 for New Buildings and if the `existingdwellingunits` is NULL
++ Set to 0 for New Buildings
 
 ### `classa_prop`
 + Mapped from dob_jobapplications `proposeddwellingunits`
-+ Set to 0 for Demolitions and if the `proposeddwellingunits` is NULL
++ Set to 0 for Demolitions
 
 ### `classa_net`
 + Dependent on `classa_init` and `classa_prop`
@@ -90,6 +89,7 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 ### `classa_complt`
 + Mapped from dob_cofos `numofdwellingunits`
 + The `numofdwellingunits` associated with the final CO or the latest temporary CO
++ If `numofdwellingunits` associated with the latest CO exceeds `classa_net` then take `classa_net` value 
 
 ### `classa_incmpl`
 + Dependent on `classa_net` and `co_latest_units`
@@ -145,12 +145,19 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 
 ### `stories_init` 
 - Mapped from dob_jobapplications `existingnumstories` for only A1 and DM job types
+- '0' is replaced with NULL
 
 ### `stories_prop`
-- Mapped from dob_jobapplications `proposednumstories`
+- Mapped from dob_jobapplications `proposednumstories` for only A1 and NB job types
+- '0' is replaced with NULL
 
-### `height_init`, `height_prop`
-- Mapped from dob_jobapplications `existingheight` and `proposedheight`
+### `height_init`
+- Mapped from dob_jobapplications `existingheight` for only A1 and DM job types
+- '0' is replaced with NULL
+
+### `height_prop`
+- Mapped from dob_jobapplications `proposedheight` for only A1 and NB job types
+- '0' is replaced with NULL
 
 ### `constructnsf`
 - Mapped from dob_jobapplications `totalconstructionfloorarea`
