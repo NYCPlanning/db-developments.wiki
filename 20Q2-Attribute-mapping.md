@@ -86,14 +86,8 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 + Dependent on `classa_init` and `classa_prop`
 + The difference between `classa_init` and `classa_prop`
 
-### `classa_complt`
+### `units_co`
 + Mapped from dob_cofos `numofdwellingunits`
-+ The `numofdwellingunits` associated with the final CO or the latest temporary CO
-+ If `numofdwellingunits` associated with the latest CO exceeds `classa_net` then take `classa_net` value 
-
-### `classa_incmpl`
-+ Dependent on `classa_net` and `co_latest_units`
-+ Equals `classa_net` - `co_latest_units`
 
 ### `classa_hnyaff`
 + Mapped from hpd_hny_units_by_building `all_counted_units`
