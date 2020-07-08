@@ -205,6 +205,14 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 ### `geomsource`
 - Dependent on `latitude` and `longitude`
 - Describes how point geometry was created
+     + `BIN DOB buildingfootprints`: Geometry is the centroid of the DOITT building footprint that has the same BIN as the DOB job BIN
+     + `BIN DCP geosupport`: Geometry is the centroid of the DOITT building footprint that has the same BIN as the BIN returned by Geosupport
+     + `Lat/Lon geosupport`: Geometry is created from the latitude and longitude values returned by Geosupport
+     + `BBL DOB MapPLUTO`: Geometry is the centroid of the Mappluto lot that has the same BBL as the DOB job BBL
+     + `BIN DOB buildingfootprints (historical)`: Geometry is the centroid of the historical DOITT building footprint that has the same BIN as the DOB job BIN
+     + `Lat/Lon DOB`: Geometry is created from the latitude and longitude values in the DOB source data
+     + `Lat/Lon DCP`: Geometry is created from latitude and longitude provided in the manual corrections file
+
 
 ### `hny_id`
 - Mapped from hpd_hny_units_by_building `project_id` and `building_id`
