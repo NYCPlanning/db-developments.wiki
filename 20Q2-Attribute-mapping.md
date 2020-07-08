@@ -189,7 +189,7 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 - Mapped from dob_jobapplications `ownerbusinessname`, `ownerhousestreetname`, `zip`, and `ownerphone`
 
 ### `pluto_*`, `pluto_firm07`, and `pluto_pfirm15`
-- All of these fields are mapped from `dcp_mappluto`, which is the clipped version of MapPLUTO, by joining on the DOB `geo_bbl` to the PLUTO `bbl`
+- All of these fields are mapped from `dcp_mappluto`, which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 ### `cenblock2010`, `bctcb2010`, `bct2010`, `nta2010`, `ntaname2010`, `puma2010`, `comunitydist`, `councildist`, `schoolsubdist`, `schoolcommnty`, `schoolelmntry`, `schoolmiddle`, `firecompany`, `firebatttalion`, `firedivision`, `policeprecnct`
 - All of these fields come from Geosupport if the address returns a value and the record is not in TPAD; otherwise, the value is generated from a spatial join.
