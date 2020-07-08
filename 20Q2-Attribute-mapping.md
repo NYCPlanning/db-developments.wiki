@@ -196,11 +196,11 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 
 ### `latitude` and `longitude`
 - The latitude and longitude value are assigned in the following order:
-1) DoITT building footprints point using `dob_bin` as a join_key
+1) DoITT building footprints point using `dob_bin` as a join_key (BIN DOB buildingfootprints or BIN DOB buildingfootprints (historical))
 2) DoITT building footprints point using `geo_bin` as a join_key
-3) GeoSupport 1B function
-4) BBL centroid from shoreline clipped MapPLUTO using `dob_bbl` as a join_key
-5) `latitude` and `longitude` from dob_jobapplications
+3) GeoSupport 1B function (Lat/Lon DCP, Lat/Lon geosupport)
+4) BBL centroid from shoreline clipped MapPLUTO using `dob_bbl` as a join_key (BBL DOB MapPLUTO)
+5) `latitude` and `longitude` from dob_jobapplications (Lat/Lon DOB)
 
 ### `geomsource`
 - Dependent on `latitude` and `longitude`
