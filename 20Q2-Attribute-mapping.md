@@ -158,9 +158,9 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 
 ### `enlargement`
 - Mapped from dob_jobapplications `horizontalenlrgmt` and `verticalenlrgmt`
-- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` <> 'Y' then 'Enlrg_Horiz'
-- When `horizontalenlrgmt` <> 'Y' AND `verticalenlrgmt` = 'Y' then 'Enlrg_Vert'
-- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` = 'Y' then 'Enlrg_Horiz and Enlrg_Vert'
+- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` <> 'Y' then 'Horizontal'
+- When `horizontalenlrgmt` <> 'Y' AND `verticalenlrgmt` = 'Y' then 'Vertical'
+- When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` = 'Y' then 'Horizontal and Vertical'
 
 ### `enlargementsf`
 - Mapped from dob_jobapplications `enlargementsqfootage`
