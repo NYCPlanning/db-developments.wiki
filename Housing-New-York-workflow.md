@@ -24,9 +24,9 @@ Match records from `hpd_hny_units_by_building` with the DOB records in `developm
 
 
 ## What is the roll of manual research?
-1. Change matches
-2. Add matches that didn't exist
-3. Remove matches
+
+1. Add matches that didn't exist
+2. Remove matches
 
 
 ### Corrections process:
