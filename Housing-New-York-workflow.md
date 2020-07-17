@@ -44,8 +44,7 @@ Corrections would involve filling in the `action` column, and adding rows if nec
 | job_number | hny_id | hny_project_id | action |
 | --- | --- | --- | --- |
 | 1234567 | abcdef | a | remove |
-| 1234567 | ghijklm | g | |
-| 7654321 | abcdef | a | |
+| 1234567 | ghijklm | g | add |
 | 7654321 | ghijklm | g | remove |
 | 1234567 | nopqrst | n | add |
 
