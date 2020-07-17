@@ -39,7 +39,7 @@ We output matches we find automatically, prior to the automatic treatment of one
 We also automatically populate a table with all HNY records that did not match to a DOB record.
 
 
-Corrections would involve filling in the `fix_type` column, and adding rows if necessary.
+Corrections would involve filling in the `action` column, and adding rows if necessary.
 
 | job_number | hny_id | hny_project_id | action |
 | --- | --- | --- | --- |
