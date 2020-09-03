@@ -41,7 +41,7 @@ The Department of Housing Preservation and Development (HPD) reports on building
 
 ### `census_units10_adj`
 + provided by NYC DCP Population Division
-+ count of total housing units by NYC census tract, adjusted for under-count of housing units in Queens
++ count of total housing units by NYC census tract, adjusted for Census under-count of housing units in Queens
 
 
 ## Lookups
