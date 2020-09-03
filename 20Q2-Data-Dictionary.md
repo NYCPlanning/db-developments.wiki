@@ -11,8 +11,10 @@
 
 - **Longform Name**: `DOB Job Type`
 - **Old Name**: `job_type`
-- **Description**: DOB's type category for the job application. The following types are included in this database: 
-- - New Building (NB): an application to build a new structure. “NB” cannot be selected if any existing building elements are to remain—for example a part of an old foundation, a portion of a façade that will be incorporated into the construction, etc. Alteration Type I (A1): a major alteration that will change the use, egress, or occupancy of the building.Demolition (DM): an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).For more information see https://www1.nyc.gov/site/buildings/homeowner/permits.page.
+- **Description**: DOB's type category for the job application. More information is available [here](https://www1.nyc.gov/site/buildings/homeowner/permits.page). The following types are included in this database: 
+  - New Building (NB): an application to build a new structure. “NB” cannot be selected if any existing building elements are to remain—for example a part of an old foundation, a portion of a façade that will be incorporated into the construction, etc.
+  - Alteration Type I (A1): a major alteration that will change the use, egress, or occupancy of the building.
+  - Demolition (DM): an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).
 
 
 
@@ -20,7 +22,7 @@
 
 - **Longform Name**: `Residential Flag`
 - **Old Name**: `occ_category`
-- **Description**: This field should be treated as a residential flag. A value of "residential" indicates that the job affects residential units in some way through new construction, alteration, or demolition. The only occupancy category included in the housing database is "residential."Mixed-use buildings containing residential units may have been filed as residential or under another occupancy type. Those filed under another occupancy type are not necessarily captured in this database. Note that certain records have been reclassified by DCP. For instance, if DCP had knowledge of a residential permit application actually being a hotel permit application, the occupancy category was changed. There may however still be misclassified records.  If initial occupancy or proposed occupancy from DOB is residential, occ_category is coded as "residential." Manual research was conducted at DCP to identify jobs where neither the initial or proposed occupancy was listed by DOB as residential, but the job description indicates the presence of residential uses. 
+- **Description**: This field is used to identify jobs in buildings containing residential uses. A value of "residential" indicates that the job affects residential units in some way through new construction, alteration, or demolition. Only those jobs with a value of "residential" are included in the housing database. Manual research was conducted at DCP to help ensure that all work on buildings with residences receive this flag, though some records may remain misclassified. 
 
 
 
@@ -28,7 +30,7 @@
 
 - **Longform Name**: `Non-residential Flag`
 - **Old Name**: `*NEW*`
-- **Description**: nan
+- **Description**: This field is used to identify jobs in buildings containing non-residential uses. A value of "non-residential" indicates that the job affects some use type beyond residential, including commercial, industrial, or community facility uses. Mixed-use buildings will have values in both the Resid_Flag and Nonresid_Flag, since they contain both residential and nonresidential uses.
 
 
 
@@ -36,7 +38,7 @@
 
 - **Longform Name**: `Job Inactive`
 - **Old Name**: `x_inactive`
-- **Description**: Flag for job applications that are likely inactive. These records should be excluded in most analyses of incomplete jobs. Note that this definition is probability based and therefore can not capture all permits that may eventually become inactive.
+- **Description**: This field is used to identify job applications that are likely inactive, either because the job is withdrawn, is a duplicate of another job, or the application has stalled for three or more years. Records flagged as inactive should be excluded in most analyses of incomplete jobs since they are extremely unlikely to ever reach completion. Note that this definition is probability based and therefore can not capture all permits that may eventually become inactive.
 
 
 
@@ -44,7 +46,13 @@
 
 - **Longform Name**: `DOB Job Status`
 - **Old Name**: `status`
-- **Description**: DCP recode of DOB's status label. More details on each DOB status is at https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf. Jobs typically move through status A through X over time as they reach certain approval milestones. Filed: job application is at status A - G at the time of publication. Application submitted by review is not yet in progress. In Progress: application at status H - P, except J. Plan examination is in progress but not yet approved. In Progress (last plan disapproved): application at status JPermit Issued: application at status Q and RComplete: application at status U and X, or CO issued for NB or A1 job typeComplete (demolition): application at status Q for DM job type.  Withdrawn: application at status 3*** DCP has decided to mark demolitions as complete when they receive a permit (status Q) because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
+- **Description**: DCP recode of DOB's status label. This describes the status of the job at the date of the data vintage. For example, a job marked as "3. Permitted" was at that status as of June 30, 2020 if using version 20Q2 of the Developments Database. More details on each DOB status is available [here](https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf). Jobs typically move through status A through X over time as they reach certain approval milestones:
+  - `1. Filed`: job application is at status A - G at the time of publication. Application submitted by review is not yet in progress. 
+  - `2. Plan Examination`: application is at status H - P. Plan examination is in progress but not yet approved. 
+  - `3. Permitted`:  application is at status Q and R and may begin construction.
+  - `4. Partial Complete`: application at status U and X, and CO issued for NB or A1 job type, and the CO is a Temporary CO AND less than 80% of the units are completed for a building with 20 or more - units.
+  - `5. Complete`: For new buildings and alterations, application is at status U and X, or a CO has been issued. For demolitions, the application is at status Q. DCP has decided to mark demolitions as complete when they receive a permit (status Q) because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
+  - `9. Withdrawn`: application is at status 3. The application has been withdrawn by the applicant.
 
 
 
@@ -84,7 +92,7 @@
 
 - **Longform Name**: `Units Class A Initial`
 - **Old Name**: `units_init`
-- **Description**: Number of units that initially existed in building at time of job application, as reported by the applicant.
+- **Description**: Number of units that initially existed in building at time of job application, as reported by the applicant. This field is edited by DCP to only count Class A units, which are units in houses or apartment buildings that are occupied for permanent residence purposes, and typically do not require the use of shared kitchens and bathrooms. The definition of Class A and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
 
 
 
@@ -92,7 +100,7 @@
 
 - **Longform Name**: `Units Class A Proposed`
 - **Old Name**: `units_prop`
-- **Description**: Number of final units proposed in job application after the proposed work has been completed, as reported by the applicant.
+- **Description**: Number of final units proposed in job application after the proposed work has been completed, as reported by the applicant and edited by DCP to count only Class A units.
 
 
 
@@ -100,23 +108,15 @@
 
 - **Longform Name**: `Units Class A Net Change`
 - **Old Name**: `units_net`
-- **Description**: Net change in unit count between the number of units existing at the time of application and the number of units proposed
+- **Description**: Net change in unit count between the number of units existing at the time of application and the number of units proposed.
 
 
 
-### ClassA_Complt
+### Units_CO
 
-- **Longform Name**: `Units Class A Completed`
+- **Longform Name**: `Units on CO`
 - **Old Name**: `units_complete`
-- **Description**: Cumulative number of proposed units that have been completed at the time of publication, based on number of units having received temporary or final certificates of occupancy.
-
-
-
-### ClassA_Incmpl
-
-- **Longform Name**: `Units Class A Incomplete`
-- **Old Name**: `units_incomplete`
-- **Description**: Number of proposed units that have not yet been completed at the time of publication.
+- **Description**: Number of dwelling units provided on the temporary or final certificates of occupancy. This unit count may include Class A units in addition to Class B units and hotel units. 
 
 
 
@@ -124,31 +124,31 @@
 
 - **Longform Name**: `Units Affordable in Housing NY`
 - **Old Name**: `affordable_units`
-- **Description**: The total number of affordable units, counted towards the Housing New York plan, that are in the building.
+- **Description**: The total number of affordable units that are in the proposed building, counted towards the Housing New York plan.
 
 
 
 ### Hotel_Init
 
 - **Longform Name**: `Units Hotel Initial`
-- **Old Name**: `nan`
-- **Description**: nan
+- **Old Name**: `*NEW*`
+- **Description**: Number of hotel units that initially existed in building at time of job application, as determined through DCP research. Note that hotel units are a subtype of Class B units which are typically occupied as for-profit businesses for short-term, full-service lodging.
 
 
 
 ### Hotel_Prop
 
 - **Longform Name**: `Units Hotel Proposed`
-- **Old Name**: `nan`
-- **Description**: nan
+- **Old Name**: `*NEW*`
+- **Description**: Number of final hotel units proposed in job application after the proposed work has been completed, as determined through DCP research.
 
 
 
 ### OtherB_Init
 
 - **Longform Name**: `Units Other B Initial`
-- **Old Name**: `nan`
-- **Description**: nan
+- **Old Name**: `*NEW*`
+- **Description**: Number of Other Class B units (excluding hotel units) that initially existed in building at time of job application, as determined through DCP research. Other class B units include all dwellings that are not Class A units or hotels, and may include single room occupancy units, dormitories, certain kinds of supportive housing and assisted living, homeless shelters, convents and monasteries, among many other forms of temporary lodging or lodging with shared kitchens or bathrooms. The definition of Class B and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
 
 
 
