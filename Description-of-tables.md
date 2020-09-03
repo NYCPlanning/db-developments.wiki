@@ -36,12 +36,12 @@ Please see the following [link](https://github.com/CityOfNewYork/nyc-planimetric
 The Department of Housing Preservation and Development (HPD) reports on buildings, units, and projects that began after January 1, 2014 and are counted towards the Housing New York plan. The Housing New York Units by Building file presents this data by building, and includes building-level data, such as house number, street name, BBL, and BIN for each building in a project. The unit counts are provided by building. For additional documentation, including a data dictionary, review the attachments in the “About this Dataset” section of the Primer landing page.
 
 ### `census_units10`
-+ provided by PopDiv
-+ block level
++ [US Census Bureau](https://data.census.gov/cedsci/table?t=Housing%20Units&g=0500000US36005.100000,36047.100000,36061.100000,36081.100000,36085.100000&y=2010&tid=DECENNIALSF12010.H1&hidePreview=false)
++ count of total housing units by NYC census block
 
 ### `census_units10_adj`
-+ provided by PopDiv
-+ tract level
++ provided by NYC DCP Population Division
++ count of total housing units by NYC census tract, adjusted for 2010 census under-count
 
 
 ## Lookups
