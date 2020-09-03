@@ -53,7 +53,7 @@ The Department of Housing Preservation and Development (HPD) reports on building
 + maintained in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_ownership.csv)
 ### `LOOKUP_geo`
 + maps census tracts to the larger administrative units they nest into -- puma, nta, borough
-+ mainteined in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_geo.csv)
++ maintained in a [csv](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_geo.csv)
 ### `council_members`
 + maps council district to the name of the current council member
 + from [NYC Open Data](https://data.cityofnewyork.us/City-Government/Council-Members/uvw5-9znb)
