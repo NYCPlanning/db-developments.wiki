@@ -234,6 +234,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Street Number`
 - **Old Name**: `address_house`
 - **Description**: The house number for the building where the proposed work will take place.
+- **How it is created**: 
+    + This is the house number returned by Geosupport during geocoding. If, however, Geosupport did not return address information, then this is the `housenumber` from dob_jobapplications.
 
 
 
@@ -242,6 +244,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Street Name`
 - **Old Name**: `address_street`
 - **Description**: The street name for the building where the proposed work will take place.
+- **How it is created**: 
+    + This is the street name returned by Geosupport during geocoding. If, however, Geosupport did not return address information, then this is the `streetname` from dob_jobapplications.
 
 
 
@@ -250,7 +254,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Address`
 - **Old Name**: `address`
 - **Description**: Concatenated street number and street name for the building where the proposed work will take place.
-
+- **How it is created**: 
+    + This is a concatenation of the house number and street name returned by Geosupport during geocoding. If, however, Geosupport did not return address information, then this is the concatenation of `housenumber` and `streetname` from dob_jobapplications.
 
 
 ### Occ_Initial
@@ -258,14 +263,16 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Occupancy Initial`
 - **Old Name**: `occ_init`
 - **Description**: DCP categorization of existing occupancy type at time of job application. This indicates what a site was used for before the proposed job. It is a simplified recode of DOB's initial occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `existingoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 
 ### Occ_Proposed
 
 - **Longform Name**: `Occupancy Proposed`
 - **Old Name**: `occ_prop`
 - **Description**: DCP categorization of proposed occupancy type at time of job application. This indicates what the site will be used for after the proposed job is complete. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `proposedoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 
 
 ### Job_Desc
@@ -273,6 +280,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `DOB Job Description`
 - **Old Name**: `job_description`
 - **Description**: The general description of the work being applied for. This field is free text, and is filled out by the applicant.
+- **How it is created and used**: 
+    + This field is mapped from the `dob_jobapplications` field `jobdescription`.
+    + Administrative records are removed based on this field in combination with `job_type`.
+    + Test records are removed based on this field.
 
 
 
@@ -281,7 +292,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Date Filed (Status A)`
 - **Old Name**: `status_a`
 - **Description**: Date of job status A (pre-filing application). This is the first step in the process for all job applications. The job application # is assigned at this status. This occurs when the applicant submits any part of the application (even a single form), in person or electronically.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `prefilingdate`
 
 
 ### Date_StatusD
@@ -289,6 +301,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Status D`
 - **Old Name**: `status_d`
 - **Description**: Date of job status D (completed application on file). This is when all data entry is complete and payments have been made.
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `fullypaid`
 
 
 
@@ -297,6 +311,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Status P`
 - **Old Name**: `status_p`
 - **Description**: Date of job status P (plan examination approval). This is when the entire job has been approved by the plan examiner. The applicant can now apply for a permit.
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `approved`
 
 
 
@@ -305,7 +321,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Date Permitted (Status Q)`
 - **Old Name**: `status_q`
 - **Description**: Date of job status Q (first partial permit issuance). This is when construction work may begin. This field should be used for identifying the number of permits approved in a given year.
-
+- **How it is created**: 
+    + This field is mapped from the earliest date in the `dob_permitissuance` field `issuancedate`
 
 
 ### Date_StatusR
@@ -313,7 +330,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Status R`
 - **Old Name**: `status_r`
 - **Description**: Date of job status R (full permit issuance). This is when all necessary permits have been approved for a job.
-
+- **How it is created**: 
+    + This field is mapped from
 
 
 ### Date_StatusX
@@ -321,7 +339,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Status X`
 - **Old Name**: `status_x`
 - **Description**: Date of job status X (job completion). For new buildings and alterations, date of earliest certificate of occupancy issuance (date_complete) is more reliable in determining completion date.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `signoffdate`
 
 
 ### Date_LastUpdt
@@ -329,7 +348,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Date Last Status`
 - **Old Name**: `status_date`
 - **Description**: The date of the last update to the DOB record for the job filing. 
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `latestactiondate`
 
 
 ### Date_Complete
@@ -337,7 +357,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Date Completed (First CO)`
 - **Old Name**: `co_earliest_effectivedate`
 - **Description**: DCP's best estimate of completion date, for all jobs. For new buildings and alterations, date complete is equal to the date of the earliest certificate of occupancy. For demolitions, date complete is equal to status Q (permit issued), since demolitions do not receive certificates of occupancy. Blank indicates no certificate of occupancy has been issued. Typically, a building can be considered complete at this stage. Large buildings with many units may have units receiving certificates of occupancy over a longer period of time. 
-
+- **How it is created**: 
+    + This field depends on `job_type`, `date_permitted`, and `date_statusx`
+    + For New Buildings and Alterations, this field is mapped from the earliest `effectivedate` from `dob_cofos`
+    + For Demolitions, this field is mapped from `date_permitted` for as long as `date_statusx` IS NOT NULL
 
 
 ### ZoningDist1
@@ -345,6 +368,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Zoning District 1`
 - **Old Name**: `*NEW*`
 - **Description**: The primary zoning district of the tax lot per the applicant at time of application. For more information see http://www1.nyc.gov/site/planning/zoning/about-zoning.page.
+- **How it is created**: 
+    + This field is the `dob_jobapplications` field `zoningdist1`
 
 
 
@@ -353,7 +378,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Zoning District 2`
 - **Old Name**: `*NEW*`
 - **Description**: The secondary zoning district of the tax lot per the applicant at time of application.
-
+- **How it is created**: 
+    + This field is the `dob_jobapplications` field `zoningdist2`
 
 
 ### ZoningDist3
@@ -361,7 +387,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Zoning District 3`
 - **Old Name**: `*NEW*`
 - **Description**: The tertiary zoning district of the tax lot per the applicant at time of application.
-
+- **How it is created**: 
+    + This field is the `dob_jobapplications` field `zoningdist3`
 
 
 ### SpecialDist1
@@ -369,6 +396,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Special District 1`
 - **Old Name**: `*NEW*`
 - **Description**: The primary special zoning district of the tax lot per the applicant at time of application. Other zoning designations may appear in this field, such as industrial business zones (IBZ), mandatory inclusionary housing (MIH) areas, or other zoning designations. This is field is provided by the applicant, and is likely inconsistent. 
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `specialdistrict1`
 
 
 
@@ -377,7 +406,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Special District 2`
 - **Old Name**: `*NEW*`
 - **Description**: The secondary special zoning district of the tax lot per the applicant at time of application.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `specialdistrict2`
 
 
 ### Landmark
@@ -385,7 +415,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Landmark`
 - **Old Name**: `*NEW*`
 - **Description**: Indicates that the building has been designated as a landmark building by the Landmarks Preservation Commission.
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `landmarked`
 
 
 ### Stories_Init
@@ -393,7 +424,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Floors Initial`
 - **Old Name**: `stories_init`
 - **Description**: The existing number of floors in the building, as reported by the applicant.
-
+- **How it is created**:
+    + This field depends on `job_type`
+    + This field is mapped from the `dob_jobapplications` field `existingnumstories` if the record is an Alteration or Demolition
+    + Values of '0' are replaced with NULL
 
 
 ### Stories_Prop
@@ -401,7 +435,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Floors Proposed`
 - **Old Name**: `stories_prop`
 - **Description**: The number of stories/floors in the building after the work is done, as reported by the applicant.
-
+- **How it is created**:
+    + This field depends on `job_type`
+    + This field is mapped from the `dob_jobapplications` field `proposednumstories` if the record is an Alteration or New Building
+    + Values of '0' are replaced with NULL
 
 
 ### Height_Init
@@ -409,6 +446,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Height Initial`
 - **Old Name**: `*NEW*`
 - **Description**: The height of the existing building in feet, as reported by the applicant.
+- **How it is created**:
+    + This field depends on `job_type`
+    + This field is mapped from the `dob_jobapplications` field `existingheight` if the record is an Alteration or Demolition
+    + Values of '0' are replaced with NULL
 
 
 
@@ -417,7 +458,10 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Height Proposed`
 - **Old Name**: `*NEW*`
 - **Description**: The proposed height of the building in feet after the proposed work has been completed, as reported by the applicant.
-
+- **How it is created**:
+    + This field depends on `job_type`
+    + This field is mapped from the `dob_jobapplications` field `proposednumstories` if the record is an Alteration or Demolition
+    + Values of '0' are replaced with NULL
 
 
 ### ZoningSF_Init
@@ -425,7 +469,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Zoning SqFt Initial`
 - **Old Name**: `zoningsft_init`
 - **Description**: The total zoning floor area for the existing building, if any, as reported by the applicant.
-
+- **How it is created**:
 
 
 ### ZoningSF_Prop
@@ -433,14 +477,15 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Zoning SqFt Proposed`
 - **Old Name**: `zoningsft_prop`
 - **Description**: The total zoning floor area for the building after the proposed work is completed, as reported by the applicant. 
-
+- **How it is created**:
 
 ### ConstructnSF
 
 - **Longform Name**: `Total Construction SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: The square footage of the floor area of the construction, as reported by the applicant.
-
+- **How it is created**:
+    + This field is mapped from the `dob_jobapplications` field `totalconstructionfloorarea`
 
 
 ### Enlargement
@@ -448,7 +493,11 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Enlargement Type`
 - **Old Name**: `*NEW*`
 - **Description**: This indicates if the work to be done under the application will result in a horizontal and/or vertical enlargement, as reported by the applicant. Values include: Horizontal, Vertical, Horizontal and Vertical, [blank].
-
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` fields `horizontalenlrgmt` and `verticalenlrgmt`
+       + When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` <> 'Y' then 'Horizontal'
+       + When `horizontalenlrgmt` <> 'Y' AND `verticalenlrgmt` = 'Y' then 'Vertical'
+       + When `horizontalenlrgmt` = 'Y' AND `verticalenlrgmt` = 'Y' then 'Horizontal and Vertical'
 
 
 ### EnlargementSF
@@ -456,15 +505,16 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Enlargement SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: The additional square footage added by the construction enlargement, if any, as reported by the applicant.
-
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `enlargementsqfootage`
 
 ### CostEstimate
 
 - **Longform Name**: `Cost Estimate`
 - **Old Name**: `*NEW*`
 - **Description**: Dollar amount that indicates the applicant's estimate for how much the job will cost.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `initialcost`
 
 
 ### LoftBoardCert
@@ -472,7 +522,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Loft Board Certification`
 - **Old Name**: `*NEW*`
 - **Description**: Indicates that the job application involves a interim multiple dwelling (IMD) building. A loft board certificate is required for alteration of a registered IMD building. Check the Loft Board website for a list of IMD buildings or the BIS property Profile for LOFT designation.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `loftboard`
 
 
 ### eDesignation
@@ -480,7 +531,9 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `e-Designation`
 - **Old Name**: `*NEW*`
 - **Description**: Indicates whether or not the lot is designated with an “E” on the Zoning Maps of the City of New York for potential hazardous material contamination, air and/or noise quality impacts. Little “E” or RD Site: Anytime there is an environmental cleanup in the City of New York, the location is identified as “E” on DCP zoning maps. The Department of Environmental Protection must approve proposed work to ensure that the work satisfies environmental requirements.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `littlee`
+    + WHEN `littlee` = 'Y' or 'H' then `edesignation` = 'Yes'
 
 
 ### CurbCut
@@ -488,7 +541,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Curb Cut`
 - **Old Name**: `*NEW*`
 - **Description**: Indicates that the job application includes curb cut work. An angled drop cut to the curb in the roadway, street, public right of way, or similar, which provides access to the zoning or tax lot.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `curbcut`
 
 
 ### TractHomes
@@ -496,6 +550,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Tract Homes`
 - **Old Name**: `*NEW*`
 - **Description**: This indicates that a job filing is part of a housing development where all of the buildings will be built exactly the same way. There is a main job folder with all of the paperwork and plans. This was a common practice when there was a development boom, but is not common anymore.
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `cluster`
 
 
 
@@ -504,6 +560,9 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Ownership Type`
 - **Old Name**: `*NEW*`
 - **Description**: This indicates whether the property is government owned, the ownership structure, and non-profit status, as reported by the applicant and recoded by DCP.
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` fields  `cityowned`, `ownertype`,  and `nonprofit`
+    + The three input values are translated into a single value using this [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_ownership.csv)
 
 
 
@@ -512,7 +571,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner First Name`
 - **Old Name**: `*NEW*`
 - **Description**: The first name of the building owner, as reported by the applicant.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `ownerfirstname` 
 
 
 ### Owner_LastNm
@@ -520,7 +580,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner Last Name`
 - **Old Name**: `*NEW*`
 - **Description**: The last name of the building owner, as reported by the applicant.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `ownerlastname` 
 
 
 ### Owner_BizNm
@@ -528,6 +589,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner Business Name`
 - **Old Name**: `*NEW*`
 - **Description**: The business name of the building owner, as reported by the applicant.
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `ownerbusinessname` 
 
 
 
@@ -536,7 +599,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner Address`
 - **Old Name**: `*NEW*`
 - **Description**: The house number and street for the building owner's address, as reported by the applicant.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `ownerhousestreetname` 
 
 
 ### Owner_ZipCode
@@ -544,7 +608,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner Zip Code`
 - **Old Name**: `*NEW*`
 - **Description**: The zip code for the building owner's address, as reported by the applicant.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `zip`
 
 
 ### Owner_Phone
@@ -552,7 +617,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Owner Phone Number`
 - **Old Name**: `*NEW*`
 - **Description**: The phone number for the building owner, as reported by the applicant.
-
+- **How it is created**: 
+    + This field is mapped from `dob_jobapplications` field `ownerphone`
 
 
 ### PLUTO_UnitRes
@@ -560,6 +626,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Units Residential`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the sum of residential units in all buildings on the tax lot. If there are no residential units in the tax lot the field is zero.Hotels/motels, nursing homes and SROs do not have residential units, but boarding houses do. Basement units for building superintendents are counted as a residential unit. Update of residential units triggered when a DOB permit is issued. Field Name: TOTALUNITS.
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 
@@ -568,7 +636,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Building SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the total gross area in square feet, except for condominium measurements, which come from the Condo Declaration and are net square footage not gross.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_ComSF
@@ -576,7 +645,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Commercial SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, an estimate of the exterior dimensions of the portion of the structure(s) allocated for commercial use.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_OffcSF
@@ -584,7 +654,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Office SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, an estimate of the exterior dimensions of the portion of the structure(s) allocated for office use.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_RetlSF
@@ -592,7 +663,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Retail SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, an estimate of the exterior dimensions of the portion of the structure(s) allocated for retail use.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_ResSF
@@ -600,7 +672,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Residential SqFt`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, an estimate of the exterior dimensions of the portion of the structure(s) allocated for residential use.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_YrBuilt
@@ -608,7 +681,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Year Built`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the year construction of the building was completed. **Note the DCP HED has found this to be untrue.**
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_YrAlt1
@@ -616,7 +690,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Most Recent Alteration Year`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, if a building has only been altered once, YEAR ALTERED 1 is the date that alteration began.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_YrAlt2
@@ -624,7 +699,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Second Most Recent Alteration Year`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, if a building has only been altered once, this field is blank.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_BldgCls
@@ -632,7 +708,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Building Class`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, a code describing the major use of structures on the tax lot.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_LandUse
@@ -640,7 +717,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Land Use`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, a code for the tax lot's land use category. The Department of City Planning has created 11 land use categories and assigns each BUILDING CLASS to the most appropriate land use category.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_Owner
@@ -648,7 +726,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Owner Name`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the name of the tax lot owner.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_OwnType
@@ -656,7 +735,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Ownership Type`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, a code indicating type of ownership for the tax lot.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_Condo
@@ -664,7 +744,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Condominium Number`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the condominium number assigned to the complex. Condominium numbers are unique within a borough.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_Bldgs
@@ -672,7 +753,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Number of Buildings`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the number of buildings on the tax lot. Extensions are not counted as separate buildings.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_Floors
@@ -680,7 +762,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO Number of Floors`
 - **Old Name**: `*NEW*`
 - **Description**: Per MapPLUTO, the number of full and partial stories starting from the ground floor, for the tallest building on the tax lot.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_Version
@@ -690,13 +773,13 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Description**: The version number of MapPLUTO joined to the Developments Database.
 
 
-
 ### CenBlock2010
 
 - **Longform Name**: `FIPS Census Block 2010`
 - **Old Name**: `*NEW*`
 - **Description**: Census Block FIPS code.
-
+- **How it is created**: 
+     + This is a reformatted version of `bctcb2010` that uses county FIPS instead of one-digit borough code.
 
 
 ### BCTCB2010
@@ -704,7 +787,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `BCTCB 2010`
 - **Old Name**: `*NEW*`
 - **Description**: The Borough - Census Tract - Census Block code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with Census Block boundaries.
 
 
 ### BCT2010
@@ -712,7 +796,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `BCT 2010`
 - **Old Name**: `*NEW*`
 - **Description**: The Borough - Census Tract code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with Census Tract boundaries.
 
 
 ### NTA2010
@@ -720,7 +805,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `NTA 2010`
 - **Old Name**: `*NEW*`
 - **Description**: Neighborhood Tabulation Area (NTA) code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with NTA boundaries.
 
 
 ### NTAName2010
@@ -728,7 +814,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `NTA Name 2010`
 - **Old Name**: `*NEW*`
 - **Description**: Neighborhood Tabulation Area (NTA) descriptive name.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with NTA boundaries.
 
 
 ### PUMA2010
@@ -736,7 +823,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PUMA 2010`
 - **Old Name**: `*NEW*`
 - **Description**: Public Use Microdata Area (PUMA) code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with PUMA boundaries.
 
 
 ### ComunityDist
@@ -744,7 +832,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Community District`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Community District code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with community district boundaries.
 
 
 ### CouncilDist
@@ -752,7 +841,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Council District`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Council District code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with council district boundaries.
 
 
 ### SchoolSubDist
@@ -760,7 +850,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `School Subdistrict`
 - **Old Name**: `*NEW*`
 - **Description**: NYC School Subdistrict code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with school subdistrict boundaries.
 
 
 ### SchoolCommnty
@@ -768,7 +859,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Community School District`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Community School District code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with community school district boundaries.
 
 
 ### SchoolElmntry
@@ -776,7 +868,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Elementary School Zone`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Elementary School Zone code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with elementary school zone boundaries.
 
 
 ### SchoolMiddle
@@ -784,7 +877,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Middle School Zone`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Middle School Zone code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with middle school zone boundaries.
 
 
 ### FireCompany
@@ -792,7 +886,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Fire Company`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Fire Company code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with fire company boundaries.
 
 
 ### FireBattalion
@@ -800,7 +895,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Fire Battalion`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Fire Battalion code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with fire battalion boundaries.
 
 
 ### FireDivision
@@ -808,7 +904,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Fire Division`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Fire Division code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with fire division boundaries.
 
 
 ### PolicePrecnct
@@ -816,7 +913,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Police Precinct`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Police Precinct code.
-
+- **How it is created**: 
+     + This field comes from Geosupport, as long as the address returns a value and the record is not in TPAD. Otherwise, the value is generated from a spatial join with police precinct boundaries.
 
 
 ### DEPDrainArea
@@ -824,15 +922,15 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `DEP Drainage Planning Area`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Dept. of Environmental Protection (DEP) Drainage Planning Area code.
-
-
+- **How it is created**: 
+     
 
 ### DEPPumpStatn
 
 - **Longform Name**: `DEP Pump Station`
 - **Old Name**: `*NEW*`
 - **Description**: NYC Dept. of Environmental Protection (DEP) Pump Station code.
-
+- **How it is created**: 
 
 
 ### PLUTO_FIRM07
@@ -840,7 +938,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO FIRM 2007`
 - **Old Name**: `*NEW*`
 - **Description**: A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplain as determined by FEMA’s 2007 Flood Insurance Rate Map. Note that buildings on the tax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### PLUTO_PFIRM15
@@ -848,7 +947,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `PLUTO PFIRM 2015`
 - **Old Name**: `*NEW*`
 - **Description**: A value of 1 means that some portion of the tax lot falls within the 1% annual chance floodplain as determined by FEMA’s 2015 Preliminary Flood Insurance Rate Map. Note that buildings on the tax lot may or may not be in the portion of the tax lot that is within the 1% annual chance floodplain.
-
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
 
 ### Latitude
@@ -856,7 +956,13 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Latitude`
 - **Old Name**: `latitude`
 - **Description**: Latitude in WGS84 / SRID:4326
-
+- **How it is created**: 
+    + The latitude and longitude value are assigned in the following order. The associated `geomsource` values are in parentheses:
+       1) DoITT building footprints center point using `dob_bin` as a join_key (BIN DOB buildingfootprints or BIN DOB buildingfootprints (historical))
+       2) DoITT building footprints center point using `geo_bin` as a join_key
+       3) Returned from GeoSupport 1B function (Lat/Lon DCP, Lat/Lon geosupport)
+       4) BBL centroid from shoreline clipped MapPLUTO using `dob_bbl` as a join_key (BBL DOB MapPLUTO)
+       5) `latitude` and `longitude` from dob_jobapplications (Lat/Lon DOB)
 
 
 ### Longitude
@@ -864,14 +970,24 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Longitude`
 - **Old Name**: `longitude`
 - **Description**: Longitude in WGS84 / SRID:4326
-
+- **How it is created**: See the description in `latitude` above
 
 
 ### GeomSource
 
 - **Longform Name**: `Geography Source`
 - **Old Name**: `x_geomsource`
-- **Description**: Source of the geographic coordinates for the record. Key:
+- **Description**: Source of the geographic coordinates for the record.
+- **How it is created**:
+    + This field is dependent on `latitude` and `longitude`
+    + It is assigned as follows:
+        + `BIN DOB buildingfootprints`: Geometry is the centroid of the DOITT building footprint that has the same BIN as the DOB job BIN
+        + `BIN DCP geosupport`: Geometry is the centroid of the DOITT building footprint that has the same BIN as the BIN returned by Geosupport
+        + `Lat/Lon geosupport`: Geometry is created from the latitude and longitude values returned by Geosupport
+        + `BBL DOB MapPLUTO`: Geometry is the centroid of the Mappluto lot that has the same BBL as the DOB job BBL
+        + `BIN DOB buildingfootprints (historical)`: Geometry is the centroid of the historical DOITT building footprint that has the same BIN as the DOB job BIN
+        + `Lat/Lon DOB`: Geometry is created from the latitude and longitude values in the DOB source data
+        + `Lat/Lon DCP`: Geometry is created from latitude and longitude provided in the manual corrections file
 
 
 
@@ -880,7 +996,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `DCP Edit Fields`
 - **Old Name**: `x_reason`
 - **Description**: List of fields that were edited by DCP. This only lists fields where original DOB source data was overwritten by DCP, and doesn't include fields where DCP recodes data as part of the standard methodology. 
-
+- **How it is created**:
+    + Whenever a field is altered by a manual correction (as opposed to the programatic logic described in this Data Dictionary), the field name gets added to `dcpeditfields`
 
 
 ### HNY_ID
@@ -888,6 +1005,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Housing New York ID`
 - **Old Name**: `hny_id`
 - **Description**: nan
+- **How it is created**:
+    + This field is mapped from the `hpd_hny_units_by_building` fields `project_id` and `building_id`
 
 
 
@@ -896,6 +1015,13 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Housing NY to Job Join Relationship`
 - **Old Name**: `hny_to_job_relat`
 - **Description**: nan
+- **How it is created**:
+    + This field describes how many HNY jobs match to DOB jobs. See the [HNY workflow documentation](https://github.com/NYCPlanning/db-developments/wiki/Housing-New-York-workflow) for more information about how records are matched.
+        + `one_to_one`: a HNY job matched to a single record in the developments database
+        + `many_to_one`: multiple HNY jobs matched to a single record in the developments database
+        + `one_to_many`: one HNY job matched to a multiple records in the developments database
+        + `many_to_many`: multiple HNY jobs matched to a multiple records in the developments database
+
 
 
 
