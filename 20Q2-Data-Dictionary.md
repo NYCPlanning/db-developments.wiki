@@ -79,15 +79,17 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
   - `4. Partial Complete`: application at status U and X, and CO issued for NB or A1 job type, and the CO is a Temporary CO AND less than 80% of the units are completed for a building with 20 or more - units.
   - `5. Complete`: For new buildings and alterations, application is at status U and X, or a CO has been issued. For demolitions, the application is at status Q. DCP has decided to mark demolitions as complete when they receive a permit (status Q) because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
   - `9. Withdrawn`: application is at status 3. The application has been withdrawn by the applicant.
-
-
+- **How it is created**: 
+    + This field is dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and the date fields
+ 
 
 ### Complete_Year
 
 - **Longform Name**: `Completed Year`
 - **Old Name**: `*NEW*`
 - **Description**: Year the job was completed. For new buildings and alterations, this is defined as the year of the first certificate of occupancy issuance. For demolitions, this is the year that the demolition was permitted (reached status Q).
-
+- **How it is created**: 
+     + Dependent on `date_complete`, this field is the year of `date_complete`
 
 
 ### Complete_Qrtr
@@ -95,7 +97,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Completed Quarter`
 - **Old Name**: `*NEW*`
 - **Description**: The year and quarter a job was completed. Follows the same logic as Complete_Year
-
+- **How it is created**: 
+     + Dependent on `date_complete`, this field is the year-quarter of `date_complete`
 
 
 ### Permit_Year
@@ -103,7 +106,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Permitted Year`
 - **Old Name**: `*NEW*`
 - **Description**: Year the job was permitted. For all job types, this is defined as the status Q year. 
-
+- **How it is created**: 
+     + Dependent on `date_permittd`, this field is the year of `date_permittd`
 
 
 ### Permit_Qrtr
@@ -111,7 +115,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Permitted Quarter`
 - **Old Name**: `*NEW*`
 - **Description**: The year and quarter the job was permitted. For all job types, this is defined as the status Q quarter. 
-
+- **How it is created**: 
+     + Dependent on `date_permittd`, this field is the year-quarter of `date_permittd`
 
 
 ### ClassA_Init
@@ -119,15 +124,18 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Class A Initial`
 - **Old Name**: `units_init`
 - **Description**: Number of units that initially existed in building at time of job application, as reported by the applicant. This field is edited by DCP to only count Class A units, which are units in houses or apartment buildings that are occupied for permanent residence purposes, and typically do not require the use of shared kitchens and bathrooms. The definition of Class A and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
-
-
+- **How it is created**: 
+    + Mapped from the `dob_jobapplications` field `existingdwellingunits`
+    + Set to 0 for New Buildings
 
 ### ClassA_Prop
 
 - **Longform Name**: `Units Class A Proposed`
 - **Old Name**: `units_prop`
 - **Description**: Number of final units proposed in job application after the proposed work has been completed, as reported by the applicant and edited by DCP to count only Class A units.
-
+- **How it is created**: 
+    + Mapped from the `dob_jobapplications` field `proposeddwellingunits`
+    + Set to 0 for Demolitions
 
 
 ### ClassA_Net
@@ -135,7 +143,9 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Class A Net Change`
 - **Old Name**: `units_net`
 - **Description**: Net change in Class A unit count between the number of units existing at the time of application and the number of units proposed.
-
+- **How it is created**:
+    + Dependent on `classa_init` and `classa_prop`
+    + The difference between `classa_init` and `classa_prop`
 
 
 ### Units_CO
@@ -143,7 +153,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units on CO`
 - **Old Name**: `units_complete`
 - **Description**: Number of dwelling units provided on the temporary or final certificates of occupancy. This unit count may include Class A units in addition to Class B units and hotel units. 
-
+- **How it is created**:
+    + Mapped from `dob_cofos` field `numofdwellingunits`
 
 
 ### ClassA_HNYAff
@@ -151,15 +162,17 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Affordable in Housing NY`
 - **Old Name**: `affordable_units`
 - **Description**: The total number of affordable units that are in the proposed building, counted towards the Housing New York plan.
-
-
+- **How it is created**:
+    + Mapped from `hpd_hny_units_by_building` field `all_counted_units`
+    + This is sum of `all_counted_units` for HNY records associated with the job
 
 ### Hotel_Init
 
 - **Longform Name**: `Units Hotel Initial`
 - **Old Name**: `*NEW*`
 - **Description**: Number of hotel units that initially existed in building at time of job application, as determined through DCP research. Note that hotel units are a subtype of Class B units which are typically occupied as for-profit businesses for short-term, full-service lodging.
-
+- **How it is created**:
+     + This field is not populated programatically. All values are directly from the manual research table.
 
 
 ### Hotel_Prop
@@ -167,6 +180,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Hotel Proposed`
 - **Old Name**: `*NEW*`
 - **Description**: Number of final hotel units proposed in job application after the proposed work has been completed, as determined through DCP research.
+- **How it is created**:
+     + This field is not populated programatically. All values are directly from the manual research table.
 
 
 
@@ -175,6 +190,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Other B Initial`
 - **Old Name**: `*NEW*`
 - **Description**: Number of Class B units (excluding hotel units) that initially existed in building at time of job application, as determined through DCP research. Other Class B units include all dwellings that are not Class A units or hotels, and may include single room occupancy units, dormitories, certain kinds of supportive housing and assisted living, homeless shelters, convents and monasteries, among many other forms of temporary lodging or lodging with communal kitchens or bathrooms. The definition of Class B and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
+- **How it is created**:
+     + This field is not populated programatically. All values are directly from the manual research table.
 
 
 
@@ -183,6 +200,8 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Longform Name**: `Units Other B Proposed`
 - **Old Name**: `*NEW*`
 - **Description**: Number of final Class B units (excluding hotel units) proposed in job application after the proposed work has been completed, as determined through DCP research.
+- **How it is created**:
+     + This field is not populated programatically. All values are directly from the manual research table.
 
 
 
