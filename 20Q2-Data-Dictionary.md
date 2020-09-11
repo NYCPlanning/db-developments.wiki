@@ -4,7 +4,7 @@
 - **Longform Name**: `DOB Job Number`
 - **Old Name**: `job_number`
 - **Description**: The DOB job application number assigned when the applicant begins the application. This is the unique identifier for the application submitted to the Department of Buildings (DOB). It may contain several work types, and more work types may be added as the application review and the work continues. It is a 9-digit number where the first digit indicates the borough where the building is located.
-
+- **How it is created**: These values are mapped from the `dob_jobapplications` field `jobnumber`
 
 
 ### Job_Type
@@ -15,7 +15,12 @@
   - New Building (NB): an application to build a new structure. “NB” cannot be selected if any existing building elements are to remain—for example a part of an old foundation, a portion of a façade that will be incorporated into the construction, etc.
   - Alteration Type I (A1): a major alteration that will change the use, egress, or occupancy of the building.
   - Demolition (DM): an application to fully or partially demolish an existing building. Note that many demolition permits are only for partial demolitions and for garages (these are also captured).
-
+- **How it is created**: 
+    + Mapped from `dob_jobapplications` field `jobtype` as follows:
+        + `A1` to `Alteration`
+        + `DM` to `Demolition`
+        + `NB` to `New Building`
+    + Administrative records are removed based on this field in combination with `job_description`.
 
 
 ### Resid_Flag
@@ -23,8 +28,10 @@
 - **Longform Name**: `Residential Flag`
 - **Old Name**: `occ_category`
 - **Description**: This field is used to identify jobs in buildings containing residential uses. A value of "residential" indicates that the job affects residential units in some way through new construction, alteration, or demolition. Only those jobs with a value of "residential" are included in the housing database. Manual research was conducted at DCP to help ensure that all work on buildings with residences receive this flag, though some records may remain misclassified. 
-
-
+- **How it is created**:
+    + This field is dependent on `hotel_init`, `hotel_prop`, `otherb_init`, `otherb_prop`, `classa_init`, and `classa_prop`.
+    + If any of the dependent fields are not NULL, then the job is flagged as being residential.
+    + Manual research adds/removes this flag as necessary
 
 ### Nonresid_Flag
 
