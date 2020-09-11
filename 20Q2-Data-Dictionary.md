@@ -38,7 +38,14 @@
 - **Longform Name**: `Non-residential Flag`
 - **Old Name**: `*NEW*`
 - **Description**: This field is used to identify jobs in buildings containing non-residential uses. A value of "non-residential" indicates that the job affects some use type beyond residential, including commercial, industrial, or community facility uses. Mixed-use buildings will have values in both the Resid_Flag and Nonresid_Flag, since they contain both residential and nonresidential uses.
-
+- **How it is created**:
+    + This field is dependent on `job_description`, `occ_initial`, `occ_proposed`, and `resid_flag`
+    + `nonresid_flag` is true if: 
+       1) `job_description` has one of these [keywords](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L284)
+OR
+       2) `occ_initial` or `occ_proposed` are one of [these](https://github.com/NYCPlanning/db-developments/blob/74aaf2b1df5f74b2b6383f8158b65312b180f698/developments_build/sql/_function.sql#L299) categories.
+OR 
+       3) `resid_flag` IS NULL
 
 
 ### Job_Inactive
@@ -46,7 +53,19 @@
 - **Longform Name**: `Job Inactive`
 - **Old Name**: `x_inactive`
 - **Description**: This field is used to identify job applications that are likely inactive, either because the job is withdrawn, is a duplicate of another job, or the application has stalled for three or more years. Records flagged as inactive should be excluded in most analyses of incomplete jobs since they are extremely unlikely to ever reach completion. Note that this definition is probability based and therefore can not capture all permits that may eventually become inactive.
-
+- **How it is created**: 
+    + This field is dependent on `date_complete`, `job_status`, `date_lastupdt` 
+    + A job can only be inactive if `date_complete` is NULL
+    + A job is set to inactive for:
+        1) All jobs with a status of `9. Withdrawn`
+        2) Jobs with a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date.
+        3) If a job with a status that is `Filed Application`, `Approved Application`, OR `Permitted for Construction`
+MATCHES with a job that has a status of either `4. Partially Completed Construction` OR `5. Completed Construction` ON the following fields:
+           - `classa_init` (where units are NOT NULL) AND
+           - `classa_prop` (where units are NOT NULL) AND
+           - `address` AND
+           - `job_type` AND 
+           - the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of the complete job.
 
 
 ### Job_Status
