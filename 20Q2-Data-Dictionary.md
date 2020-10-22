@@ -37,7 +37,7 @@
 
 - **Longform Name**: `Non-residential Flag`
 - **Old Name**: `*NEW*`
-- **Description**: This field is used to identify jobs in buildings containing non-residential uses. A value of "non-residential" indicates that the job affects some use type beyond residential, including commercial, industrial, or community facility uses. Mixed-use buildings will have values in both the Resid_Flag and Nonresid_Flag, since they contain both residential and nonresidential uses.
+- **Description**: This field is used to identify jobs in buildings containing non-residential uses. A value of "non-residential" indicates that the job affects some use type beyond residential, including commercial, industrial, or community facility uses. Mixed-use buildings will have values in both the Resid_Flag and Nonresid_Flag, since they contain both residential and nonresidential uses, but having flags in both of those columns does not necessarily mean that it is a mixed-use development since the flags do not distinguish between the initial and proposed uses in the building.
 - **How it is created**:
     + This field is dependent on `job_description`, `occ_initial`, `occ_proposed`, and `resid_flag`
     + `nonresid_flag` is true if: 
