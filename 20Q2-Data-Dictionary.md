@@ -72,12 +72,12 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `DOB Job Status`
 - **Old Name**: `status`
-- **Description**: DCP recode of DOB's status label. This describes the status of the job at the date of the data vintage. For example, a job marked as "3. Permitted" was at that status as of June 30, 2020 if using version 20Q2 of the Developments Database. More details on each DOB status is available [here](https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf). Jobs typically move through status A through X over time as they reach certain approval milestones:
-  - `1. Filed`: job application is at status A - G at the time of publication. Application submitted by review is not yet in progress. 
+- **Description**: DCP recode of DOB's status label. This describes the status of the job at the date of the data vintage. For example, a job marked as "3. Permitted" was at that status as of June 30, 2020 if using version 20Q2 of the DCP Developments Database. More details on each DOB status is available [here](https://www1.nyc.gov/assets/buildings/pdf/bisjobstatus.pdf). Jobs typically move through status A through X over time as they reach certain approval milestones:
+  - `1. Filed`: job application is at status A - G at the time of publication. Application submitted, but review is not yet in progress. 
   - `2. Plan Examination`: application is at status H - P. Plan examination is in progress but not yet approved. 
   - `3. Permitted`:  application is at status Q and R and may begin construction.
-  - `4. Partial Complete`: application at status U and X, and CO issued for NB or A1 job type, and the CO is a Temporary CO AND less than 80% of the units are completed for a building with 20 or more - units.
-  - `5. Complete`: For new buildings and alterations, application is at status U and X, or a CO has been issued. For demolitions, the application is at status Q. DCP has decided to mark demolitions as complete when they receive a permit (status Q) because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
+  - `4. Partial Complete`: application at status U and X, and CO issued for NB or A1 job type, and the CO is a Temporary CO AND less than 80% of the units are completed for a building with 20 or more units.
+  - `5. Complete`: For new buildings and alterations, application is at status U and X, or a CO has been issued. For demolitions, the application is at status X. DCP has decided to mark demolitions as complete when they reach status X, but list the completion date as equal to status Q because this is likely when the building must be vacated, and it appears that many buildings are physically demolished some time before receiving sign off (status X).
   - `9. Withdrawn`: application is at status 3. The application has been withdrawn by the applicant.
 - **How it is created**: 
     + This field is dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and the date fields
@@ -123,7 +123,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Class A Initial`
 - **Old Name**: `units_init`
-- **Description**: Number of units that initially existed in building at time of job application, as reported by the applicant. This field is edited by DCP to only count Class A units, which are units in houses or apartment buildings that are occupied for permanent residence purposes, and typically do not require the use of shared kitchens and bathrooms. The definition of Class A and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
+- **Description**: Number of units that initially existed in the building at the time of the job application, as reported by the applicant. This field is edited by DCP to only count Class A units, which are units in houses or apartment buildings intended for long-term residential use (greater than 30 days), and typically do not require the use of shared kitchens and bathrooms. The definition of Class A and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
 - **How it is created**: 
     + Mapped from the `dob_jobapplications` field `existingdwellingunits`
     + Set to 0 for New Buildings
@@ -132,7 +132,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Class A Proposed`
 - **Old Name**: `units_prop`
-- **Description**: Number of final units proposed in job application after the proposed work has been completed, as reported by the applicant and edited by DCP to count only Class A units.
+- **Description**: Number of units proposed in the job application after the proposed work has been completed, as reported by the applicant and edited by DCP to count only Class A units.
 - **How it is created**: 
     + Mapped from the `dob_jobapplications` field `proposeddwellingunits`
     + Set to 0 for Demolitions
@@ -170,7 +170,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Hotel Initial`
 - **Old Name**: `*NEW*`
-- **Description**: Number of hotel units that initially existed in building at time of job application, as determined through DCP research. Note that hotel units are a subtype of Class B units which are typically occupied as for-profit businesses for short-term, full-service lodging.
+- **Description**: Number of hotel units that initially existed in the building at the time of the job application, as determined through DCP research. Note that hotel units are a subtype of Class B units which are typically occupied as for-profit businesses for short-term (less than 30 days), full-service lodging.
 - **How it is created**:
      + This field is not populated programatically. All values are directly from the manual research table.
 
@@ -179,7 +179,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Hotel Proposed`
 - **Old Name**: `*NEW*`
-- **Description**: Number of final hotel units proposed in job application after the proposed work has been completed, as determined through DCP research.
+- **Description**: Number of hotel units proposed in the job application after the proposed work has been completed, as determined through DCP research.
 - **How it is created**:
      + This field is not populated programatically. All values are directly from the manual research table.
 
@@ -189,7 +189,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Other B Initial`
 - **Old Name**: `*NEW*`
-- **Description**: Number of Class B units (excluding hotel units) that initially existed in building at time of job application, as determined through DCP research. Other Class B units include all dwellings that are not Class A units or hotels, and may include single room occupancy units, dormitories, certain kinds of supportive housing and assisted living, homeless shelters, convents and monasteries, among many other forms of temporary lodging or lodging with communal kitchens or bathrooms. The definition of Class B and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
+- **Description**: Number of Class B units (excluding hotel units) that initially existed in the building at the time of the job application, as determined through DCP research. Other Class B units include all dwellings that are not Class A units or hotels, and may include single room occupancy units, dormitories, certain kinds of supportive housing and assisted living, homeless shelters, convents and monasteries, among many other forms of temporary lodging or lodging with communal kitchens or bathrooms. The definition of Class B and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
 - **How it is created**:
      + This field is not populated programatically. All values are directly from the manual research table.
 
@@ -199,7 +199,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Units Other B Proposed`
 - **Old Name**: `*NEW*`
-- **Description**: Number of final Class B units (excluding hotel units) proposed in job application after the proposed work has been completed, as determined through DCP research.
+- **Description**: Number of Class B units (excluding hotel units) proposed in the job application after the proposed work has been completed, as determined through DCP research.
 - **How it is created**:
      + This field is not populated programatically. All values are directly from the manual research table.
 
@@ -262,7 +262,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Occupancy Initial`
 - **Old Name**: `occ_init`
-- **Description**: DCP categorization of existing occupancy type at time of job application. This indicates what a site was used for before the proposed job. It is a simplified recode of DOB's initial occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
+- **Description**: Description of the existing occupancy type at the time of the job application. This indicates what a site was used for before the proposed job. It is a more descriptive recode of the occupancy code that the applicant submitted to DOB as the initial occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `existingoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 
@@ -270,7 +270,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Occupancy Proposed`
 - **Old Name**: `occ_prop`
-- **Description**: DCP categorization of proposed occupancy type at time of job application. This indicates what the site will be used for after the proposed job is complete. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
+- **Description**: Description of the proposed occupancy type at the time of the job application. This indicates what a site will be used for after the proposed job is complete. It is a more descriptive recode of the occupancy code that the applicant submitted to DOB as the proposed occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `proposedoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 
@@ -282,7 +282,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Description**: The general description of the work being applied for. This field is free text, and is filled out by the applicant.
 - **How it is created and used**: 
     + This field is mapped from the `dob_jobapplications` field `jobdescription`.
-    + Administrative records are removed based on this field in combination with `job_type`.
+    + Administrative records, or jobs with no actual construction work, are removed based on this field in combination with `job_type`.
     + Test records are removed based on this field.
 
 
@@ -356,7 +356,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Date Completed (First CO)`
 - **Old Name**: `co_earliest_effectivedate`
-- **Description**: DCP's best estimate of completion date, for all jobs. For new buildings and alterations, date complete is equal to the date of the earliest certificate of occupancy. For demolitions, date complete is equal to status Q (permit issued), since demolitions do not receive certificates of occupancy. Blank indicates no certificate of occupancy has been issued. Typically, a building can be considered complete at this stage. Large buildings with many units may have units receiving certificates of occupancy over a longer period of time. 
+- **Description**: DCP's best estimate of completion date for all jobs. For new buildings and alterations, date complete is equal to the date of the earliest certificate of occupancy. For demolitions, date complete is equal to status Q (permit issued), since demolitions do not receive certificates of occupancy. Blank indicates no certificate of occupancy has been issued. Typically, a building can be considered complete at this stage. Large buildings with many units may have units receiving certificates of occupancy over a longer period of time. 
 - **How it is created**: 
     + This field depends on `job_type`, `date_permitted`, and `date_statusx`
     + For New Buildings and Alterations, this field is mapped from the earliest `effectivedate` from `dob_cofos`
@@ -395,7 +395,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Special District 1`
 - **Old Name**: `*NEW*`
-- **Description**: The primary special zoning district of the tax lot per the applicant at time of application. Other zoning designations may appear in this field, such as industrial business zones (IBZ), mandatory inclusionary housing (MIH) areas, or other zoning designations. This is field is provided by the applicant, and is likely inconsistent. 
+- **Description**: The primary special zoning district of the tax lot per the applicant at time of application. Other zoning designations may appear in this field, such as industrial business zones (IBZ), mandatory inclusionary housing (MIH) areas, or other zoning designations. This field is provided by the applicant, and is likely inconsistent. 
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `specialdistrict1`
 
@@ -423,7 +423,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 - **Longform Name**: `Floors Initial`
 - **Old Name**: `stories_init`
-- **Description**: The existing number of floors in the building, as reported by the applicant.
+- **Description**: The existing number of stories/floors in the building, as reported by the applicant.
 - **How it is created**:
     + This field depends on `job_type`
     + This field is mapped from the `dob_jobapplications` field `existingnumstories` if the record is an Alteration or Demolition
