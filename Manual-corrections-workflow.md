@@ -101,6 +101,7 @@ Manual corrections are applied to the following fields in the following order:
 
 ### _mid.sql
 
+* date_permittd (added 2021/02/22)
 * resid_flag
 
 ### _status.sql
