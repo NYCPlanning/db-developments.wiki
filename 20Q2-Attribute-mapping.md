@@ -134,8 +134,8 @@ AND the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of t
 - Mapped from the earliest `effectivedate` from dob_cofos for NBs and Alts
 - Mapped from `date_permitted` for DM IF `date_statusx` IS NOT NULL
 
-### `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdist1`, `specialdist2`, `landmark`
-- Mapped from dob_jobapplications `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdistrict1`, `specialdistrict2`, and `landmarked`
+### `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdist1`, `specialdist2`, `landmark`, `zsf_init`, `zsf_prop`, `bldg_class`, `desc_other`
+- Mapped from dob_jobapplications `zoningdist1`, `zoningdist2`, `zoningdist3`, `specialdistrict1`, `specialdistrict2`, `landmarked`, `existingzoningsqft`, `proposedzoningsqft`, `buildingclass`, `otherdesc`
 
 ### `stories_init` 
 - Mapped from dob_jobapplications `existingnumstories` for only A1 and DM job types
