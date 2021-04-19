@@ -274,6 +274,12 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `proposedoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
 
+### Bldg_Class
+- **Longform Name**: `Building Class`
+- **Old Name**: `*NEW*`
+- **Description**: 
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `buildingclass`
 
 ### Job_Desc
 
@@ -285,6 +291,12 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + Administrative records, or jobs with no actual construction work, are removed based on this field in combination with `job_type`.
     + Test records are removed based on this field.
 
+### Desc_Other
+- **Longform Name**: `Other Description`
+- **Old Name**: `*NEW*`
+- **Description**: 
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `otherdesc`
 
 
 ### Date_Filed
@@ -417,6 +429,21 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Description**: Indicates that the building has been designated as a landmark building by the Landmarks Preservation Commission.
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `landmarked`
+
+
+### ZSF_Init
+- **Longform Name**: `Existing Zoning Sqft`
+- **Old Name**: `*NEW*`
+- **Description**: 
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `existingzoningsqft`
+
+### ZSF_Prop
+- **Longform Name**: `Proposed Zoning Sqft`
+- **Old Name**: `*NEW*`
+- **Description**: 
+- **How it is created**: 
+    + This field is mapped from the `dob_jobapplications` field `proposedzoningsqft`
 
 
 ### Stories_Init
