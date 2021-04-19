@@ -729,6 +729,20 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **How it is created**: 
     + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
 
+### PLUTO_Histdst
+- **Longform Name**: `PLUTO Historic District`
+- **Old Name**: `*NEW*`
+- **Description**: Per MapPLUTO, the name of the Historic District as designated by the New York City Landmarks Preservation Commission.
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
+
+### PLUTO_Landmk
+- **Longform Name**: `PLUTO Landmark`
+- **Old Name**: `*NEW*`
+- **Description**: Per MapPLUTO, the name of an individual landmark, landmark site( e.g. Richmondtown Restoration) or an interior landmark, as designated by the New York City Landmarks Preservation Commission
+- **How it is created**: 
+    + This field is mapped from `dcp_mappluto` which is the clipped version of MapPLUTO, by joining on the `geo_bbl` to the PLUTO `bbl`
+
 
 ### PLUTO_BldgCls
 
