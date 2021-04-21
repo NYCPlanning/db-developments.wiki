@@ -174,7 +174,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Old Name**: `*NEW*`
 - **Description**: Number of hotel units that initially existed in the building at the time of the job application, as determined through DCP research. Note that hotel units are a subtype of Class B units which are typically occupied as for-profit businesses for short-term (less than 30 days), full-service lodging.
 - **How it is created**:
-     + This field is not populated programatically. All values are directly from the manual research table.
+     + This field is programatically set to 0 if the job_type is 'New Building'. All other values come directly from the manual research table.
 
 
 ### Hotel_Prop
@@ -183,7 +183,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Old Name**: `*NEW*`
 - **Description**: Number of hotel units proposed in the job application after the proposed work has been completed, as determined through DCP research.
 - **How it is created**:
-     + This field is not populated programatically. All values are directly from the manual research table.
+     + This field is programatically set to 0 if the job_type is 'Demolition'. All other values come directly from the manual research table.
 
 
 
@@ -193,7 +193,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Old Name**: `*NEW*`
 - **Description**: Number of Class B units (excluding hotel units) that initially existed in the building at the time of the job application, as determined through DCP research. Other Class B units include all dwellings that are not Class A units or hotels, and may include single room occupancy units, dormitories, certain kinds of supportive housing and assisted living, homeless shelters, convents and monasteries, among many other forms of temporary lodging or lodging with communal kitchens or bathrooms. The definition of Class B and other unit types is available [here](https://www1.nyc.gov/assets/buildings/pdf/MultipleDwellingLaw.pdf).
 - **How it is created**:
-     + This field is not populated programatically. All values are directly from the manual research table.
+     + This field is programatically set to 0 if the job_type is 'New Building'. All other values come directly from the manual research table.
 
 
 
@@ -203,7 +203,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Old Name**: `*NEW*`
 - **Description**: Number of Class B units (excluding hotel units) proposed in the job application after the proposed work has been completed, as determined through DCP research.
 - **How it is created**:
-     + This field is not populated programatically. All values are directly from the manual research table.
+     + This field is programatically set to 0 if the job_type is 'Demolition'. All other values come directly from the manual research table.
 
 
 
