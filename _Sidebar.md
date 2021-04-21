@@ -1,7 +1,7 @@
 - About
     - [Table Descriptions](https://github.com/NYCPlanning/db-developments/wiki/Description-of-tables)
-    - [Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/20Q2-Data-Dictionary)
-    - [Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/20Q2-Attribute-mapping)
+    - [Data Dictionary](https://github.com/NYCPlanning/db-developments/wiki/Data-Dictionary)
+    - [Attribute Mapping](https://github.com/NYCPlanning/db-developments/wiki/Attribute-mapping)
     - [User Guide](/)
     - [Release Note](/)
 
