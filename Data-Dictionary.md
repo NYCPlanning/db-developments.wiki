@@ -272,6 +272,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Description**: Description of the existing occupancy type at the time of the job application. This indicates what a site was used for before the proposed job. It is a more descriptive recode of the occupancy code that the applicant submitted to DOB as the initial occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `existingoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
+    + If `job_type` is 'New Building', this field gets set to 'Empty Site' 
 
 ### Occ_Proposed
 
@@ -280,6 +281,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **Description**: Description of the proposed occupancy type at the time of the job application. This indicates what a site will be used for after the proposed job is complete. It is a more descriptive recode of the occupancy code that the applicant submitted to DOB as the proposed occupancy type of the building. Note that the applicant may only choose one occupancy code, even in a building containing multiple uses, so this code is only able to describe one of many possible uses.
 - **How it is created**: 
     + This field is mapped from the `dob_jobapplications` field `proposedoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
+    + If `job_type` is 'Demolition', this field gets set to 'Empty Site'
 
 ### Bldg_Class
 - **Longform Name**: `Building Class`
