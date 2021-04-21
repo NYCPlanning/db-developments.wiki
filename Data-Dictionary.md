@@ -56,16 +56,18 @@ OR
 - **How it is created**: 
     + This field is dependent on `date_complete`, `job_status`, `date_lastupdt` 
     + A job can only be inactive if `date_complete` is NULL
-    + A job is set to inactive for:
-        1) All jobs with a status of `9. Withdrawn`
-        2) Jobs with a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date.
-        3) If a job with a status that is `Filed Application`, `Approved Application`, OR `Permitted for Construction`
+    + Possible values: 
+        + `Inactive: Withdrawn`: The job status is `9. Withdrawn`
+        + `Inactive: Stalled`: A job has a status of `Filed Application`, `Approved Application`, OR `Permitted for Construction` AND `date_lastupdt` is 3 or more years before the vintage date.
+        + `Inactive: Duplicate`: A job with a status that is `Filed Application`, `Approved Application`, OR `Permitted for Construction`
 MATCHES with a job that has a status of either `4. Partially Completed Construction` OR `5. Completed Construction` ON the following fields:
            - `classa_init` (where units are NOT NULL) AND
            - `classa_prop` (where units are NOT NULL) AND
            - `address` AND
            - `job_type` AND 
            - the `date_lastupdt` of the incomplete job is before the `date_lastupdt` of the complete job.
+        + `NULL`: Not inactive
+        + Note, `job_inactive` can also get set to `Inactive: Duplicate` through manual research
 
 
 ### Job_Status
