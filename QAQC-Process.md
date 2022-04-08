@@ -11,7 +11,10 @@ the EDM perspective of qaqc the database will focus on whether the code behavior
 
 ### Smell Test
 unique ID
-job number should be unique id so `assert df.shape[0] == len(df.job_number.unique())`
+job number should be unique id so 
+```python
+assert df.shape[0] == len(df.job_number.unique())
+```
 
 Job Type
 there should be only three job types for the databse `Alteration`, `Demolition`, and `New Building`. 
