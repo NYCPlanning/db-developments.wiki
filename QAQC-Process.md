@@ -28,5 +28,11 @@ assert df.shape[0] == len(df.job_number.unique())
 Job Type
 there should be only three job types for the databse `Alteration`, `Demolition`, and `New Building`. 
 
+plotting things geospatially could be another good way to check for the output pass the smell test. Below is a map for the class a units completion by NTA for the year 2021. 
+
+<img width="872" alt="Screen Shot 2022-04-08 at 11 40 11 AM" src="https://user-images.githubusercontent.com/32075320/162476299-ff0344d0-8218-43a7-afb3-8cbe8e555f81.png">
+
+It is reassuring to see the production in Long Island City in Queens and also Downtown Brooklyn is very high compared to the overall level in the city. 
+
 
 ## Housing Team
