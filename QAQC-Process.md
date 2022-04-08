@@ -15,6 +15,10 @@ note that the graph showing the accumulate counts on a weekly level not daily le
 
 
 ### Build
+#### Manual Correction
+one crucial step to check in the build step is the correct application of the manual correction sheet which is provided by the housing research team. Since any specific record-level correction is applied at this step, it is import to ensure its success. 
+
+The way we currently check for this is manual spot check in the final output spreadsheet. We would select a number of records from the manual correction sheet and make sure the corrected fields are reflected in the final output sheet. 
 
 ### Export
 
