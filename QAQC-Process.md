@@ -5,7 +5,7 @@ the EDM perspective of qaqc the database will focus on whether the code behavior
 
 ### Ingestion
 #### Dates
-There are few important date fields in the database. One check should be performed consistently, it is whether according to version of database, those date fields reflect the most recent data for the version is properly ingested. 
+There are few important date fields in the database. One check should be performed consistently, it is whether according to version of database, those date fields reflect the most recent data for the version is properly ingested. e.g. 21Q4 version should include data from entire 2021 should be included and  
 
 
 ### Build
