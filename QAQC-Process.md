@@ -8,7 +8,10 @@ the EDM perspective of qaqc the database will focus on whether the code behavior
 There are few important date fields in the database. One check should be performed consistently, it is whether according to version of database, those date fields reflect the most recent data for the version is properly ingested. e.g. 21Q4 version should include data from entire 2021 should be included.
 Three useful fields to check for this are `permit_qrtr`, `date_filed`, and `date_completed` which each corresponding the the DOB Permittance, DOB Job Application Filings, and also issuance of Certificate of Occupancies. 
 
+<img width="985" alt="Screen Shot 2022-04-08 at 10 48 22 AM" src="https://user-images.githubusercontent.com/32075320/162472881-e9778952-838a-439a-a1a6-dfedd6e296bd.png">
 
+<img width="985" alt="Screen Shot 2022-04-08 at 11 24 09 AM" src="https://user-images.githubusercontent.com/32075320/162473320-1b231c20-9dc4-4999-869e-919ffd5bab3d.png">
+note the release of CO are on weekly frequency. 
 
 
 ### Build
