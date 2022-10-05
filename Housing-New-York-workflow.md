@@ -28,8 +28,8 @@ Match records from `hpd_hny_units_by_building` with the DOB records in `developm
                + Resolving many-to-one and one-to-many matches using the above two techniques also resolves many-to-many matches
 6. HNY_devdb_lookup
      + this is the table where HNY attributes can be then linked back to DevDB records via job number. It relies on the matches and relationship tables created in step 4 but resolve the relationship with somewhat different logics. Please note the descriptor below is always DevDB first and HNY second e.g. one-to-many means one DevDB records is identified as associated with many HNY records.   
-* one-to-one: to need for resolution
-* one-to-many: the HNY ids will be joined together as an array and their units would be summed up and earliest dates will be set to the whole group e.g. project_start_date.  
+   * one-to-one: to need for resolution
+   * one-to-many: the HNY ids will be joined together as an array and their units would be summed up and earliest dates will be set to the whole group e.g. project_start_date.  
                + many-to-one: the DevDB record with the least job number will be picked to be associated with HNY record
                + many-to-many: first combine the HNY ids by grouping by DevDB record to create the HNY ids array. Then since the sane array of HNY ids would be associated with multiple different DevDB record, pick the DevDB with the least job number to be associated with the entire group of HNY ids. 
 
