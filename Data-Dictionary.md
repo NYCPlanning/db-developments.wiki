@@ -23,7 +23,7 @@
     + Administrative records are removed based on this field in combination with `job_description`.
 
 
-### Resid_Flag
+### Residflag
 
 - **Longform Name**: `Residential Flag`
 - **Old Name**: `occ_category`
@@ -33,7 +33,7 @@
     + If any of the dependent fields are not NULL, then the job is flagged as being residential.
     + Manual research adds/removes this flag as necessary
 
-### Nonresid_Flag
+### Nonresflag
 
 - **Longform Name**: `Non-residential Flag`
 - **Old Name**: `*NEW*`
@@ -48,7 +48,7 @@ OR
        3) `resid_flag` IS NULL
 
 
-### Job_Inactive
+### Job_Inactv
 
 - **Longform Name**: `Job Inactive`
 - **Old Name**: `x_inactive`
@@ -85,7 +85,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + This field is dependent on  on `job_type`, `co_latest_certtype`, `classa_complt_pct`, `classa_complt_diff`, `classa_net`, `x_withdrawal`, and the date fields
  
 
-### Complete_Year
+### Compltyear
 
 - **Longform Name**: `Completed Year`
 - **Old Name**: `*NEW*`
@@ -94,7 +94,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + Dependent on `date_complete`, this field is the year of `date_complete`
 
 
-### Complete_Qrtr
+### Compltqrtr
 
 - **Longform Name**: `Completed Quarter`
 - **Old Name**: `*NEW*`
@@ -103,7 +103,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + Dependent on `date_complete`, this field is the year-quarter of `date_complete`
 
 
-### Permit_Year
+### Permityear
 
 - **Longform Name**: `Permitted Year`
 - **Old Name**: `*NEW*`
@@ -112,7 +112,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + Dependent on `date_permittd`, this field is the year of `date_permittd`
 
 
-### Permit_Qrtr
+### Permitqrtr
 
 - **Longform Name**: `Permitted Quarter`
 - **Old Name**: `*NEW*`
@@ -121,7 +121,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + Dependent on `date_permittd`, this field is the year-quarter of `date_permittd`
 
 
-### ClassA_Init
+### Classainit
 
 - **Longform Name**: `Units Class A Initial`
 - **Old Name**: `units_init`
@@ -131,7 +131,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + Set to 0 for New Buildings
     + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
 
-### ClassA_Prop
+### Classaprop
 
 - **Longform Name**: `Units Class A Proposed`
 - **Old Name**: `units_prop`
@@ -142,7 +142,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
 
 
-### ClassA_Net
+### Classanet
 
 - **Longform Name**: `Units Class A Net Change`
 - **Old Name**: `units_net`
@@ -152,17 +152,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + The difference between `classa_init` and `classa_prop`
     + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
 
-
-### Units_CO
-
-- **Longform Name**: `Units on CO`
-- **Old Name**: `units_complete`
-- **Description**: Number of dwelling units provided on the temporary or final certificates of occupancy. This unit count may include Class A units in addition to Class B units and hotel units. 
-- **How it is created**:
-    + Mapped from `dob_cofos` field `numofdwellingunits`
-
-
-### ClassA_HNYAff
+### ClassaHNY
 
 - **Longform Name**: `Units Affordable in Housing NY`
 - **Old Name**: `affordable_units`
@@ -171,7 +161,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + Mapped from `hpd_hny_units_by_building` field `all_counted_units`
     + This is sum of `all_counted_units` for HNY records associated with the job
 
-### Hotel_Init
+### HotelInit
 
 - **Longform Name**: `Units Hotel Initial`
 - **Old Name**: `*NEW*`
@@ -181,7 +171,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
 
 
-### Hotel_Prop
+### HotelProp
 
 - **Longform Name**: `Units Hotel Proposed`
 - **Old Name**: `*NEW*`
@@ -191,7 +181,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
      + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
 
 
-### OtherB_Init
+### OtherBInit
 
 - **Longform Name**: `Units Other B Initial`
 - **Old Name**: `*NEW*`
@@ -202,7 +192,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 
 
-### OtherB_Prop
+### OtherBProp
 
 - **Longform Name**: `Units Other B Proposed`
 - **Old Name**: `*NEW*`
@@ -210,6 +200,15 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 - **How it is created**:
      + This field is programatically set to 0 if the job_type is 'Demolition'. All other values come directly from the manual research table.
      + If `resid_flag` is `NULL` after manual corrections get applied, this field gets set to `NULL`
+
+
+### Units_CO
+
+- **Longform Name**: `Units on CO`
+- **Old Name**: `units_complete`
+- **Description**: Number of dwelling units provided on the temporary or final certificates of occupancy. This unit count may include Class A units in addition to Class B units and hotel units. 
+- **How it is created**:
+    + Mapped from `dob_cofos` field `numofdwellingunits`
 
 
 ### Boro
@@ -236,7 +235,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 
 
-### Address_Numbr
+### AddressNum
 
 - **Longform Name**: `Street Number`
 - **Old Name**: `address_house`
@@ -246,7 +245,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
 
 
 
-### Address_St
+### AddressSt
 
 - **Longform Name**: `Street Name`
 - **Old Name**: `address_street`
@@ -265,7 +264,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + This is a concatenation of the house number and street name returned by Geosupport during geocoding. If, however, Geosupport did not return address information, then this is the concatenation of `housenumber` and `streetname` from dob_jobapplications.
 
 
-### Occ_Initial
+### Occ_Init
 
 - **Longform Name**: `Occupancy Initial`
 - **Old Name**: `occ_init`
@@ -274,7 +273,7 @@ MATCHES with a job that has a status of either `4. Partially Completed Construct
     + This field is mapped from the `dob_jobapplications` field `existingoccupancy` and translated using the [lookup table](https://github.com/NYCPlanning/db-developments/blob/dev/developments_build/data/lookup_occ.csv)
     + If `job_type` is 'New Building', this field gets set to 'Empty Site' 
 
-### Occ_Proposed
+### Occ_Prop
 
 - **Longform Name**: `Occupancy Proposed`
 - **Old Name**: `occ_prop`
