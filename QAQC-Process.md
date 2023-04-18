@@ -8,16 +8,15 @@ Besides the QAQC reports generated in the Data Engineering QAQC app, there are s
 
 #### Dates
 Some of the more indicative fields that can shed light onto the accuracy of the data are certain date fields in the final outputs (and as proxy, intermediate tables used to create the final tables, these fields almost exclusively come from DOB data). These checks should be performed for every production build of DevDB and Housing DB. Those date fields should reflect the most recent source data and associated timeline the data is meant to cover e.g. 22Q4 version should include data up to the date of the DOB data. Three useful fields to check for are:
-- `permit_qrtr` - field comes from DOB Permits Data
+- `permit_qrtr` - field comes from DOB Permits data
 - `date_filed` - field comes from the DOB Job Application Filings
-- `
-
- DOB Job Application Filings, and also issuance of Certificate of Occupancies. 
+- `date_completed` - field comes from the DOB COFO data
 
 <img width="984" alt="Screen Shot 2022-04-08 at 11 27 18 AM" src="https://user-images.githubusercontent.com/32075320/162473760-9a32c2c7-c6e0-420a-ae7f-ac94da483279.png">
 
 <img width="985" alt="Screen Shot 2022-04-08 at 11 24 09 AM" src="https://user-images.githubusercontent.com/32075320/162473320-1b231c20-9dc4-4999-869e-919ffd5bab3d.png">
-note that the graph showing the accumulate counts on a weekly level not daily level. 
+
+The above graphs come from a jupyter notebook using the 21Q4 DevDB data. Note that the graph shows the accumulative counts by week.
 
 
 ### Build
