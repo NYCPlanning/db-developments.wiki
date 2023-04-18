@@ -18,16 +18,11 @@ Some of the more indicative fields that can shed light onto the accuracy of the 
 
 The above graphs come from a jupyter notebook using the 21Q4 DevDB data. Note that the graph shows the accumulative counts by week.
 
+#### Check Manual Correction's were applied
+A crucial step to check in the build process are whether or not the corrections files received from the Housing team are properly applied to the final DevDB and HousingDB tables  which is provided by the housing research team. Currently, we do random spot checks of certain records comparing them with the manual_corrections.csv vs. the final outputs.
 
-### Build
-#### Manual Correction
-one crucial step to check in the build step is the correct application of the manual correction sheet which is provided by the housing research team. Since any specific record-level correction is applied at this step, it is import to ensure its success. 
 
-The way we currently check for this is manual spot check in the final output spreadsheet. We would select a number of records from the manual correction sheet and make sure the corrected fields are reflected in the final output sheet. 
-
-### Export
-
-### Smell Test
+### Unique ID Check
 unique ID
 job number should be unique id so 
 ```python
@@ -35,13 +30,16 @@ assert df.shape[0] == len(df.job_number.unique())
 ```
 
 Job Type
-there should be only three job types for the databse `Alteration`, `Demolition`, and `New Building`. 
+There should only be three types of jobs in the final data:
+- `Alteration`
+- `Demolition`
+- `New Building` 
 
-plotting things geospatially could be another good way to check for the output pass the smell test. Below is a map for the class a units completion by NTA for the year 2021. 
+A good sanity check is also plotting the aggregate tables into a map to showcase where the most development is taking place, this should match SME projections.
 
 <img width="872" alt="Screen Shot 2022-04-08 at 11 40 11 AM" src="https://user-images.githubusercontent.com/32075320/162476299-ff0344d0-8218-43a7-afb3-8cbe8e555f81.png">
 
-It is reassuring to see the production in Long Island City in Queens and also Downtown Brooklyn is very high compared to the overall level in the city. 
+In the above graph, you see that a large majority of the development is in Long Island City and Downtown Brooklyn which has a large majority of the overall development compared to the rest of the city. This geographic  distribution of the data tracks with what we know about development in NYC.
 
 
 ## Housing Team
