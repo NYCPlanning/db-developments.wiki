@@ -3,8 +3,7 @@
 ### Overview
 From an EDM perspective, the QAQC of the Developments and Housing Database's will focus on whether the code behaves the way we expect it to and whether the each step of the process was successful in generating the full extent of the data. Of particular importance is reviewing the ingestion, build, and exporting steps executed in the [Github Workflow](https://github.com/NYCPlanning/db-developments/actions/workflows/test.yml), the final outputs exported to Digital Ocean edm-publishing space and the [Data Engineering QAQC app](https://edm-data-engineering.nycplanningdigital.com/?page=Home).
 
-
-Also, there are some smell tests to be performed that the final product is not defected. The accuracy of each individual record is outside the scope of this qaqc process is left to the domain expert. Below the tool used to perform the qaqc is a Jupyter notebook and based on the final csv output or shapefiles. This is chosen because data users mostly uses Excel or ArcGIS suites to interact with the data products. But similar qaqc concepts should be applicable to other tools such as regular Postgres DB. 
+Besides the QAQC reports generated in the Data Engineering QAQC app, there are some tests that can be performed on a build of DevDB and HousingDB to help checks for accurate production run of the data product. Obviously, the accuracy of each individual record is outside the scope of this QAQC process but the Housing team does do an extensive research phase before release.
 
 ### Ingestion
 #### Dates
