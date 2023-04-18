@@ -5,10 +5,14 @@ From an EDM perspective, the QAQC of the Developments and Housing Database's wil
 
 Besides the QAQC reports generated in the Data Engineering QAQC app, there are some tests that can be performed on a build of DevDB and HousingDB to help checks for accurate production run of the data product. Obviously, the accuracy of each individual record is outside the scope of this QAQC process but the Housing team does do an extensive research phase before release.
 
-### Ingestion
+
 #### Dates
-There are few important date fields in the database. One check should be performed consistently, it is whether according to version of database, those date fields reflect the most recent data for the version is properly ingested. e.g. 21Q4 version should include data from entire 2021 should be included.
-Three useful fields to check for this are `permit_qrtr`, `date_filed`, and `date_completed` which each corresponding the the DOB Permittance, DOB Job Application Filings, and also issuance of Certificate of Occupancies. 
+Some of the more indicative fields that can shed light onto the accuracy of the data are certain date fields in the final outputs (and as proxy, intermediate tables used to create the final tables, these fields almost exclusively come from DOB data). These checks should be performed for every production build of DevDB and Housing DB. Those date fields should reflect the most recent source data and associated timeline the data is meant to cover e.g. 22Q4 version should include data up to the date of the DOB data. Three useful fields to check for are:
+- `permit_qrtr` - field comes from DOB Permits Data
+- `date_filed` - field comes from the DOB Job Application Filings
+- `
+
+ DOB Job Application Filings, and also issuance of Certificate of Occupancies. 
 
 <img width="984" alt="Screen Shot 2022-04-08 at 11 27 18 AM" src="https://user-images.githubusercontent.com/32075320/162473760-9a32c2c7-c6e0-420a-ae7f-ac94da483279.png">
 
